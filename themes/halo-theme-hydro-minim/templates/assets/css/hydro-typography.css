@@ -1,0 +1,248 @@
+/* ===== 3 套同源自托管字体体系：HarmonyOS Sans Variable + JetBrains Mono Variable + LXGW WenKai Screen ===== */
+/* 通过主题后台「视觉、字体与动效 -> 字体与排版」控制开关与字重风格 */
+
+@font-face {
+  font-family: "JetBrains Mono";
+  font-style: normal;
+  font-weight: 100 800;
+  font-display: swap;
+  src: url("/themes/halo-theme-hydro-minim/assets/fonts/jetbrains-mono/jetbrains-mono-latin-wght-normal.woff2") format("woff2");
+  unicode-range: U+0000-00FF, U+0131, U+0152-0153, U+02BB-02BC, U+02C6, U+02DA, U+02DC, U+0304, U+0308, U+0329, U+2000-206F, U+20AC, U+2122, U+2191, U+2193, U+2212, U+2215, U+FEFF, U+FFFD;
+}
+@font-face {
+  font-family: "JetBrains Mono";
+  font-style: normal;
+  font-weight: 100 800;
+  font-display: swap;
+  src: url("/themes/halo-theme-hydro-minim/assets/fonts/jetbrains-mono/jetbrains-mono-latin-ext-wght-normal.woff2") format("woff2");
+  unicode-range: U+0100-02BA, U+02BD-02C5, U+02C7-02CC, U+02CE-02D7, U+02DD-02FF, U+0304, U+0308, U+0329, U+1D00-1DBF, U+1E00-1E9F, U+1EF2-1EFF, U+2020, U+20A0-20AB, U+20AD-20C0, U+2113, U+2C60-2C7F, U+A720-A7FF;
+}
+
+:root {
+  --hydro-font-sans: "HarmonyOS Sans", -apple-system, BlinkMacSystemFont, "PingFang SC", "Hiragino Sans GB", "Microsoft YaHei", system-ui, sans-serif;
+  --hydro-font-mono: "JetBrains Mono", "HarmonyOS Sans", ui-monospace, SFMono-Regular, Menlo, Monaco, Consolas, monospace;
+  --hydro-font-literary: "LXGW WenKai Screen", "HarmonyOS Sans", "Songti SC", ui-serif, Georgia, serif;
+  --halo-search-widget-base-font-family: var(--hydro-font-sans);
+
+  /* 默认字重档位：柔和（soft） */
+  --hydro-w-display: 600;
+  --hydro-w-heading: 560;
+  --hydro-w-ui: 510;
+}
+
+:root[data-hydro-font-weight="standard"] {
+  --hydro-w-display: 660;
+  --hydro-w-heading: 610;
+  --hydro-w-ui: 560;
+}
+
+:root[data-hydro-font-weight="light"] {
+  --hydro-w-display: 560;
+  --hydro-w-heading: 520;
+  --hydro-w-ui: 480;
+}
+
+:root[data-hydro-custom-fonts="off"] {
+  --hydro-font-sans: -apple-system, BlinkMacSystemFont, "PingFang SC", "Hiragino Sans GB", "Microsoft YaHei", system-ui, sans-serif;
+  --hydro-font-mono: ui-monospace, SFMono-Regular, Menlo, Monaco, Consolas, monospace;
+  --hydro-font-literary: var(--hydro-font-sans);
+}
+
+:root[data-hydro-font-literary="off"] {
+  --hydro-font-literary: var(--hydro-font-sans);
+}
+
+/* 1. 全站基础 UI、导航、卡片、正文与评论：HarmonyOS Sans 可变人文无衬线 */
+html,
+body.hydro-page,
+.hydro-prose,
+.hydro-post-prose,
+.hydro-moment-rich,
+.hydro-poster-card__content,
+.hydro-post-prose :is(h1, h2, h3, h4, h5, h6, summary, th, caption),
+.hydro-moment-rich :is(h1, h2, h3, h4, h5, h6, summary, th),
+:where(.hydro-comments, .hydro-post-comments, .hydro-plugin-comments, .hydro-links-comments, .hydro-moment__comment),
+:where(.hydro-comments, .hydro-post-comments, .hydro-plugin-comments, .hydro-links-comments, .hydro-moment__comment) :where([class*="halo-comment"], [class*="comment-widget"]) {
+  font-family: var(--hydro-font-sans);
+  --halo-cw-base-font-family: var(--hydro-font-sans);
+}
+body.hydro-page {
+  -webkit-font-smoothing: antialiased;
+  -moz-osx-font-smoothing: grayscale;
+  text-rendering: optimizeLegibility;
+  font-weight: 400;
+}
+
+/* 1.1 中文可变字重精细柔化（通过后台 weight_style 实时切换） */
+body.hydro-page :where(
+  .hydro-home-poster h2,
+  .hydro-hero__title,
+  .hydro-list-hero h1,
+  .hydro-archive-hero h1,
+  .hydro-categories-hero h1,
+  .hydro-tags-hero h1,
+  .hydro-hitokoto-hero h1,
+  .hydro-search-hero h1,
+  .hydro-post-hero h1,
+  .hydro-page-panel .hydro-content-header h1,
+  .hydro-steam-identity h1,
+  .hydro-sidebar-profile--v2 .hydro-sp2__identity h2
+) {
+  font-weight: var(--hydro-w-display);
+  letter-spacing: -0.015em;
+}
+body.hydro-page :where(
+  .hydro-section-heading h2,
+  .hydro-steam-block__title,
+  .hydro-hk-block__title,
+  .hydro-card__title,
+  .hydro-list-card h2,
+  .hydro-list-card h3,
+  .hydro-portfolio-card h3,
+  .hydro-portfolio-featured-card h3,
+  .hydro-sidebar-card__heading h2,
+  .hydro-steam-overview__head h2,
+  .hydro-steam-heatmap__title,
+  .hydro-hk-side-head h2,
+  .hydro-steam-card__title,
+  .hydro-steam-spotlight__info strong,
+  .hydro-sb-steam__who strong,
+  .hydro-post-prose h1,
+  .hydro-post-prose h2,
+  .hydro-post-prose h3,
+  .hydro-post-prose h4,
+  .hydro-prose h1,
+  .hydro-prose h2,
+  .hydro-prose h3
+) {
+  font-weight: var(--hydro-w-heading);
+}
+body.hydro-page :where(
+  .hydro-nav__links a,
+  .hydro-dropdown__menu li a,
+  .hydro-home-poster__action strong,
+  .hydro-sidebar-profile__action strong,
+  .hydro-steam-action,
+  .hydro-hk-btn,
+  .hydro-steam-pill,
+  .hydro-hk-cat-btn,
+  .hydro-pill-link,
+  .hydro-sp2__tags span,
+  .hydro-post-prose strong,
+  .hydro-post-prose b,
+  .hydro-prose strong,
+  .hydro-prose b
+) {
+  font-weight: var(--hydro-w-ui);
+}
+
+/* 2. 代码、终端与技术片段：JetBrains Mono */
+code,
+kbd,
+samp,
+pre,
+shiki-code,
+.hydro-post-prose :where(pre, code, kbd),
+.hydro-post-prose pre[data-language]::before,
+.hydro-post-prose ol > li::before,
+.hydro-post-prose .footnotes::before,
+.hydro-post-prose [data-footnote-ref],
+.hydro-doc-content :where(code[class*="language-"], ol > li::before, .admonition-title),
+.hydro-moment-rich :where(pre, code, ol > li::before),
+.hydro-portfolio-detail-terminal :where(span, code),
+.hydro-hk-embed-code {
+  font-family: var(--hydro-font-mono);
+}
+
+/* 2.1 眉标、编号、日期与统计指标：JetBrains Mono 等宽数字对齐（可由后台独立开关） */
+:root:not([data-hydro-font-mono-metrics="off"]) :where(
+  .hydro-home-poster__eyebrow,
+  .hydro-steam-eyebrow,
+  .hydro-hk-eyebrow,
+  .hydro-page-eyebrow,
+  .hydro-list-hero > .hydro-container > p,
+  .hydro-archive-hero__kicker,
+  .hydro-categories-hero__copy > p,
+  .hydro-tags-hero__copy > p,
+  .hydro-search-hero__copy > p,
+  .hydro-steam-block__sub,
+  .hydro-hk-block__sub,
+  .hydro-steam-spotlight__label,
+  .hydro-hk-history__label,
+  .hydro-post-neighbor__eyebrow,
+  .hydro-post-neighbor__hint,
+  .hydro-link-card__index,
+  .hydro-site-info__value--mono,
+  .hydro-poster-card__eyebrow,
+  .hydro-poster-card__kicker,
+  .hydro-poster-card__header time,
+  .hydro-poster-site em,
+  .hydro-hk-kbd,
+  .hydro-hk-index,
+  .hydro-hk-side-count,
+  .hydro-hk-history__idx,
+  .hydro-hk-card__num,
+  .hydro-hk-cat-btn sup,
+  .hydro-steam-level-chip,
+  .hydro-sb-steam__lv,
+  .hydro-sb-steam__gtime,
+  .hydro-steam-spotlight__idx,
+  .hydro-steam-card__time,
+  .hydro-steam-heatmap__chip strong,
+  .hydro-steam-heatmap__detail strong,
+  .hydro-hm-tip__date,
+  .hydro-steam-pager__info,
+  .hydro-sidebar-profile__stats dd,
+  .hydro-sb-steam__stats dd,
+  .hydro-steam-metrics dd,
+  .hydro-archive-hero__meta dd,
+  .hydro-categories-hero__meta dd,
+  .hydro-tags-hero__meta dd,
+  .hydro-search-hero__meta dd,
+  .hydro-portfolio-overview dd,
+  .hydro-about-page__stats dd,
+  .hydro-about__stat strong,
+  .hydro-hero-list__index,
+  time
+) {
+  font-family: var(--hydro-font-mono);
+  font-variant-numeric: tabular-nums;
+}
+:root[data-hydro-font-mono-metrics="off"] :where(
+  .hydro-sidebar-profile__stats dd,
+  .hydro-sb-steam__stats dd,
+  .hydro-steam-metrics dd,
+  .hydro-archive-hero__meta dd,
+  .hydro-categories-hero__meta dd,
+  .hydro-tags-hero__meta dd,
+  .hydro-search-hero__meta dd,
+  .hydro-portfolio-overview dd,
+  .hydro-about-page__stats dd,
+  .hydro-about__stat strong,
+  time
+) {
+  font-variant-numeric: tabular-nums;
+}
+
+/* 3. 轻言、金句、诗意引用专享：LXGW WenKai Screen（零引用页不触发下载） */
+:where(
+  .hydro-hk-quote-text,
+  .hydro-hk-card__quote,
+  .hydro-hitokoto-quote blockquote p,
+  .hydro-hitokoto-builder__preview blockquote,
+  .hydro-sidebar-hitokoto blockquote p,
+  blockquote[data-hydro-hitokoto],
+  .hydro-home-poster__description [data-hydro-hitokoto],
+  .hydro-post-prose blockquote,
+  .hydro-prose blockquote,
+  .hydro-hitokoto-hero > span,
+  .hydro-error__content > p:not(.hydro-error__coordinate),
+  .hydro-auth-atmosphere__copy > span
+) {
+  font-family: var(--hydro-font-literary);
+  font-synthesis: none;
+}
+.hydro-home-poster__description [data-hydro-hitokoto] {
+  font-size: 1.03em;
+  letter-spacing: 0.02em;
+}

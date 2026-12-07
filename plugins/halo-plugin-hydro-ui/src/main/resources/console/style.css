@@ -1,0 +1,19 @@
+/* Hydro UI Early Bootstrap — 抢先设定纸底与品牌主色变量，消除首帧灰白闪跳 */
+:root {
+  --colors-primary: 20 148 139;
+  --colors-secondary: 24 27 31;
+  --colors-danger: 230 92 88;
+  --borderRadius-base: 0.82rem;
+  --hydro-adm-teal-rgb: 20 148 139;
+  --hydro-adm-coral-rgb: 230 92 88;
+  --hydro-adm-ink-rgb: 24 27 31;
+  --hydro-adm-bg: #f3f3f3;
+}
+html,
+body {
+  background-color: var(--hydro-adm-bg);
+}
+#loader {
+  border-color: rgb(20 148 139 / 18%) !important;
+  border-top-color: rgb(20 148 139 / 92%) !important;
+}

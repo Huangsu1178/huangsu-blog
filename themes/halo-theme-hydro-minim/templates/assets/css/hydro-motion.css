@@ -1,0 +1,879 @@
+/* ==========================================================================
+   Hydro Motion Engine v2 — 荒溯小站独立动效与交互样式模块
+   支持预设：quiet-flow（静水流光）/ hydro-ripple（溯流涟漪）/ star-chart（氢核星图）/ minimal（原版克制）
+   全面适配深浅色双模式、移动端触控与 prefers-reduced-motion 自动降级
+   ========================================================================== */
+
+/* ===== 1. 背景双色呼吸氛围光场（GPU 纯径向渐变合成，零滤镜开销） ===== */
+.hydro-ambient-aura {
+  position: fixed;
+  inset: 0;
+  z-index: 0;
+  pointer-events: none;
+  overflow: hidden;
+  contain: strict;
+  opacity: 0;
+  transition: opacity 0.6s ease;
+}
+:root[data-hydro-motion-engine="v2"][data-hydro-motion-aura="on"] .hydro-ambient-aura.is-ready {
+  opacity: 1;
+}
+.hydro-ambient-aura__layer {
+  position: absolute;
+  inset: -12%;
+  transform: translate3d(0, var(--hydro-aura-shift, 0px), 0);
+  will-change: transform;
+}
+.hydro-ambient-aura__blob {
+  position: absolute;
+  border-radius: 50%;
+  pointer-events: none;
+  will-change: transform;
+}
+.hydro-ambient-aura__blob--a {
+  top: -16%;
+  left: -10%;
+  width: clamp(32rem, 62vw, 66rem);
+  height: clamp(32rem, 62vw, 66rem);
+  background: radial-gradient(
+    circle at 46% 48%,
+    rgb(var(--hydro-teal-rgb) / 11%) 0%,
+    rgb(var(--hydro-teal-rgb) / 4.5%) 38%,
+    transparent 70%
+  );
+  animation: hydro-aura-drift-a 28s ease-in-out infinite alternate;
+}
+.hydro-ambient-aura__blob--b {
+  right: -14%;
+  bottom: -18%;
+  width: clamp(28rem, 56vw, 60rem);
+  height: clamp(28rem, 56vw, 60rem);
+  background: radial-gradient(
+    circle at 52% 52%,
+    rgb(var(--hydro-coral-rgb) / 8.5%) 0%,
+    rgb(var(--hydro-coral-rgb) / 3%) 40%,
+    transparent 72%
+  );
+  animation: hydro-aura-drift-b 34s ease-in-out infinite alternate;
+}
+.hydro-ambient-aura__blob--c {
+  top: 32%;
+  right: 12%;
+  width: clamp(20rem, 38vw, 42rem);
+  height: clamp(20rem, 38vw, 42rem);
+  background: radial-gradient(
+    circle at 50% 50%,
+    rgb(var(--hydro-teal-rgb) / 6.5%) 0%,
+    transparent 68%
+  );
+  animation: hydro-aura-drift-c 38s ease-in-out infinite alternate;
+}
+
+:root[data-hydro-theme="dark"] .hydro-ambient-aura__blob--a {
+  background: radial-gradient(
+    circle at 46% 48%,
+    rgb(var(--hydro-teal-rgb) / 14.5%) 0%,
+    rgb(var(--hydro-teal-rgb) / 5.5%) 38%,
+    transparent 70%
+  );
+}
+:root[data-hydro-theme="dark"] .hydro-ambient-aura__blob--b {
+  background: radial-gradient(
+    circle at 52% 52%,
+    rgb(var(--hydro-coral-rgb) / 11.5%) 0%,
+    rgb(var(--hydro-coral-rgb) / 4%) 40%,
+    transparent 72%
+  );
+}
+:root[data-hydro-theme="dark"] .hydro-ambient-aura__blob--c {
+  background: radial-gradient(
+    circle at 50% 50%,
+    rgb(var(--hydro-teal-rgb) / 8%) 0%,
+    transparent 68%
+  );
+}
+
+@keyframes hydro-aura-drift-a {
+  0% {
+    transform: translate3d(0%, 0%, 0) scale(1);
+  }
+  50% {
+    transform: translate3d(4.5%, 3%, 0) scale(1.06);
+  }
+  100% {
+    transform: translate3d(-2%, 5.5%, 0) scale(0.97);
+  }
+}
+@keyframes hydro-aura-drift-b {
+  0% {
+    transform: translate3d(0%, 0%, 0) scale(1);
+  }
+  50% {
+    transform: translate3d(-4%, -3.5%, 0) scale(1.05);
+  }
+  100% {
+    transform: translate3d(2.5%, -5%, 0) scale(0.96);
+  }
+}
+@keyframes hydro-aura-drift-c {
+  0% {
+    transform: translate3d(0%, 0%, 0) scale(0.95);
+  }
+  100% {
+    transform: translate3d(-5%, 4%, 0) scale(1.08);
+  }
+}
+
+/* ===== 2. 隐形坐标点阵 + 鼠标光学探照灯（星图模式自动启用，或任意模式独立开启） ===== */
+.hydro-blueprint-grid {
+  position: fixed;
+  inset: 0;
+  z-index: 0;
+  pointer-events: none;
+  contain: strict;
+  opacity: var(--hm-grid-o, 0);
+  transition: opacity 0.32s ease;
+  background-size: 48px 48px;
+  background-image: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='48' height='48' viewBox='0 0 48 48'%3E%3Cpath d='M48 0H0V48' fill='none' stroke='rgba(17,24,28,0.085)' stroke-width='0.75'/%3E%3Cpath d='M0 24h3M45 24h3M24 0v3M24 45v3' stroke='rgba(14,124,116,0.28)' stroke-width='0.9'/%3E%3Ccircle cx='0' cy='0' r='1.15' fill='rgba(14,124,116,0.34)'/%3E%3C/svg%3E");
+  -webkit-mask-image: radial-gradient(
+    circle 250px at var(--hm-grid-x, -999px) var(--hm-grid-y, -999px),
+    rgba(0, 0, 0, 0.96) 0%,
+    rgba(0, 0, 0, 0.45) 48%,
+    transparent 100%
+  );
+  mask-image: radial-gradient(
+    circle 250px at var(--hm-grid-x, -999px) var(--hm-grid-y, -999px),
+    rgba(0, 0, 0, 0.96) 0%,
+    rgba(0, 0, 0, 0.45) 48%,
+    transparent 100%
+  );
+}
+:root[data-hydro-theme="dark"] .hydro-blueprint-grid {
+  background-image: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='48' height='48' viewBox='0 0 48 48'%3E%3Cpath d='M48 0H0V48' fill='none' stroke='rgba(245,243,239,0.095)' stroke-width='0.75'/%3E%3Cpath d='M0 24h3M45 24h3M24 0v3M24 45v3' stroke='rgba(102,226,216,0.32)' stroke-width='0.9'/%3E%3Ccircle cx='0' cy='0' r='1.15' fill='rgba(102,226,216,0.42)'/%3E%3C/svg%3E");
+}
+
+/* ===== 3. 全站卡片微光边界 + 表面冷光 + 3D 镜面水光（零侵入宿主伪元素与 overflow） ===== */
+.hydro-spot-host {
+  position: relative;
+}
+.hydro-spot-layer {
+  position: absolute !important;
+  inset: 0 !important;
+  display: block !important;
+  width: auto !important;
+  height: auto !important;
+  min-width: 0 !important;
+  min-height: 0 !important;
+  max-width: none !important;
+  max-height: none !important;
+  aspect-ratio: auto !important;
+  margin: 0 !important;
+  padding: 0 !important;
+  border: 0 !important;
+  border-radius: inherit !important;
+  font-style: normal;
+  pointer-events: none;
+  overflow: hidden;
+  z-index: 2;
+}
+/* 1px 锐利边界流光 */
+.hydro-spot-layer::before {
+  content: "";
+  position: absolute;
+  inset: 0;
+  border-radius: inherit;
+  padding: 1px;
+  opacity: var(--hm-so, 0);
+  transition: opacity 0.28s cubic-bezier(0.22, 1, 0.36, 1);
+  background: radial-gradient(
+    240px circle at var(--hm-sx, -999px) var(--hm-sy, -999px),
+    rgb(var(--hydro-teal-rgb) / var(--hm-border-a, 44%)) 0%,
+    rgb(var(--hydro-coral-rgb) / calc(var(--hm-border-a, 44%) * 0.34)) 42%,
+    transparent 74%
+  );
+  -webkit-mask: linear-gradient(#fff 0 0) content-box, linear-gradient(#fff 0 0);
+  -webkit-mask-composite: xor;
+  mask: linear-gradient(#fff 0 0) content-box, linear-gradient(#fff 0 0);
+  mask-composite: exclude;
+}
+/* 极轻内层指针冷光 + 斜向镜面水光扫过 */
+.hydro-spot-layer::after {
+  content: "";
+  position: absolute;
+  inset: 0;
+  border-radius: inherit;
+  opacity: var(--hm-so, 0);
+  transition: opacity 0.32s cubic-bezier(0.22, 1, 0.36, 1);
+  background:
+    radial-gradient(
+      280px circle at var(--hm-sx, -999px) var(--hm-sy, -999px),
+      rgb(var(--hydro-teal-rgb) / var(--hm-glow-a, 5.5%)) 0%,
+      transparent 66%
+    ),
+    linear-gradient(
+      118deg,
+      transparent 28%,
+      rgb(255 255 255 / var(--hm-glare-a, 0%)) 50%,
+      transparent 72%
+    );
+  background-position: 0 0, var(--hm-gx, 50%) var(--hm-gy, 50%);
+  background-size: 100% 100%, 220% 220%;
+}
+:root[data-hydro-theme="dark"] .hydro-spot-layer {
+  --hm-border-a: 62%;
+  --hm-glow-a: 8.5%;
+}
+:root:not([data-hydro-theme="dark"]) .hydro-spot-layer {
+  --hm-border-a: 42%;
+  --hm-glow-a: 5%;
+}
+.hydro-tilt-spring.is-hydro-card-hovered > .hydro-spot-layer {
+  --hm-glare-a: 13%;
+}
+:root[data-hydro-theme="dark"] .hydro-tilt-spring.is-hydro-card-hovered > .hydro-spot-layer {
+  --hm-glare-a: 7.5%;
+}
+
+/* 3D 卡片阻尼弹簧引擎接管 transform（入场动画期间让出控制权，避免与 GSAP / 滚显入场冲突） */
+.hydro-tilt-spring:not([data-hydro-revealing="1"]):not(.hydro-sr-pending):not(.hydro-sr-in),
+.hydro-tilt-spring:not([data-hydro-revealing="1"]):not(.hydro-sr-pending):not(.hydro-sr-in):hover {
+  --hydro-card-lift: 0px;
+  --hydro-card-scale: 1;
+  --hydro-card-tilt-x: 0deg;
+  --hydro-card-tilt-y: 0deg;
+  transform-style: preserve-3d;
+  backface-visibility: hidden;
+  transform: perspective(1050px) translate3d(0, var(--hydro-card-lift), 0)
+    rotateX(var(--hydro-card-tilt-x)) rotateY(var(--hydro-card-tilt-y))
+    scale(var(--hydro-card-scale)) !important;
+  transition:
+    box-shadow 0.32s cubic-bezier(0.22, 1, 0.36, 1),
+    border-color 0.28s ease,
+    opacity 0.24s ease,
+    scale 0.16s cubic-bezier(0.22, 1, 0.36, 1) !important;
+}
+/* 侧栏 3D 阻尼卡牌：悬停时提升层级并叠加柔和光影，避免压住相邻卡片 */
+.hydro-sidebar-card.hydro-tilt-spring.is-hydro-card-hovered,
+.hydro-post-panel.hydro-tilt-spring.is-hydro-card-hovered,
+.hydro-portfolio-detail-aside.hydro-tilt-spring.is-hydro-card-hovered {
+  z-index: 6;
+  border-color: rgb(var(--hydro-teal-rgb) / 30%) !important;
+  box-shadow:
+    inset 0 1px 0 rgb(255 255 255 / 92%),
+    0 20px 46px rgb(var(--hydro-shadow-rgb) / 9%),
+    0 6px 18px rgb(var(--hydro-teal-rgb) / 7%) !important;
+}
+:root[data-hydro-theme="dark"] .hydro-sidebar-card.hydro-tilt-spring.is-hydro-card-hovered,
+:root[data-hydro-theme="dark"] .hydro-post-panel.hydro-tilt-spring.is-hydro-card-hovered,
+:root[data-hydro-theme="dark"] .hydro-portfolio-detail-aside.hydro-tilt-spring.is-hydro-card-hovered {
+  border-color: rgb(var(--hydro-teal-rgb) / 36%) !important;
+  box-shadow:
+    inset 0 1px 0 rgb(255 255 255 / 12%),
+    0 22px 52px rgb(0 0 0 / 46%),
+    0 6px 20px rgb(var(--hydro-teal-rgb) / 10%) !important;
+}
+/* 首页滚动图标小卡牌：匹配最新文章 3D 卡牌观感 + 品牌主色微光边界与镜面扫光 */
+.hydro-sticker-v2 .hydro-home-sticker.hydro-tilt-spring:not([data-hydro-revealing="1"]),
+.hydro-sticker-v2 .hydro-home-sticker.hydro-tilt-spring:not([data-hydro-revealing="1"]):hover {
+  transform: perspective(760px) translate3d(0, var(--hydro-card-lift), 0)
+    rotateX(var(--hydro-card-tilt-x)) rotateY(var(--hydro-card-tilt-y))
+    scale(var(--hydro-card-scale)) !important;
+}
+.hydro-sticker-v2 .hydro-home-sticker.hydro-tilt-spring:active {
+  scale: 0.96;
+}
+.hydro-sticker-v2 .hydro-home-sticker > .hydro-spot-layer::before {
+  background: radial-gradient(
+    180px circle at var(--hm-sx, -999px) var(--hm-sy, -999px),
+    rgb(var(--sticker-accent-rgb, var(--hydro-teal-rgb)) / var(--hm-border-a, 54%)) 0%,
+    rgb(var(--hydro-teal-rgb) / calc(var(--hm-border-a, 54%) * 0.4)) 46%,
+    transparent 76%
+  );
+}
+.hydro-sticker-v2 .hydro-home-sticker > .hydro-spot-layer::after {
+  background:
+    radial-gradient(
+      200px circle at var(--hm-sx, -999px) var(--hm-sy, -999px),
+      rgb(var(--sticker-accent-rgb, var(--hydro-teal-rgb)) / var(--hm-glow-a, 8%)) 0%,
+      transparent 68%
+    ),
+    linear-gradient(
+      118deg,
+      transparent 26%,
+      rgb(255 255 255 / var(--hm-glare-a, 0%)) 50%,
+      transparent 74%
+    );
+  background-position: 0 0, var(--hm-gx, 50%) var(--hm-gy, 50%);
+  background-size: 100% 100%, 220% 220%;
+}
+.hydro-sticker-v2 .hydro-home-sticker.hydro-tilt-spring.is-hydro-card-hovered > .hydro-spot-layer {
+  --hm-glare-a: 20%;
+}
+:root[data-hydro-theme="dark"] .hydro-sticker-v2 .hydro-home-sticker.hydro-tilt-spring.is-hydro-card-hovered > .hydro-spot-layer {
+  --hm-glare-a: 11%;
+}
+.hydro-tilt-spring.is-hydro-card-hovered {
+  will-change: transform;
+}
+
+/* ===== 4. 导航滑动流体胶囊 + 轻磁吸按钮与触觉按压 ===== */
+:root[data-hydro-motion-engine="v2"][data-hydro-motion-nav="on"] .hydro-nav__links {
+  position: relative;
+  isolation: isolate;
+}
+:root[data-hydro-motion-engine="v2"][data-hydro-motion-nav="on"] .hydro-nav__links a {
+  position: relative;
+  z-index: 1;
+}
+/* 启用流体胶囊时用平滑胶囊替代旧的跳动动画，观感更沉稳高级 */
+:root[data-hydro-motion-engine="v2"][data-hydro-motion-nav="on"] .hydro-nav__links a:hover,
+:root[data-hydro-motion-engine="v2"][data-hydro-motion-nav="on"] .hydro-nav__links a:focus-visible {
+  animation: none !important;
+}
+:root[data-hydro-motion-engine="v2"][data-hydro-motion-nav="on"] .hydro-nav__links a.is-hydro-nav-active {
+  color: var(--hydro-solid);
+}
+.hydro-nav-pill {
+  position: absolute;
+  top: 50%;
+  left: 0;
+  z-index: 0;
+  height: 2.08rem;
+  width: var(--pill-w, 0px);
+  border-radius: 999px;
+  pointer-events: none;
+  opacity: var(--pill-o, 0);
+  transform: translate3d(var(--pill-x, 0px), -50%, 0);
+  background: rgb(var(--hydro-teal-rgb) / 10.5%);
+  border: 1px solid rgb(var(--hydro-teal-rgb) / 17%);
+  box-shadow:
+    inset 0 1px 0 rgb(255 255 255 / 72%),
+    0 4px 14px rgb(var(--hydro-teal-rgb) / 8%);
+  transition:
+    transform 0.36s cubic-bezier(0.22, 1, 0.36, 1),
+    width 0.36s cubic-bezier(0.22, 1, 0.36, 1),
+    opacity 0.22s ease,
+    background-color 0.24s ease,
+    border-color 0.24s ease;
+  will-change: transform, width, opacity;
+}
+.hydro-nav-pill.is-instant {
+  transition: opacity 0.16s ease !important;
+}
+.hydro-nav-pill.is-hovering {
+  background: rgb(var(--hydro-teal-rgb) / 13.5%);
+  border-color: rgb(var(--hydro-teal-rgb) / 24%);
+}
+:root[data-hydro-theme="dark"] .hydro-nav-pill {
+  background: rgb(var(--hydro-teal-rgb) / 14%);
+  border-color: rgb(var(--hydro-teal-rgb) / 24%);
+  box-shadow:
+    inset 0 1px 0 rgb(255 255 255 / 12%),
+    0 6px 18px rgb(0 0 0 / 28%);
+}
+:root[data-hydro-theme="dark"] .hydro-nav-pill.is-hovering {
+  background: rgb(var(--hydro-teal-rgb) / 19%);
+  border-color: rgb(var(--hydro-teal-rgb) / 34%);
+}
+/* 缩放期间导航标签不再跳位，流体胶囊保持顺滑随行，不再闪烁消失 */
+.hydro-nav.is-nav-morphing .hydro-nav-pill {
+  transition: opacity 0.16s ease;
+}
+
+/* 磁吸元素：使用独立 CSS translate 属性，保留宿主原有 opacity / transform 过渡（如返回顶部按钮渐显） */
+[data-hydro-mag] {
+  transition:
+    translate 0.32s cubic-bezier(0.22, 1, 0.36, 1),
+    scale 0.22s cubic-bezier(0.22, 1, 0.36, 1),
+    opacity 0.28s cubic-bezier(0.22, 1, 0.36, 1),
+    transform 0.32s cubic-bezier(0.22, 1, 0.36, 1),
+    border-color 0.24s ease,
+    background-color 0.24s ease,
+    color 0.24s ease,
+    box-shadow 0.28s ease;
+}
+[data-hydro-mag].is-mag-active {
+  transition:
+    translate 0.1s linear,
+    scale 0.18s cubic-bezier(0.22, 1, 0.36, 1),
+    opacity 0.28s cubic-bezier(0.22, 1, 0.36, 1),
+    transform 0.32s cubic-bezier(0.22, 1, 0.36, 1),
+    border-color 0.24s ease,
+    background-color 0.24s ease,
+    color 0.24s ease,
+    box-shadow 0.28s ease;
+}
+[data-hydro-mag]:active {
+  scale: 0.955;
+}
+
+/* ===== 5. 非侵入式双态水环光标（hydro-ripple 预设专属） ===== */
+.hydro-follow-ring {
+  position: fixed;
+  top: 0;
+  left: 0;
+  z-index: 9990;
+  width: 28px;
+  height: 28px;
+  border-radius: 50%;
+  pointer-events: none;
+  opacity: 0;
+  border: 1.25px solid rgb(var(--hydro-teal-rgb) / 58%);
+  background: radial-gradient(circle, rgb(var(--hydro-teal-rgb) / 10%) 0%, transparent 72%);
+  box-shadow: 0 0 14px rgb(var(--hydro-teal-rgb) / 16%);
+  transform: translate3d(-100px, -100px, 0) translate(-50%, -50%) scale(0.72);
+  transition:
+    width 0.28s cubic-bezier(0.22, 1, 0.36, 1),
+    height 0.28s cubic-bezier(0.22, 1, 0.36, 1),
+    border-color 0.24s ease,
+    background-color 0.24s ease,
+    opacity 0.24s ease,
+    box-shadow 0.28s ease;
+  will-change: transform, width, height, opacity;
+}
+.hydro-follow-ring.is-visible {
+  opacity: 0.88;
+}
+.hydro-follow-ring.is-hover {
+  width: 42px;
+  height: 42px;
+  border-color: rgb(var(--hydro-teal-rgb) / 78%);
+  background: radial-gradient(circle, rgb(var(--hydro-teal-rgb) / 14%) 0%, transparent 74%);
+  box-shadow: 0 0 20px rgb(var(--hydro-teal-rgb) / 26%);
+}
+.hydro-follow-ring.is-down {
+  width: 22px;
+  height: 22px;
+  border-color: rgb(var(--hydro-coral-rgb) / 80%);
+  box-shadow: 0 0 16px rgb(var(--hydro-coral-rgb) / 30%);
+}
+.hydro-follow-ring.is-muted {
+  opacity: 0.12 !important;
+  width: 18px;
+  height: 18px;
+}
+.hydro-follow-ring.is-hidden {
+  opacity: 0 !important;
+}
+:root[data-hydro-theme="dark"] .hydro-follow-ring {
+  border-color: rgb(var(--hydro-teal-rgb) / 70%);
+  box-shadow: 0 0 18px rgb(var(--hydro-teal-rgb) / 24%);
+}
+
+/* ===== 6. 全站语义胶囊光标（star-chart 预设专属） ===== */
+.hydro-smart-cursor {
+  position: fixed;
+  top: 0;
+  left: 0;
+  z-index: 9992;
+  pointer-events: none;
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  min-width: 8px;
+  height: 8px;
+  padding: 0;
+  border-radius: 999px;
+  opacity: 0;
+  font-family: var(--hydro-font-mono, ui-monospace, monospace);
+  font-size: 0.68rem;
+  font-weight: 600;
+  letter-spacing: 0.09em;
+  line-height: 1;
+  white-space: nowrap;
+  color: #f6fffe;
+  background: rgb(var(--hydro-teal-rgb) / 86%);
+  border: 1px solid rgb(var(--hydro-teal-rgb) / 45%);
+  box-shadow: 0 4px 16px rgb(var(--hydro-teal-rgb) / 28%);
+  transform: translate3d(-100px, -100px, 0) translate(12px, 14px);
+  transition:
+    min-width 0.24s cubic-bezier(0.22, 1, 0.36, 1),
+    height 0.24s cubic-bezier(0.22, 1, 0.36, 1),
+    padding 0.24s cubic-bezier(0.22, 1, 0.36, 1),
+    background-color 0.22s ease,
+    border-color 0.22s ease,
+    opacity 0.2s ease,
+    box-shadow 0.24s ease;
+  will-change: transform, opacity;
+}
+.hydro-smart-cursor__label {
+  opacity: 0;
+  transform: scale(0.85);
+  transition: opacity 0.16s ease, transform 0.22s cubic-bezier(0.22, 1, 0.36, 1);
+}
+.hydro-smart-cursor.is-visible {
+  opacity: 0.92;
+}
+.hydro-smart-cursor.has-label {
+  min-width: 2.1rem;
+  height: 1.62rem;
+  padding: 0 0.62rem;
+  color: var(--hydro-solid);
+  background: rgb(255 255 255 / 88%);
+  border-color: rgb(var(--hydro-teal-rgb) / 42%);
+  box-shadow:
+    inset 0 1px 0 rgb(255 255 255 / 92%),
+    0 10px 26px rgb(0 0 0 / 13%);
+  -webkit-backdrop-filter: blur(14px) saturate(160%);
+  backdrop-filter: blur(14px) saturate(160%);
+}
+.hydro-smart-cursor.has-label .hydro-smart-cursor__label {
+  opacity: 1;
+  transform: scale(1);
+}
+:root[data-hydro-theme="dark"] .hydro-smart-cursor.has-label {
+  color: #e6fffc;
+  background: rgb(18 22 26 / 88%);
+  border-color: rgb(var(--hydro-teal-rgb) / 48%);
+  box-shadow:
+    inset 0 1px 0 rgb(255 255 255 / 12%),
+    0 12px 30px rgb(0 0 0 / 48%);
+}
+.hydro-smart-cursor.is-muted,
+.hydro-smart-cursor.is-hidden {
+  opacity: 0 !important;
+}
+
+/* ===== 7. 文章页顶部流光阅读进度丝带 ===== */
+.hydro-read-progress {
+  position: fixed;
+  top: 0;
+  left: 0;
+  right: 0;
+  height: 2.5px;
+  z-index: 1200;
+  pointer-events: none;
+  opacity: 0;
+  transition: opacity 0.28s ease;
+}
+.hydro-read-progress.is-active {
+  opacity: 1;
+}
+.hydro-read-progress__bar {
+  position: relative;
+  width: 100%;
+  height: 100%;
+  transform-origin: 0 50%;
+  transform: scaleX(var(--read-p, 0));
+  background: linear-gradient(
+    90deg,
+    rgb(var(--hydro-teal-rgb) / 86%) 0%,
+    rgb(var(--hydro-teal-rgb) / 100%) 72%,
+    rgb(var(--hydro-coral-rgb) / 92%) 100%
+  );
+  box-shadow: 0 0 10px rgb(var(--hydro-teal-rgb) / 45%);
+  will-change: transform;
+}
+
+/* ===== 8. 统一滚动阶梯渐显 & 星图幕布展开 ===== */
+.hydro-sr-pending {
+  opacity: 0;
+  transform: translate3d(0, 18px, 0);
+}
+.hydro-sr-in {
+  opacity: 1;
+  transform: translate3d(0, 0, 0);
+  transition:
+    opacity 0.58s cubic-bezier(0.22, 1, 0.36, 1) var(--sr-delay, 0ms),
+    transform 0.66s cubic-bezier(0.22, 1, 0.36, 1) var(--sr-delay, 0ms);
+}
+:root[data-hydro-motion-preset="star-chart"] .hydro-sr-curtain.hydro-sr-pending {
+  opacity: 0;
+  transform: translate3d(0, 14px, 0) scale(0.985);
+  clip-path: inset(0 0 16% 0 round 0.6rem);
+}
+:root[data-hydro-motion-preset="star-chart"] .hydro-sr-curtain.hydro-sr-in {
+  opacity: 1;
+  transform: translate3d(0, 0, 0) scale(1);
+  clip-path: inset(0 0 0% 0 round 0.6rem);
+  transition:
+    opacity 0.56s cubic-bezier(0.22, 1, 0.36, 1) var(--sr-delay, 0ms),
+    transform 0.68s cubic-bezier(0.22, 1, 0.36, 1) var(--sr-delay, 0ms),
+    clip-path 0.72s cubic-bezier(0.22, 1, 0.36, 1) var(--sr-delay, 0ms);
+}
+
+/* ===== 9. 按钮微水波点击反馈 ===== */
+.hydro-btn-ripple-host {
+  position: relative;
+  overflow: hidden;
+}
+.hydro-btn-ripple-wave {
+  position: absolute;
+  border-radius: 50%;
+  pointer-events: none;
+  transform: translate(-50%, -50%) scale(0);
+  background: radial-gradient(
+    circle,
+    rgb(var(--hydro-teal-rgb) / 34%) 0%,
+    rgb(var(--hydro-teal-rgb) / 12%) 56%,
+    transparent 76%
+  );
+  animation: hydro-btn-ripple-expand 0.58s cubic-bezier(0.22, 1, 0.36, 1) forwards;
+}
+@keyframes hydro-btn-ripple-expand {
+  0% {
+    opacity: 0.9;
+    transform: translate(-50%, -50%) scale(0);
+  }
+  100% {
+    opacity: 0;
+    transform: translate(-50%, -50%) scale(1);
+  }
+}
+
+/* ===== 10. 非选中微交互反馈（玻璃气泡、徽标旋转脉冲、标签与统计弹跳） ===== */
+.hydro-micro-tip {
+  --tip-accent-rgb: var(--hydro-teal-rgb);
+  position: fixed;
+  top: 0;
+  left: 0;
+  z-index: 9850;
+  display: inline-flex;
+  align-items: center;
+  gap: 0.44rem;
+  max-width: min(21rem, calc(100vw - 1.5rem));
+  padding: 0.44rem 0.78rem;
+  border-radius: 999px;
+  border: 1px solid rgb(var(--tip-accent-rgb) / 30%);
+  background: rgb(255 255 255 / 90%);
+  color: var(--hydro-solid);
+  font-size: 0.74rem;
+  font-weight: 500;
+  line-height: 1.35;
+  letter-spacing: 0.01em;
+  box-shadow:
+    inset 0 1px 0 rgb(255 255 255 / 95%),
+    0 12px 30px rgb(15 23 42 / 12%),
+    0 2px 10px rgb(var(--tip-accent-rgb) / 14%);
+  -webkit-backdrop-filter: blur(16px) saturate(165%);
+  backdrop-filter: blur(16px) saturate(165%);
+  pointer-events: none;
+  user-select: none;
+  -webkit-user-select: none;
+  opacity: 0;
+  transform: translate3d(-50%, 6px, 0) scale(0.95);
+  transition:
+    opacity 0.2s cubic-bezier(0.22, 1, 0.36, 1),
+    transform 0.28s cubic-bezier(0.22, 1, 0.36, 1);
+}
+.hydro-micro-tip.is-below {
+  transform: translate3d(-50%, -6px, 0) scale(0.95);
+}
+.hydro-micro-tip.is-visible {
+  opacity: 1;
+  transform: translate3d(-50%, 0, 0) scale(1);
+}
+.hydro-micro-tip.has-action {
+  pointer-events: auto;
+}
+.hydro-micro-tip__dot {
+  width: 0.42rem;
+  height: 0.42rem;
+  border-radius: 50%;
+  flex-shrink: 0;
+  background: rgb(var(--tip-accent-rgb));
+  box-shadow: 0 0 0 3px rgb(var(--tip-accent-rgb) / 20%);
+}
+.hydro-micro-tip__text {
+  white-space: nowrap;
+  overflow: hidden;
+  text-overflow: ellipsis;
+}
+.hydro-micro-tip__link {
+  flex-shrink: 0;
+  display: inline-flex;
+  align-items: center;
+  gap: 0.16rem;
+  margin-left: 0.12rem;
+  padding: 0.12rem 0.46rem;
+  border-radius: 999px;
+  background: rgb(var(--tip-accent-rgb) / 12%);
+  color: rgb(var(--tip-accent-rgb));
+  font-size: 0.69rem;
+  font-weight: 700;
+  text-decoration: none;
+  transition: background-color 0.2s ease, transform 0.2s ease;
+}
+.hydro-micro-tip__link:hover {
+  background: rgb(var(--tip-accent-rgb) / 22%);
+  transform: translateY(-0.5px);
+}
+:root[data-hydro-theme="dark"] .hydro-micro-tip {
+  background: rgb(20 24 28 / 90%);
+  color: #f3f7f6;
+  border-color: rgb(var(--tip-accent-rgb) / 38%);
+  box-shadow:
+    inset 0 1px 0 rgb(255 255 255 / 12%),
+    0 16px 36px rgb(0 0 0 / 50%),
+    0 2px 12px rgb(var(--tip-accent-rgb) / 18%);
+}
+:root[data-hydro-theme="dark"] .hydro-micro-tip__link {
+  background: rgb(var(--tip-accent-rgb) / 18%);
+}
+@media (max-width: 640px) {
+  .hydro-micro-tip__text {
+    white-space: normal;
+  }
+}
+
+@keyframes hydro-mark-spin {
+  0% {
+    transform: rotate(0deg) scale(1);
+  }
+  26% {
+    transform: rotate(-16deg) scale(0.92);
+  }
+  74% {
+    transform: rotate(374deg) scale(1.08);
+  }
+  100% {
+    transform: rotate(360deg) scale(1);
+  }
+}
+@keyframes hydro-mark-halo {
+  0% {
+    opacity: 0.72;
+    transform: scale(0.88);
+  }
+  100% {
+    opacity: 0;
+    transform: scale(1.72);
+  }
+}
+@keyframes hydro-chip-pop {
+  0% {
+    transform: translateY(-2px) scale(1);
+  }
+  35% {
+    transform: translateY(0) scale(0.92);
+  }
+  72% {
+    transform: translateY(-3px) scale(1.06);
+  }
+  100% {
+    transform: translateY(-2px) scale(1);
+  }
+}
+@keyframes hydro-stat-pop {
+  0% {
+    transform: scale(1);
+  }
+  40% {
+    transform: scale(1.14);
+  }
+  100% {
+    transform: scale(1);
+  }
+}
+.hydro-sidebar-profile__mark.is-mark-burst {
+  animation: hydro-mark-spin 0.68s cubic-bezier(0.22, 1, 0.36, 1);
+}
+.hydro-sidebar-profile__mark::after {
+  content: "";
+  position: absolute;
+  inset: -2px;
+  border-radius: inherit;
+  border: 1.5px solid rgb(var(--hydro-teal-rgb) / 68%);
+  pointer-events: none;
+  opacity: 0;
+}
+.hydro-sidebar-profile__mark.is-mark-burst::after {
+  animation: hydro-mark-halo 0.64s cubic-bezier(0.22, 1, 0.36, 1) forwards;
+}
+.hydro-sp2__tags span.is-chip-pop,
+.hydro-home-poster__eyebrow.is-chip-pop,
+.hydro-home-sticker.is-chip-pop {
+  animation: hydro-chip-pop 0.38s cubic-bezier(0.22, 1, 0.36, 1);
+}
+.hydro-sidebar-profile__stats > div.is-stat-pop dd,
+.hydro-about__stat.is-stat-pop strong {
+  animation: hydro-stat-pop 0.36s cubic-bezier(0.22, 1, 0.36, 1);
+  color: var(--hydro-teal);
+}
+
+/* ===== 11. 原生跨页 MPA View Transitions（仅作用于 hydro-nav 类型，绝不干扰圆形切肤） ===== */
+@keyframes hydro-mpa-out {
+  from {
+    opacity: 1;
+    transform: translate3d(0, 0, 0);
+  }
+  to {
+    opacity: 0;
+    transform: translate3d(0, -6px, 0);
+  }
+}
+@keyframes hydro-mpa-in {
+  from {
+    opacity: 0;
+    transform: translate3d(0, 10px, 0);
+  }
+  to {
+    opacity: 1;
+    transform: translate3d(0, 0, 0);
+  }
+}
+html:active-view-transition-type(hydro-nav) .hydro-nav {
+  view-transition-name: hydro-header;
+}
+html:active-view-transition-type(hydro-nav)::view-transition-old(root) {
+  animation: hydro-mpa-out 0.17s cubic-bezier(0.4, 0, 1, 1) both;
+}
+html:active-view-transition-type(hydro-nav)::view-transition-new(root) {
+  animation: hydro-mpa-in 0.28s cubic-bezier(0.22, 1, 0.36, 1) both;
+}
+html:active-view-transition-type(hydro-nav)::view-transition-old(hydro-header),
+html:active-view-transition-type(hydro-nav)::view-transition-new(hydro-header) {
+  animation: none;
+}
+
+/* ===== 11. 无障碍减少动态 / 触控端 / 关闭状态安全降级 ===== */
+@media (hover: none), (pointer: coarse) {
+  .hydro-follow-ring,
+  .hydro-smart-cursor,
+  .hydro-blueprint-grid,
+  .hydro-spot-layer {
+    display: none !important;
+  }
+}
+@media (prefers-reduced-motion: reduce) {
+  .hydro-ambient-aura,
+  .hydro-blueprint-grid,
+  .hydro-follow-ring,
+  .hydro-smart-cursor,
+  .hydro-spot-layer,
+  .hydro-nav-pill {
+    display: none !important;
+  }
+  .hydro-sr-pending {
+    opacity: 1 !important;
+    transform: none !important;
+    clip-path: none !important;
+  }
+  html:active-view-transition-type(hydro-nav)::view-transition-old(root),
+  html:active-view-transition-type(hydro-nav)::view-transition-new(root) {
+    animation: none !important;
+  }
+  .hydro-sidebar-profile__mark.is-mark-burst,
+  .hydro-sidebar-profile__mark.is-mark-burst::after,
+  .hydro-sp2__tags span.is-chip-pop,
+  .hydro-home-poster__eyebrow.is-chip-pop,
+  .hydro-home-sticker.is-chip-pop,
+  .hydro-sidebar-profile__stats > div.is-stat-pop dd,
+  .hydro-about__stat.is-stat-pop strong {
+    animation: none !important;
+  }
+}
+:root[data-hydro-motion="off"] .hydro-ambient-aura,
+:root[data-hydro-motion="off"] .hydro-blueprint-grid,
+:root[data-hydro-motion="off"] .hydro-follow-ring,
+:root[data-hydro-motion="off"] .hydro-smart-cursor,
+:root[data-hydro-motion="off"] .hydro-spot-layer,
+:root[data-hydro-motion="off"] .hydro-nav-pill,
+:root[data-hydro-motion-engine="legacy"] .hydro-ambient-aura,
+:root[data-hydro-motion-engine="legacy"] .hydro-blueprint-grid,
+:root[data-hydro-motion-engine="legacy"] .hydro-follow-ring,
+:root[data-hydro-motion-engine="legacy"] .hydro-smart-cursor,
+:root[data-hydro-motion-engine="legacy"] .hydro-spot-layer,
+:root[data-hydro-motion-engine="legacy"] .hydro-nav-pill {
+  display: none !important;
+}

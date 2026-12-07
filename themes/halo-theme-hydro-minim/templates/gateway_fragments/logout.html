@@ -1,0 +1,27 @@
+<form th:fragment="form" class="halo-form" id="logout-form" name="logout-form" th:action="@{/logout}" method="post">
+  <div class="user-info" th:object="${user}">
+    <img th:if="*{spec.avatar}" th:src="*{spec.avatar}" class="user-avatar" alt="" />
+    <span th:unless="*{spec.avatar}" class="user-avatar user-avatar--fallback" aria-hidden="true">
+      <svg viewBox="0 0 24 24">
+        <circle cx="12" cy="8" r="3.5"></circle>
+        <path d="M5 20c.8-4 3.1-6 7-6s6.2 2 7 6"></path>
+      </svg>
+    </span>
+    <div class="user-details">
+      <span th:text="#{form.currentUser.label}"></span>
+      <span class="user-name" th:text="|*{spec.displayName}(@*{metadata.name})|"></span>
+    </div>
+  </div>
+  <div class="form-item">
+    <button type="submit" aria-describedby="hydro-logout-note">
+      <span th:text="#{auth.logout.submit}">退出登录</span>
+      <svg class="hydro-auth-button__icon" viewBox="0 0 24 24" aria-hidden="true">
+        <path d="M10 5H6a2 2 0 0 0-2 2v10a2 2 0 0 0 2 2h4M14 8l4 4-4 4M9 12h9"></path>
+      </svg>
+    </button>
+  </div>
+
+  <div class="form-item">
+    <a href="javascript:history.back()" class="cancel-link" th:text="#{form.cancel}"> </a>
+  </div>
+</form>

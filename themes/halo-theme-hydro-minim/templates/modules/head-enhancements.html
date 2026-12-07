@@ -1,0 +1,113 @@
+<th:block
+  th:fragment="head"
+  th:with="
+    typoConfig=${theme.config.presentation?.typography},
+    enableCustomFonts=${typoConfig == null or typoConfig.enable_custom_fonts != false},
+    enableLiteraryFont=${enableCustomFonts and (typoConfig == null or typoConfig.enable_literary_font != false)},
+    enableMonoMetrics=${typoConfig == null or typoConfig.enable_mono_metrics != false},
+    fontWeightStyle=${#strings.isEmpty(typoConfig?.weight_style) ? 'soft' : typoConfig.weight_style},
+    motionConfig=${theme.config.presentation?.motion},
+    motionEnabled=${motionConfig == null or motionConfig.enable_motion != false},
+    motionPreset=${#strings.isEmpty(motionConfig?.motion_preset) ? 'quiet-flow' : motionConfig.motion_preset},
+    motionV2=${motionEnabled and motionPreset != 'minimal'},
+    enableAura=${motionConfig == null or motionConfig.enable_ambient_aura != false},
+    enableClickRipple=${motionConfig == null or motionConfig.enable_click_ripple != false},
+    enableCardSpotlight=${motionConfig == null or motionConfig.enable_card_spotlight != false},
+    enableMagneticNav=${motionConfig == null or motionConfig.enable_magnetic_nav != false},
+    enablePageTransitions=${motionConfig == null or motionConfig.enable_page_transitions != false},
+    enableBlueprintGrid=${motionPreset == 'star-chart' or (motionConfig != null and motionConfig.enable_blueprint_grid == true)}
+  "
+>
+  <meta
+    name="hydro-typography-config"
+    th:attr="
+      data-fonts=${enableCustomFonts ? 'on' : 'off'},
+      data-weight=${fontWeightStyle},
+      data-literary=${enableLiteraryFont ? 'on' : 'off'},
+      data-mono-metrics=${enableMonoMetrics ? 'on' : 'off'}
+    "
+  />
+  <meta
+    name="hydro-motion-config"
+    th:attr="
+      data-engine=${motionV2 ? 'v2' : 'legacy'},
+      data-preset=${motionPreset},
+      data-aura=${enableAura ? 'on' : 'off'},
+      data-ripple=${enableClickRipple ? 'on' : 'off'},
+      data-spotlight=${enableCardSpotlight ? 'on' : 'off'},
+      data-nav=${enableMagneticNav ? 'on' : 'off'},
+      data-transitions=${enablePageTransitions ? 'on' : 'off'},
+      data-blueprint=${enableBlueprintGrid ? 'on' : 'off'}
+    "
+  />
+  <script th:inline="none">
+    (() => {
+      const r = document.documentElement;
+      const m = document.querySelector('meta[name="hydro-typography-config"]');
+      if (m) {
+        r.dataset.hydroCustomFonts = m.dataset.fonts || "on";
+        r.dataset.hydroFontWeight = m.dataset.weight || "soft";
+        r.dataset.hydroFontLiterary = m.dataset.literary || "on";
+        r.dataset.hydroFontMonoMetrics = m.dataset.monoMetrics || "on";
+      }
+      const mc = document.querySelector('meta[name="hydro-motion-config"]');
+      if (mc) {
+        r.dataset.hydroMotionEngine = mc.dataset.engine || "v2";
+        r.dataset.hydroMotionPreset = mc.dataset.preset || "quiet-flow";
+        r.dataset.hydroMotionAura = mc.dataset.aura || "on";
+        r.dataset.hydroMotionRipple = mc.dataset.ripple || "on";
+        r.dataset.hydroMotionSpotlight = mc.dataset.spotlight || "on";
+        r.dataset.hydroMotionNav = mc.dataset.nav || "on";
+        r.dataset.hydroMotionTransitions = mc.dataset.transitions || "on";
+        r.dataset.hydroMotionBlueprint = mc.dataset.blueprint || "off";
+      }
+    })();
+  </script>
+  <style th:if="${motionV2 and enablePageTransitions}">
+    @view-transition {
+      navigation: auto;
+      types: hydro-nav;
+    }
+  </style>
+  <th:block th:if="${enableCustomFonts}">
+    <link
+      rel="preload"
+      as="font"
+      type="font/woff2"
+      crossorigin
+      href="/themes/halo-theme-hydro-minim/assets/fonts/jetbrains-mono/jetbrains-mono-latin-wght-normal.woff2"
+    />
+    <link
+      rel="stylesheet"
+      href="/themes/halo-theme-hydro-minim/assets/fonts/harmonyos-sans.css?v=1"
+      media="print"
+      onload="this.media='all'"
+    />
+    <link
+      th:if="${enableLiteraryFont}"
+      rel="stylesheet"
+      href="/themes/halo-theme-hydro-minim/assets/fonts/lxgw-wenkai.css?v=1"
+      media="print"
+      onload="this.media='all'"
+    />
+    <noscript>
+      <link rel="stylesheet" href="/themes/halo-theme-hydro-minim/assets/fonts/harmonyos-sans.css?v=1" />
+      <link
+        th:if="${enableLiteraryFont}"
+        rel="stylesheet"
+        href="/themes/halo-theme-hydro-minim/assets/fonts/lxgw-wenkai.css?v=1"
+      />
+    </noscript>
+  </th:block>
+  <link rel="stylesheet" href="/themes/halo-theme-hydro-minim/assets/css/hydro-typography.css?v=22" />
+  <link rel="stylesheet" href="/themes/halo-theme-hydro-minim/assets/css/hydro-layout-polish.css?v=36" />
+  <link rel="stylesheet" href="/themes/halo-theme-hydro-minim/assets/css/hydro-theme-system.css?v=22" />
+  <link rel="stylesheet" href="/themes/halo-theme-hydro-minim/assets/css/hydro-auth.css?v=33" />
+  <link rel="stylesheet" href="/themes/halo-theme-hydro-minim/assets/css/hydro-motion.css?v=34" />
+  <script defer src="/themes/halo-theme-hydro-minim/assets/js/hydro-auth.js?v=32"></script>
+  <script defer src="/themes/halo-theme-hydro-minim/assets/js/hydro-motion.js?v=36"></script>
+  <style
+    th:if="${not #strings.isEmpty(theme.config.advanced?.inject?.code_css)}"
+    th:utext="${theme.config.advanced.inject.code_css}"
+  ></style>
+</th:block>

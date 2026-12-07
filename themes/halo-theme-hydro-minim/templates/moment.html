@@ -1,0 +1,641 @@
+<!doctype html>
+<html
+  th:lang="${#locale.toLanguageTag}"
+  th:style="|--hydro-light-bg:${theme.config.presentation?.color?.background_color ?: '#F3F3F3'}; --hydro-dark-bg:${theme.config.presentation?.color?.dark_background_color ?: '#101112'}; --hydro-coral-light:${theme.config.presentation?.color?.accent_color ?: '#FF6B6B'}; --hydro-coral-dark:${theme.config.presentation?.color?.dark_accent_color ?: theme.config.presentation?.color?.accent_color ?: '#FF8A8A'};|"
+  th:attr="
+    data-theme-default=${theme.config.presentation?.color?.color_scheme ?: 'auto'},
+    data-hydro-smooth-scroll=${theme.config.presentation?.motion == null or theme.config.presentation.motion.smooth_scroll != false},
+    data-hydro-motion=${(theme.config.presentation?.motion == null or theme.config.presentation.motion.enable_motion != false) ? 'on' : 'off'},
+    data-hydro-theme-transition=${theme.config.presentation?.motion == null or theme.config.presentation.motion.enable_theme_transition != false},
+    data-hydro-hero-motion=${theme.config.presentation?.motion == null or theme.config.presentation.motion.enable_hero_motion != false},
+    data-hydro-card-hover=${theme.config.presentation?.motion == null or theme.config.presentation.motion.enable_card_hover != false},
+    data-hydro-lightbox=${theme.config.presentation?.motion == null or theme.config.presentation.motion.enable_lightbox != false},
+    data-hydro-hitokoto-plugin-available=${pluginFinder.available('hitokoto-hub')},
+    data-hydro-hitokoto-embed-enabled=${theme.config.plugins?.hitokoto == null or theme.config.plugins.hitokoto.enable_embed != false}
+  "
+  xmlns:th="http://www.thymeleaf.org"
+>
+  <head>
+    <meta charset="UTF-8" />
+<meta http-equiv="X-UA-Compatible" content="IE=edge" />
+<meta name="viewport" content="width=device-width, initial-scale=1, maximum-scale=2" />
+<meta
+  name="theme-color"
+  media="(prefers-color-scheme: light)"
+  th:content="${theme.config.presentation?.color?.background_color ?: '#F3F3F3'}"
+/>
+<meta
+  name="theme-color"
+  media="(prefers-color-scheme: dark)"
+  th:content="${theme.config.presentation?.color?.dark_background_color ?: '#101112'}"
+/>
+<link
+  rel="icon"
+  type="image/svg+xml"
+  th:with="faviconHref = ${site.favicon ?: (theme.config.identity?.brand == null || #strings.isEmpty(theme.config.identity.brand.logo) ? #theme.assets('/brand/huangsu-station-mark.svg') : theme.config.identity.brand.logo)}"
+  th:href="${faviconHref}"
+/>
+<th:block
+  th:if="${not #strings.isEmpty(theme.config.advanced?.inject?.head_html)}"
+  th:utext="${theme.config.advanced.inject.head_html}"
+/>
+<script th:inline="javascript">
+  (() => {
+    try {
+      if ("scrollRestoration" in window.history) {
+        window.history.scrollRestoration = "manual";
+      }
+    } catch {
+      // Ignore history access failures in embedded browsers.
+    }
+
+    const root = document.documentElement;
+    const defaultMode =
+      root.dataset.themeDefault || /*[[${theme.config.presentation?.color?.color_scheme ?: 'auto'}]]*/ "auto";
+    let storedMode = null;
+    try {
+      storedMode = window.localStorage.getItem("hydro-color-scheme");
+    } catch {
+      storedMode = null;
+    }
+    const validMode = storedMode === "light" || storedMode === "dark" || storedMode === "auto" ? storedMode : null;
+    const requestedMode = validMode || defaultMode || "auto";
+    const prefersDark = window.matchMedia("(prefers-color-scheme: dark)").matches;
+    const resolvedMode = requestedMode === "dark" || (requestedMode === "auto" && prefersDark) ? "dark" : "light";
+    
+    root.dataset.hydroTheme = resolvedMode;
+    root.dataset.theme = resolvedMode;
+    root.dataset.mode = resolvedMode;
+    root.dataset.colorScheme = requestedMode;
+    root.style.colorScheme = resolvedMode;
+    root.classList.toggle("dark", resolvedMode === "dark");
+    root.classList.toggle("light", resolvedMode === "light");
+    root.classList.toggle("color-scheme-dark", requestedMode === "dark");
+    root.classList.toggle("color-scheme-light", requestedMode === "light");
+    root.classList.toggle("color-scheme-auto", requestedMode === "auto");
+    const themeBg = (root.style.getPropertyValue(resolvedMode === "dark" ? "--hydro-dark-bg" : "--hydro-light-bg") || (resolvedMode === "dark" ? "#101112" : "#F3F3F3")).trim();
+    document.querySelectorAll('meta[name="theme-color"]').forEach((m) => { m.removeAttribute("media"); m.setAttribute("content", themeBg); });
+  })();
+</script>
+
+    
+    <title th:text="|${theme.config.plugins?.moments?.detail_title ?: '瞬间详情'} - ${site.title}|">瞬间详情</title>
+  
+    <script type="module" crossorigin src="/themes/halo-theme-hydro-minim/assets/modulepreload-polyfill-BM1gQmJw.js"></script>
+    <script type="module" crossorigin src="/themes/halo-theme-hydro-minim/assets/vendor~archives~author~bangumis~categories~category~doc-catalog~doc~docs~equipments~friends~uezd0z11-CpM0iNKJ.js"></script>
+    <script type="module" crossorigin src="/themes/halo-theme-hydro-minim/assets/main-0gV2zhOT.js?v=32"></script>
+    <link rel="stylesheet" crossorigin href="/themes/halo-theme-hydro-minim/assets/main-CnEKrXZL.css">
+    <th:block th:replace="~{modules/head-enhancements :: head}" />
+  </head>
+  <body
+    class="hydro-page"
+    th:attr="
+      data-smooth-scroll=${theme.config.presentation?.motion == null or theme.config.presentation.motion.smooth_scroll != false},
+      data-enable-motion=${theme.config.presentation?.motion == null or theme.config.presentation.motion.enable_motion != false},
+      data-theme-transition=${theme.config.presentation?.motion == null or theme.config.presentation.motion.enable_theme_transition != false},
+      data-enable-hero-motion=${theme.config.presentation?.motion == null or theme.config.presentation.motion.enable_hero_motion != false},
+      data-enable-card-hover=${theme.config.presentation?.motion == null or theme.config.presentation.motion.enable_card_hover != false},
+      data-enable-lightbox=${theme.config.presentation?.motion == null or theme.config.presentation.motion.enable_lightbox != false},
+      data-theme-to-light-label=${theme.config.presentation?.theme_toggle?.to_light_label ?: '切换为浅色模式'},
+      data-theme-to-dark-label=${theme.config.presentation?.theme_toggle?.to_dark_label ?: '切换为深色模式'},
+      data-allow-color-switch=${theme.config.navigation?.header == null or theme.config.navigation.header.allow_color_switch != false},
+      data-member-plugin-available=${pluginFinder.available('PluginMember')},
+      data-member-authenticated=${#authorization.expression('isAuthenticated()')},
+      data-back-to-top-threshold=${theme.config.navigation?.floating?.back_to_top_threshold ?: 100},
+      data-post-share-copied-text=${theme.config.content?.post?.share_copied_text ?: '已复制'},
+      data-post-share-copy-prompt-title=${theme.config.content?.post?.copy_prompt_title ?: '复制链接'},
+      data-post-upvote-error-text=${theme.config.content?.post?.upvote_error_text ?: '点赞失败，请稍后再试'},
+      data-moment-upvote-error-text=${theme.config.plugins?.moments?.upvote_error_text ?: (theme.config.content?.post?.upvote_error_text ?: '点赞失败，请稍后再试')},
+      data-doc-toc-empty-text=${theme.config.plugins?.docs?.toc_empty_text ?: '无目录'}
+    "
+  >
+    <canvas
+      th:if="${theme.config.presentation?.motion == null or (theme.config.presentation.motion.enable_motion != false and theme.config.presentation.motion.enable_background_particles != false)}"
+      th:attr="
+        data-hydro-particle-desktop-count=${theme.config.presentation?.motion?.background_particle_desktop_count ?: 65},
+        data-hydro-particle-mobile-count=${theme.config.presentation?.motion?.background_particle_mobile_count ?: 24},
+        data-hydro-particle-size=${theme.config.presentation?.motion?.background_particle_size ?: 100},
+        data-hydro-particle-opacity=${theme.config.presentation?.motion?.background_particle_opacity ?: 100},
+        data-hydro-particle-orbits=${theme.config.presentation?.motion == null or theme.config.presentation.motion.background_particle_orbits != false},
+        data-hydro-particle-pointer=${theme.config.presentation?.motion == null or theme.config.presentation.motion.background_particle_pointer != false},
+        data-hydro-particle-pointer-radius=${theme.config.presentation?.motion?.background_particle_pointer_radius ?: 180},
+        data-hydro-particle-pointer-strength=${theme.config.presentation?.motion?.background_particle_pointer_strength ?: 24}
+      "
+      class="hydro-particle-field"
+      data-hydro-background-particles
+      aria-hidden="true"
+    ></canvas>
+
+    <div
+      th:if="${theme.config.presentation?.motion == null or theme.config.presentation.motion.show_grain != false}"
+      class="grain-overlay"
+      aria-hidden="true"
+    ></div>
+
+    <th:block th:replace="~{modules/header}" />
+
+    <main>
+      
+  
+
+  <section class="hydro-moment-detail-page" th:with="content=${moment.spec.content}">
+    <div class="hydro-container">
+      <nav class="hydro-moment-detail-back" aria-label="瞬间导航">
+        <a th:href="@{/moments}">
+          <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M19 12H5M12 19l-7-7 7-7"></path></svg>
+          <span th:text="${theme.config.plugins?.moments?.detail_back_label ?: '返回瞬间'}">返回瞬间</span>
+        </a>
+      </nav>
+
+      <header class="hydro-moment-detail-hero">
+        <p th:text="${theme.config.plugins?.moments?.detail_eyebrow ?: 'Hydro-Minim / Moment'}">Hydro-Minim / Moment</p>
+        <h1 th:text="${theme.config.plugins?.moments?.detail_title ?: '瞬间详情'}">瞬间详情</h1>
+        <dl>
+          <div>
+            <dt th:text="${theme.config.plugins?.moments?.detail_release_label ?: 'Release'}">Release</dt>
+            <dd th:text="${#dates.format(moment.spec.releaseTime, 'yyyy.MM.dd HH:mm')}">2026.05.12 12:00</dd>
+          </div>
+          <div th:if="${moment.owner != null}">
+            <dt th:text="${theme.config.plugins?.moments?.detail_author_label ?: 'Author'}">Author</dt>
+            <dd th:text="${moment.owner.displayName}">Hydro</dd>
+          </div>
+        </dl>
+      </header>
+
+      <div class="hydro-moment-detail-shell">
+        <article class="hydro-moment hydro-moment--detail hydro-moment-detail-layout is-visible" data-moment>
+          <main
+            class="hydro-moment-detail-story"
+            th:with="hasMomentMedia=${content != null and not #lists.isEmpty(content.medium)},
+              hasMomentCopy=${(content != null and not #strings.isEmpty(content.html)) or not #lists.isEmpty(moment.spec.tags)}"
+          >
+            <div
+              class="hydro-moment__card hydro-moment-detail-card"
+              th:classappend="${hasMomentMedia ? (hasMomentCopy ? ' hydro-moment-detail-card--media' : ' hydro-moment-detail-card--media hydro-moment-detail-card--media-only') : ' hydro-moment-detail-card--text'}"
+            >
+              <div class="hydro-moment__media hydro-moment-detail-media" th:if="${hasMomentMedia}">
+                <div
+                  class="hydro-moment__photos"
+                  th:classappend="${#lists.size(content.medium) == 1 ? 'is-single' : (
+                    #lists.size(content.medium) == 2 ? 'is-double' : '')}"
+                >
+                  <button
+                    class="hydro-moment__photo"
+                    th:each="media : ${content.medium}"
+                    th:if="${media.type.name == 'PHOTO'}"
+                    th:attr="data-src=${media.url},data-alt='瞬间图片'"
+                    data-lightbox-trigger
+                  >
+                    <img th:src="${media.url}" alt="瞬间图片" loading="lazy" />
+                  </button>
+                </div>
+
+                <div class="hydro-moment__attachments">
+                  <figure
+                    class="hydro-moment__video"
+                    th:each="media : ${content.medium}"
+                    th:if="${media.type.name == 'VIDEO'}"
+                  >
+                    <video th:src="${media.url}" controls preload="metadata"></video>
+                    <figcaption>Video</figcaption>
+                  </figure>
+
+                  <figure
+                    class="hydro-moment__audio"
+                    th:each="media : ${content.medium}"
+                    th:if="${media.type.name == 'AUDIO'}"
+                  >
+                    <span aria-hidden="true">
+                      <svg viewBox="0 0 24 24">
+                        <path d="M9 18V5l10-2v13"></path>
+                        <circle cx="6" cy="18" r="3"></circle>
+                        <circle cx="16" cy="16" r="3"></circle>
+                      </svg>
+                    </span>
+                    <figcaption>Audio</figcaption>
+                    <audio th:src="${media.url}" controls></audio>
+                  </figure>
+                </div>
+              </div>
+
+              <div class="hydro-moment-detail-copy" th:if="${hasMomentCopy}">
+                <div
+                  class="hydro-moment-detail-card__body"
+                  th:if="${content != null and not #strings.isEmpty(content.html)}"
+                >
+                  <div
+                    class="hydro-moment__content hydro-prose hydro-moment-rich"
+                    data-hydro-moment-content
+                    th:utext="${content.html}"
+                  ></div>
+                </div>
+
+                <footer
+                  class="hydro-moment__footer hydro-moment-detail-footer"
+                  th:if="${not #lists.isEmpty(moment.spec.tags)}"
+                >
+                  <div class="hydro-moment__tags">
+                    <a th:each="tag : ${moment.spec.tags}" th:href="|/moments?tag=${tag}|">
+                      <span>#</span>
+                      <b th:text="${tag}">tag</b>
+                    </a>
+                  </div>
+                </footer>
+              </div>
+            </div>
+          </main>
+
+          <aside class="hydro-moment-detail-aside" aria-label="瞬间信息">
+            <section
+              class="hydro-moment-detail-panel hydro-moment-detail-panel--author"
+              th:if="${moment.owner != null}"
+              th:with="ownerName=${not #strings.isEmpty(moment.owner.displayName) ? moment.owner.displayName : 'Hydro'},
+                ownerInitial=${not #strings.isEmpty(ownerName) ? #strings.substring(ownerName, 0, 1) : 'H'}"
+            >
+              <p>Author</p>
+              <div class="hydro-moment-detail-author">
+                <div class="hydro-moment-detail-author__avatar" aria-hidden="true">
+                  <img
+                    th:if="${not #strings.isEmpty(moment.owner.avatar)}"
+                    th:src="${moment.owner.avatar}"
+                    th:alt="${ownerName}"
+                    loading="lazy"
+                  />
+                  <span th:if="${#strings.isEmpty(moment.owner.avatar)}" th:text="${ownerInitial}">H</span>
+                </div>
+                <div class="hydro-moment-detail-author__body">
+                  <strong th:text="${ownerName}">Hydro</strong>
+                  <span class="hydro-moment-detail-author__profile">瞬间发布者</span>
+                  <p th:text="|${ownerName} 发布了这条瞬间|">Hydro 发布了这条瞬间</p>
+                </div>
+              </div>
+            </section>
+
+            <section class="hydro-moment-detail-panel">
+              <p>Moment Info</p>
+              <dl class="hydro-moment-detail-info">
+                <div>
+                  <dt th:text="${theme.config.plugins?.moments?.detail_release_label ?: 'Release'}">Release</dt>
+                  <dd th:text="${#dates.format(moment.spec.releaseTime, 'yyyy.MM.dd HH:mm')}">2026.05.12 12:00</dd>
+                </div>
+                <div>
+                  <dt>Likes</dt>
+                  <dd th:text="${moment.stats.upvote ?: 0}">0</dd>
+                </div>
+                <div
+                  th:if="${theme.config.plugins?.moments == null or theme.config.plugins.moments.enable_comment != false}"
+                >
+                  <dt>Comments</dt>
+                  <dd th:text="${moment.stats.approvedComment ?: 0}">0</dd>
+                </div>
+              </dl>
+            </section>
+
+            <section
+              class="hydro-moment-detail-panel hydro-moment-detail-panel--actions"
+              th:if="${theme.config.plugins?.moments == null or theme.config.plugins.moments.enable_upvote != false or theme.config.plugins.moments.enable_comment != false or theme.config.plugins.moments.enable_share_poster != false}"
+            >
+              <p>Actions</p>
+              <div class="hydro-moment__actions hydro-moment-detail-actions">
+                <button
+                  th:if="${theme.config.plugins?.moments == null or theme.config.plugins.moments.enable_upvote != false}"
+                  class="hydro-moment__action hydro-moment__upvote"
+                  type="button"
+                  th:attr="data-moment-upvote=${moment.metadata.name},aria-label=|点赞 ${moment.metadata.name}|"
+                >
+                  <span class="hydro-moment-detail-action-label">
+                    <svg viewBox="0 0 24 24" aria-hidden="true">
+                      <path
+                        d="M20.8 4.6a5.5 5.5 0 0 0-7.8 0L12 5.6l-1-1a5.5 5.5 0 0 0-7.8 7.8l1 1L12 21l7.8-7.6 1-1a5.5 5.5 0 0 0 0-7.8Z"
+                      ></path>
+                    </svg>
+                    <b>喜欢</b>
+                  </span>
+                  <span th:attr="data-upvote-moment-name=${moment.metadata.name}" th:text="${moment.stats.upvote ?: 0}"
+                    >0</span
+                  >
+                </button>
+                <a
+                  th:if="${theme.config.plugins?.moments == null or theme.config.plugins.moments.enable_comment != false}"
+                  class="hydro-moment__action"
+                  href="#comment"
+                >
+                  <span class="hydro-moment-detail-action-label">
+                    <svg viewBox="0 0 24 24" aria-hidden="true">
+                      <path d="M21 15a4 4 0 0 1-4 4H8l-5 3V7a4 4 0 0 1 4-4h10a4 4 0 0 1 4 4Z"></path>
+                    </svg>
+                    <b>评论</b>
+                  </span>
+                  <span th:text="${moment.stats.approvedComment ?: 0}">0</span>
+                </a>
+                <button
+                  th:if="${theme.config.plugins?.moments == null or theme.config.plugins.moments.enable_share_poster != false}"
+                  class="hydro-moment__action"
+                  type="button"
+                  data-hydro-moment-poster-open
+                  data-hydro-poster-open
+                  aria-controls="hydro-moment-poster"
+                  aria-expanded="false"
+                >
+                  <span class="hydro-moment-detail-action-label">
+                    <svg viewBox="0 0 24 24" aria-hidden="true">
+                      <path d="M7 17 17 7M9 7h8v8"></path>
+                    </svg>
+                    <b th:text="${theme.config.plugins?.moments?.share_poster_label ?: '分享海报'}">分享海报</b>
+                  </span>
+                  <span>生成</span>
+                </button>
+              </div>
+            </section>
+
+            <section class="hydro-moment-detail-panel hydro-moment-detail-panel--navigation">
+              <p>Navigation</p>
+              <nav
+                class="hydro-moment-detail-navlist"
+                aria-label="瞬间详情导航"
+                th:with="momentCursor=${momentFinder.list(1, 100).items}, momentCursorCount=${#lists.size(momentCursor)}"
+              >
+                <th:block th:each="candidate, candidateStat : ${momentCursor}">
+                  <a
+                    class="hydro-moment-detail-navitem hydro-moment-detail-navitem--previous"
+                    th:if="${candidate.metadata.name == moment.metadata.name and candidateStat.index > 0}"
+                    th:with="targetMoment=${momentCursor.get(candidateStat.index - 1)}"
+                    th:href="|/moments/${targetMoment.metadata.name}|"
+                    th:attr="aria-label=|查看上一条瞬间：${#dates.format(targetMoment.spec.releaseTime, 'yyyy.MM.dd HH:mm')}|"
+                  >
+                    <span class="hydro-moment-detail-navitem__mark" aria-hidden="true">↑</span>
+                    <small>查看上一条</small>
+                    <b th:text="${#dates.format(targetMoment.spec.releaseTime, 'MM.dd HH:mm')}">05.04 18:42</b>
+                  </a>
+                  <a
+                    class="hydro-moment-detail-navitem hydro-moment-detail-navitem--next"
+                    th:if="${candidate.metadata.name == moment.metadata.name and candidateStat.index + 1 < momentCursorCount}"
+                    th:with="targetMoment=${momentCursor.get(candidateStat.index + 1)}"
+                    th:href="|/moments/${targetMoment.metadata.name}|"
+                    th:attr="aria-label=|查看下一条瞬间：${#dates.format(targetMoment.spec.releaseTime, 'yyyy.MM.dd HH:mm')}|"
+                  >
+                    <span class="hydro-moment-detail-navitem__mark" aria-hidden="true">↓</span>
+                    <small>查看下一条</small>
+                    <b th:text="${#dates.format(targetMoment.spec.releaseTime, 'MM.dd HH:mm')}">05.01 09:30</b>
+                  </a>
+                </th:block>
+                <span
+                  class="hydro-moment-detail-navitem hydro-moment-detail-navitem--previous is-disabled"
+                  th:if="${momentCursorCount == 0 or momentCursor.get(0).metadata.name == moment.metadata.name}"
+                >
+                  <span class="hydro-moment-detail-navitem__mark" aria-hidden="true">↑</span>
+                  <small>查看上一条</small>
+                  <b>已经是最新</b>
+                </span>
+                <span
+                  class="hydro-moment-detail-navitem hydro-moment-detail-navitem--next is-disabled"
+                  th:if="${momentCursorCount == 0 or momentCursor.get(momentCursorCount - 1).metadata.name == moment.metadata.name}"
+                >
+                  <span class="hydro-moment-detail-navitem__mark" aria-hidden="true">↓</span>
+                  <small>查看下一条</small>
+                  <b>已经到底</b>
+                </span>
+                <a class="hydro-moment-detail-navitem hydro-moment-detail-navitem--list" th:href="@{/moments}">
+                  <span class="hydro-moment-detail-navitem__mark" aria-hidden="true">↩</span>
+                  <small>全部瞬间</small>
+                  <b>返回列表</b>
+                </a>
+              </nav>
+            </section>
+          </aside>
+
+          <section
+            id="comment"
+            class="hydro-moment__comment hydro-moment__comment--detail hydro-moment-detail-comments"
+            th:if="${theme.config.plugins?.moments == null or theme.config.plugins.moments.enable_comment != false}"
+          >
+            <div class="hydro-moment-detail-comments__head">
+              <p>Comment</p>
+              <h2 th:text="${theme.config.plugins?.moments?.comments_title ?: '评论'}">评论</h2>
+            </div>
+            <halo:comment group="moment.halo.run" kind="Moment" th:attr="name=${moment.metadata.name}" />
+          </section>
+        </article>
+
+        <section
+          id="hydro-moment-poster"
+          class="hydro-moment-poster"
+          role="dialog"
+          aria-modal="true"
+          aria-labelledby="hydro-moment-poster-title"
+          aria-describedby="hydro-moment-poster-description"
+          aria-hidden="true"
+          data-hydro-moment-poster
+          data-hydro-poster-dialog
+          data-hydro-poster-scope
+          hidden
+        >
+          <button
+            class="hydro-moment-poster__overlay"
+            type="button"
+            data-hydro-moment-poster-close
+            data-hydro-poster-close
+            aria-label="关闭分享海报"
+          ></button>
+
+          <div class="hydro-moment-poster__dialog" data-lenis-prevent>
+            <h2
+              id="hydro-moment-poster-title"
+              class="hydro-visually-hidden"
+              th:text="${theme.config.content?.share?.title ?: '分享海报'}"
+            >
+              分享海报
+            </h2>
+            <p
+              id="hydro-moment-poster-description"
+              class="hydro-visually-hidden"
+              th:text="${theme.config.content?.share?.moment_description ?: '把瞬间整理成一张适合保存与转发的轻量海报。'}"
+            >
+              把瞬间整理成一张适合保存与转发的轻量海报。
+            </p>
+
+            <article
+              class="hydro-poster-card hydro-poster-card--moment"
+              data-hydro-poster-card
+              th:attr="data-share-url=|/moments/${moment.metadata.name}|"
+            >
+              <div class="hydro-poster-card__grain" aria-hidden="true"></div>
+              <div class="hydro-poster-card__mark" aria-hidden="true">
+                <span>HYDRO</span>
+                <span>MOMENT</span>
+              </div>
+
+              <header class="hydro-poster-card__header">
+                <p
+                  class="hydro-poster-card__eyebrow"
+                  th:text="${theme.config.content?.share?.moment_card_eyebrow ?: 'Moment'}"
+                >
+                  Moment
+                </p>
+                <time th:text="${#dates.format(moment.spec.releaseTime, 'yyyy.MM.dd / HH:mm')}"
+                  >2026.05.12 / 12:00</time
+                >
+              </header>
+
+              <div class="hydro-poster-card__body">
+                <div class="hydro-poster-card__hero">
+                  <figure
+                    class="hydro-poster-card__media"
+                    th:if="${content != null and not #lists.isEmpty(content.medium)}"
+                  >
+                    <img
+                      th:each="media : ${content.medium}"
+                      th:if="${media.type.name == 'PHOTO'}"
+                      th:src="${media.url}"
+                      alt=""
+                      loading="eager"
+                      data-hydro-poster-image
+                      data-hydro-poster-export-image
+                    />
+                  </figure>
+                  <div class="hydro-poster-card__no-media" aria-hidden="true">
+                    <span>氢</span>
+                    <span>MINIM</span>
+                  </div>
+                  <div class="hydro-poster-card__hero-shade" aria-hidden="true"></div>
+                  <div class="hydro-poster-card__hero-caption">
+                    <span
+                      data-hydro-poster-caption
+                      th:attr="data-hydro-poster-caption-fallback=${theme.config.content?.share?.moment_card_eyebrow ?: 'Moment'}"
+                      th:text="${not #lists.isEmpty(moment.spec.tags) ? '#' + moment.spec.tags[0] : (theme.config.content?.share?.moment_card_eyebrow ?: 'Moment')}"
+                      >#tag</span
+                    >
+                  </div>
+                </div>
+
+                <div class="hydro-poster-card__copy">
+                  <div
+                    class="hydro-poster-card__copy-source"
+                    data-hydro-poster-copy-source
+                    th:if="${content != null and not #strings.isEmpty(content.html)}"
+                    th:utext="${content.html}"
+                    hidden
+                  ></div>
+                  <p
+                    class="hydro-poster-card__kicker"
+                    th:text="${theme.config.content?.share?.moment_card_eyebrow ?: 'Moment'}"
+                  >
+                    Moment
+                  </p>
+                  <div
+                    class="hydro-poster-card__content"
+                    data-hydro-poster-copy-content
+                    th:attr="data-hydro-poster-copy-raw=${content != null and not #strings.isEmpty(content.raw) ? content.raw : ''},data-hydro-poster-copy-fallback=${moment.owner != null ? '来自 ' + moment.owner.displayName + ' 的瞬间' : '一条被认真保存的瞬间'}"
+                  >
+                    <p
+                      th:text="${moment.owner != null ? '来自 ' + moment.owner.displayName + ' 的瞬间' : '一条被认真保存的瞬间'}"
+                    >
+                      把正在发生的此刻，整理成一张值得保存的轻量海报。
+                    </p>
+                  </div>
+                </div>
+
+                <div class="hydro-poster-card__tag-source" th:if="${not #lists.isEmpty(moment.spec.tags)}" hidden>
+                  <span data-hydro-poster-tag th:each="tag : ${moment.spec.tags}" th:text="|#${tag}|">#tag</span>
+                </div>
+              </div>
+
+              <footer class="hydro-poster-card__footer">
+                <div class="hydro-poster-card__seal" aria-hidden="true">
+                  <img
+                    th:if="${moment.owner != null and not #strings.isEmpty(moment.owner.avatar)}"
+                    th:src="${moment.owner.avatar}"
+                    alt=""
+                    loading="eager"
+                    data-hydro-poster-avatar
+                    data-hydro-poster-export-image
+                  />
+                  <span
+                    class="hydro-poster-card__seal-fallback"
+                    th:text="${moment.owner != null and not #strings.isEmpty(moment.owner.displayName) ? #strings.substring(moment.owner.displayName, 0, 1) : 'H'}"
+                    >H</span
+                  >
+                </div>
+                <div class="hydro-poster-site">
+                  <strong
+                    th:text="${moment.owner != null and not #strings.isEmpty(moment.owner.displayName) ? moment.owner.displayName : site.title}"
+                    >Hydro</strong
+                  >
+                  <span th:text="${site.title}">Hydro-Minim</span>
+                  <em th:text="${theme.config.content?.share?.qr_hint ?: '扫码阅读完整内容'}">扫码阅读完整内容</em>
+                </div>
+                <div
+                  class="hydro-poster-qr"
+                  data-hydro-poster-qr
+                  th:attr="data-url=|/moments/${moment.metadata.name}|,aria-label=|扫码查看瞬间：${moment.metadata.name}|"
+                  role="img"
+                >
+                  <span class="hydro-poster-qr__fallback" aria-hidden="true">QR</span>
+                </div>
+              </footer>
+            </article>
+
+            <div class="hydro-moment-poster__tools" aria-label="海报操作">
+              <button
+                class="hydro-moment-poster__tool"
+                type="button"
+                data-hydro-poster-download
+                th:attr="data-filename=|hydro-moment-${moment.metadata.name}.png|,aria-label=${theme.config.content?.share?.download_label ?: '下载海报'},title=${theme.config.content?.share?.download_label ?: '下载海报'}"
+              >
+                <svg viewBox="0 0 24 24" aria-hidden="true">
+                  <path d="M12 3v12m0 0 5-5m-5 5-5-5M5 21h14"></path>
+                </svg>
+              </button>
+              <button
+                class="hydro-moment-poster__tool"
+                type="button"
+                data-hydro-moment-poster-close
+                data-hydro-poster-close
+                aria-label="关闭分享海报"
+                title="关闭分享海报"
+              >
+                <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M18 6 6 18M6 6l12 12"></path></svg>
+              </button>
+            </div>
+          </div>
+        </section>
+      </div>
+    </div>
+  </section>
+
+  <div class="hydro-lightbox hydro-lightbox--moment" data-lightbox aria-hidden="true">
+    <button class="hydro-lightbox__close" data-lightbox-close aria-label="关闭">
+      <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M18 6 6 18M6 6l12 12"></path></svg>
+    </button>
+    <button class="hydro-lightbox__prev" data-lightbox-prev aria-label="上一张">
+      <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M15 18 9 12l6-6"></path></svg>
+    </button>
+    <figure class="hydro-lightbox__figure">
+      <img class="hydro-lightbox__img" data-lightbox-img src="" alt="" />
+      <figcaption class="hydro-lightbox__caption" data-lightbox-caption></figcaption>
+    </figure>
+    <button class="hydro-lightbox__next" data-lightbox-next aria-label="下一张">
+      <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M9 18l6-6-6-6"></path></svg>
+    </button>
+    <div class="hydro-lightbox__counter" data-lightbox-counter></div>
+  </div>
+
+    </main>
+
+    <th:block th:replace="~{modules/footer}" />
+
+    <!-- FAB + 返回顶部 -->
+    <th:block th:replace="~{modules/fab}" />
+
+    <halo:footer />
+    <th:block
+      th:if="${not #strings.isEmpty(theme.config.advanced?.inject?.footer_html)}"
+      th:utext="${theme.config.advanced.inject.footer_html}"
+    />
+    <script
+      th:if="${not #strings.isEmpty(theme.config.advanced?.inject?.code_js)}"
+      th:utext="${theme.config.advanced.inject.code_js}"
+    ></script>
+  </body>
+</html>
+

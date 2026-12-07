@@ -1,0 +1,129 @@
+<section
+  class="hydro-hero"
+  th:with="
+    heroConfig = ${theme.config.home?.hero},
+    heroCover = ${#strings.isEmpty(heroConfig?.cover) ? #theme.assets('/images/hero-featured.jpg') : heroConfig.cover},
+    heroMediaType = ${#strings.isEmpty(heroConfig?.media_type) ? 'image' : heroConfig.media_type},
+    heroVideo = ${heroConfig?.video},
+    showHeroVideo = ${heroMediaType == 'video' and not #strings.isEmpty(heroVideo)},
+    heroFeaturedSizeText = ${heroConfig?.featured_size == null ? '' : #strings.trim('' + heroConfig.featured_size)},
+    heroFeaturedSizeRaw = ${heroFeaturedSizeText.matches('^[0-9]{1,3}$') ? T(java.lang.Integer).parseInt(heroFeaturedSizeText) : 4},
+    heroFeaturedSize = ${heroFeaturedSizeRaw < 1 ? 4 : heroFeaturedSizeRaw},
+    heroFeaturedPosts = ${heroConfig?.featured_posts},
+    hasHeroFeaturedPosts = ${heroFeaturedPosts != null and not #lists.isEmpty(heroFeaturedPosts)},
+    posterConfig = ${theme.config.home?.poster},
+    showPoster = ${posterConfig == null or (posterConfig.enabled != false and posterConfig.enabled != 'false')},
+    sidebarConfig = ${theme.config.home?.sidebar},
+    showSidebar = ${sidebarConfig == null or (sidebarConfig.enabled != false and sidebarConfig.enabled != 'false')}
+  "
+  th:classappend="${(showPoster ? ' hydro-hero--with-poster' : '') + (showSidebar ? ' hydro-hero--with-sidebar' : '')}"
+  data-hydro-hero
+>
+  <div class="hydro-hero__stage">
+    <div class="hydro-container hydro-hero__stage-grid">
+      <th:block th:if="${showPoster}" th:replace="~{modules/home-poster}" />
+
+      <div class="hydro-hero__image">
+        <div class="hydro-hero__image-inner" data-hydro-hero-image data-progressive-media data-media-state="cover">
+          <div class="hydro-hero__image-motion" data-hydro-hero-motion>
+            <video
+              th:if="${showHeroVideo}"
+              th:poster="${heroCover}"
+              th:attr="aria-label=${heroConfig?.label ?: 'Hydro-Minim'}"
+              th:data-src="${heroVideo}"
+              data-hydro-hero-video
+              autoplay
+              muted
+              loop
+              playsinline
+              preload="none"
+            ></video>
+            <img
+              class="hydro-hero__poster"
+              th:src="${heroCover}"
+              th:alt="${showHeroVideo ? '' : (heroConfig?.label ?: 'Hydro-Minim')}"
+              width="1200"
+              height="900"
+              loading="eager"
+              decoding="async"
+              fetchpriority="high"
+              data-progressive-image
+            />
+            <div class="hydro-hero__fade" aria-hidden="true"></div>
+          </div>
+        </div>
+        <div class="hydro-hero__label" th:text="${heroConfig?.label ?: '氢视窗'}">氢视窗</div>
+      </div>
+    </div>
+  </div>
+
+  <div class="hydro-hero__content">
+    <div class="hydro-container">
+      <div class="hydro-hero__grid">
+        <div class="hydro-hero__intro">
+          <h1 class="hydro-hero__title" data-split-title th:text="${heroConfig?.title ?: '探索'}">探索</h1>
+          <div
+            class="hydro-hero__description hydro-setting-rich-text"
+            th:if="${not #strings.isEmpty(heroConfig?.description)}"
+            th:utext="${heroConfig.description}"
+          >
+            精选的想法、故事和创意，全部汇集于此。如氢气般轻快、简洁、流畅的体验。
+          </div>
+          <div class="hydro-scroll-hint">
+            <span aria-hidden="true"></span>
+            <strong>向下滚动</strong>
+          </div>
+        </div>
+
+        <div class="hydro-hero__featured">
+          <ul class="hydro-hero-list">
+            <th:block th:if="${hasHeroFeaturedPosts}" th:each="postName,stat : ${heroFeaturedPosts}">
+              <th:block
+                th:if="${stat.index < heroFeaturedSize and not #strings.isEmpty(postName)}"
+                th:with="post=${postFinder.getByName(postName)}"
+              >
+                <li class="hydro-list-item" th:if="${post != null}">
+                  <a th:href="@{${post.status.permalink}}">
+                    <span th:text="${#numbers.formatInteger(stat.index + 1, 2)}">01</span>
+                    <strong th:text="${post.spec.title}">数字设计的未来</strong>
+                    <time th:text="${#dates.format(post.spec.publishTime, 'yyyy.MM.dd')}">2024.01.15</time>
+                    <svg viewBox="0 0 24 24" aria-hidden="true">
+                      <path d="M5 12h14M13 5l7 7-7 7"></path>
+                    </svg>
+                  </a>
+                </li>
+              </th:block>
+            </th:block>
+            <li
+              class="hydro-list-item"
+              th:unless="${hasHeroFeaturedPosts}"
+              th:each="post,stat : ${posts.items}"
+              th:if="${stat.index < heroFeaturedSize}"
+            >
+              <a th:href="@{${post.status.permalink}}">
+                <span th:text="${#numbers.formatInteger(stat.index + 1, 2)}">01</span>
+                <strong th:text="${post.spec.title}">数字设计的未来</strong>
+                <time th:text="${#dates.format(post.spec.publishTime, 'yyyy.MM.dd')}">2024.01.15</time>
+                <svg viewBox="0 0 24 24" aria-hidden="true">
+                  <path d="M5 12h14M13 5l7 7-7 7"></path>
+                </svg>
+              </a>
+            </li>
+          </ul>
+          <div
+            th:if="${not hasHeroFeaturedPosts and posts.total == 0}"
+            class="hydro-empty"
+            th:text="${'还没有发布文章。'}"
+          >
+            还没有发布文章。
+          </div>
+        </div>
+
+        <div class="hydro-hero__profile-slot" th:if="${showSidebar}">
+          <th:block th:replace="~{modules/home-sidebar-profile :: profile(modifier='hydro-sidebar-profile--hero')}" />
+        </div>
+      </div>
+    </div>
+  </div>
+  <div class="hydro-hero__glow" aria-hidden="true"></div>
+</section>

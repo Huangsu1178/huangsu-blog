@@ -1,0 +1,37 @@
+{
+  "blog_url": "{{BLOG_URL}}",
+  "token": "PASTE_YOUR_GAMEHUB_INGEST_TOKEN_HERE",
+  "poll_interval_seconds": 15,
+  "lol_sync_interval_seconds": 180,
+  "lol_server_name": "国服",
+  "lol_lockfile_paths": [
+    "C:/WeGameApps/英雄联盟/LeagueClient/lockfile",
+    "D:/WeGameApps/英雄联盟/LeagueClient/lockfile",
+    "E:/WeGameApps/英雄联盟/LeagueClient/lockfile",
+    "C:/Program Files/Tencent/WeGameApps/英雄联盟/LeagueClient/lockfile",
+    "C:/Riot Games/League of Legends/lockfile"
+  ],
+  "tracked_games": [
+    {
+      "game_key": "arena",
+      "game_name": "暗区突围：无限",
+      "platform": "WeGame 端游",
+      "cover_url": "https://shared.fastly.steamstatic.com/store_item_assets/steam/apps/2073620/header.jpg",
+      "processes": [
+        "UAGame.exe",
+        "UAGame-Win64-Shipping.exe",
+        "ArenaBreakoutInfinite.exe",
+        "ABInfinite.exe"
+      ]
+    },
+    {
+      "game_key": "lol",
+      "game_name": "英雄联盟",
+      "platform": "国服 · LCU",
+      "cover_url": "/themes/halo-theme-hydro-minim/assets/images/games/lol-cover.svg",
+      "processes": [
+        "League of Legends.exe"
+      ]
+    }
+  ]
+}

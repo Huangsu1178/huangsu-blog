@@ -1,0 +1,9 @@
+# Generated for Halo GameHub Plugin
+me.huangsu.gamehub.GameHubPlugin
+me.huangsu.gamehub.service.GameHubSettingService
+me.huangsu.gamehub.service.GameHubStorageService
+me.huangsu.gamehub.service.GameHubDistributionService
+me.huangsu.gamehub.service.MajsoulSyncService
+me.huangsu.gamehub.scheduler.GameHubScheduler
+me.huangsu.gamehub.controller.GameHubController
+me.huangsu.gamehub.router.GameHubPageRouter

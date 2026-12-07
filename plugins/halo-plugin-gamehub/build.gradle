@@ -1,0 +1,40 @@
+plugins {
+    id 'java'
+}
+
+group = 'me.huangsu.gamehub'
+version = '1.1.0'
+
+java {
+    toolchain {
+        languageVersion = JavaLanguageVersion.of(21)
+    }
+}
+
+repositories {
+    mavenCentral()
+}
+
+dependencies {
+    implementation platform('run.halo.tools.platform:plugin:2.27.3')
+    compileOnly 'run.halo.app:api'
+}
+
+tasks.withType(JavaCompile).configureEach {
+    options.encoding = 'UTF-8'
+    options.release = 21
+    options.compilerArgs.add('-parameters')
+}
+
+jar {
+    archiveBaseName.set('gamehub')
+    archiveVersion.set(project.version.toString())
+    manifest {
+        attributes(
+            'Plugin-Main-Class': 'run.halo.app.plugin.BasePlugin',
+            'Implementation-Title': 'plugin-gamehub',
+            'Implementation-Version': project.version.toString(),
+            'Build-Jdk-Spec': '21'
+        )
+    }
+}

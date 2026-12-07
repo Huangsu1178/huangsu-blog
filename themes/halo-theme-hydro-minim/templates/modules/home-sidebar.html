@@ -1,0 +1,541 @@
+<aside
+  class="hydro-home-sidebar"
+  th:with="
+    sidebarConfig=${theme.config.home?.sidebar},
+    heroConfig=${theme.config.home?.hero},
+    promoteProfile=${heroConfig == null or (heroConfig.enabled != false and heroConfig.enabled != 'false')},
+    recentSizeText=${sidebarConfig?.recent_size == null ? '' : #strings.trim('' + sidebarConfig.recent_size)},
+    recentSizeRaw=${recentSizeText.matches('^[0-9]{1,2}$') ? T(java.lang.Integer).parseInt(recentSizeText) : 3},
+    recentSize=${recentSizeRaw < 1 ? 3 : (recentSizeRaw > 6 ? 6 : recentSizeRaw)},
+    recentPostsPage=${sidebarConfig == null or sidebarConfig.show_recent != false ? postFinder.list(1, recentSize) : null},
+    recentPosts=${recentPostsPage != null ? recentPostsPage.items : null},
+    hasHitokotoPlugin=${pluginFinder.available('hitokoto-hub')},
+    hasSteamPlugin=${pluginFinder.available('steam') or pluginFinder.available('halo-plugin-steam') or pluginFinder.available('PluginSteam')},
+    sidebarHitokotoSentences=${(sidebarConfig == null or sidebarConfig.show_hitokoto != false) and hasHitokotoPlugin and hitokotoFinder != null ? hitokotoFinder.randomSentences(1, sidebarConfig?.hitokoto_category) : null},
+    hasMomentsPlugin=${pluginFinder.available('PluginMoments') or pluginFinder.available('plugin-moments')},
+    latestMomentPage=${sidebarConfig != null and sidebarConfig.show_moments == true and hasMomentsPlugin and momentFinder != null ? momentFinder.list(1, 1) : null},
+    latestMoment=${latestMomentPage != null and latestMomentPage.items != null and not #lists.isEmpty(latestMomentPage.items) ? latestMomentPage.items[0] : null}
+  "
+  th:attr="data-hydro-profile-promoted=${promoteProfile}"
+  aria-label="首页侧栏"
+>
+  <th:block th:replace="~{modules/home-sidebar-profile :: profile(modifier='hydro-sidebar-profile--stack')}" />
+
+  <section
+    class="hydro-sidebar-card hydro-sidebar-steam"
+    th:if="${hasSteamPlugin and (sidebarConfig == null or sidebarConfig.show_steam != false)}"
+    data-hydro-sidebar-steam
+    th:attr="data-steam-recent-size=${sidebarConfig?.steam_recent_size ?: 2}"
+    aria-label="Steam 游戏状态"
+  >
+    <style>
+      .hydro-sidebar-steam .hydro-sidebar-card__heading h2 {
+        flex: 1;
+        min-width: 0;
+      }
+      .hydro-sb-steam__status {
+        display: inline-flex;
+        align-items: center;
+        gap: 0.34rem;
+        border: 1px solid var(--hydro-line-soft);
+        background: rgb(var(--hydro-ink-rgb) / 2.5%);
+        border-radius: 999px;
+        padding: 0.16rem 0.52rem;
+        font-size: 0.66rem;
+        font-weight: 600;
+        color: var(--hydro-muted);
+        line-height: 1.2;
+        white-space: nowrap;
+      }
+      :root[data-hydro-theme="dark"] .hydro-sb-steam__status {
+        background: rgb(255 255 255 / 4.5%);
+        border-color: rgb(255 255 255 / 11%);
+      }
+      .hydro-sb-steam__dot {
+        width: 0.4rem;
+        height: 0.4rem;
+        border-radius: 50%;
+        background: rgb(var(--hydro-ink-rgb) / 32%);
+        flex-shrink: 0;
+      }
+      .hydro-sb-steam__status[data-state="online"] .hydro-sb-steam__dot {
+        background: var(--hydro-teal);
+        box-shadow: 0 0 0 2.5px rgb(var(--hydro-teal-rgb) / 22%);
+      }
+      .hydro-sb-steam__status[data-state="playing"] .hydro-sb-steam__dot {
+        background: var(--hydro-coral);
+        box-shadow: 0 0 0 2.5px rgb(var(--hydro-coral-rgb) / 22%);
+      }
+      .hydro-sb-steam__body {
+        padding: 0.9rem 1.05rem 0.95rem;
+        display: flex;
+        flex-direction: column;
+        gap: 0.8rem;
+      }
+      .hydro-sb-steam__profile {
+        display: grid;
+        grid-template-columns: 2.35rem minmax(0, 1fr) auto;
+        align-items: center;
+        gap: 0.65rem;
+      }
+      .hydro-sb-steam__avatar {
+        width: 2.35rem;
+        height: 2.35rem;
+        border-radius: 0.58rem;
+        border: 1px solid var(--hydro-line);
+        background: rgb(var(--hydro-ink-rgb) / 5%);
+        overflow: hidden;
+        display: grid;
+        place-items: center;
+        font-size: 0.72rem;
+        font-weight: 700;
+        color: var(--hydro-muted);
+      }
+      .hydro-sb-steam__avatar img {
+        width: 100%;
+        height: 100%;
+        object-fit: cover;
+        display: block;
+      }
+      .hydro-sb-steam__who {
+        min-width: 0;
+        display: flex;
+        flex-direction: column;
+        gap: 0.14rem;
+      }
+      .hydro-sb-steam__who strong {
+        font-size: 0.9rem;
+        font-weight: 700;
+        color: var(--hydro-solid);
+        white-space: nowrap;
+        overflow: hidden;
+        text-overflow: ellipsis;
+        line-height: 1.2;
+      }
+      .hydro-sb-steam__who span {
+        font-size: 0.68rem;
+        color: var(--hydro-muted);
+        white-space: nowrap;
+        overflow: hidden;
+        text-overflow: ellipsis;
+      }
+      .hydro-sb-steam__lv {
+        border: 1px solid rgb(var(--hydro-coral-rgb) / 30%);
+        background: rgb(var(--hydro-coral-rgb) / 8%);
+        color: var(--hydro-coral);
+        border-radius: 999px;
+        padding: 0.16rem 0.48rem;
+        font-family: var(--hydro-font-mono);
+        font-size: 0.66rem;
+        font-weight: 700;
+        line-height: 1.2;
+      }
+      .hydro-sb-steam__stats {
+        display: grid;
+        grid-template-columns: repeat(3, minmax(0, 1fr));
+        gap: 0.45rem;
+        margin: 0;
+      }
+      .hydro-sb-steam__stats div {
+        border-top: 1px solid rgb(var(--hydro-ink-rgb) / 10%);
+        padding-top: 0.42rem;
+        display: flex;
+        flex-direction: column;
+        gap: 0.14rem;
+        min-width: 0;
+      }
+      .hydro-sb-steam__stats dt {
+        font-size: 0.62rem;
+        color: rgb(var(--hydro-ink-rgb) / 52%);
+        font-weight: 600;
+      }
+      :root[data-hydro-theme="dark"] .hydro-sb-steam__stats dt {
+        color: rgb(var(--hydro-ink-rgb) / 58%);
+      }
+      .hydro-sb-steam__stats dd {
+        margin: 0;
+        font-size: 0.8rem;
+        font-weight: 700;
+        color: var(--hydro-solid);
+        white-space: nowrap;
+        overflow: hidden;
+        text-overflow: ellipsis;
+      }
+      .hydro-sb-steam__recent {
+        list-style: none;
+        margin: 0;
+        padding: 0;
+        border: 1px solid var(--hydro-line-soft);
+        border-radius: 0.68rem;
+        overflow: hidden;
+        background: rgb(var(--hydro-ink-rgb) / 2%);
+      }
+      :root[data-hydro-theme="dark"] .hydro-sb-steam__recent {
+        background: rgb(255 255 255 / 3%);
+        border-color: rgb(255 255 255 / 9%);
+      }
+      .hydro-sb-steam__recent li + li {
+        border-top: 1px solid var(--hydro-line-soft);
+      }
+      .hydro-sb-steam__recent a {
+        display: grid;
+        grid-template-columns: 3.1rem minmax(0, 1fr) auto;
+        align-items: center;
+        gap: 0.52rem;
+        padding: 0.42rem 0.56rem;
+        text-decoration: none;
+        color: inherit;
+        transition: background-color 0.2s;
+      }
+      .hydro-sb-steam__recent a:hover {
+        background: rgb(var(--hydro-coral-rgb) / 5%);
+      }
+      .hydro-sb-steam__thumb {
+        width: 3.1rem;
+        aspect-ratio: 460 / 215;
+        border-radius: 0.3rem;
+        border: 1px solid var(--hydro-line-soft);
+        object-fit: cover;
+        display: block;
+        background: rgb(var(--hydro-ink-rgb) / 6%);
+      }
+      .hydro-sb-steam__gname {
+        font-size: 0.76rem;
+        font-weight: 600;
+        color: var(--hydro-ink);
+        white-space: nowrap;
+        overflow: hidden;
+        text-overflow: ellipsis;
+      }
+      .hydro-sb-steam__gtime {
+        font-family: var(--hydro-font-mono);
+        font-size: 0.66rem;
+        color: var(--hydro-muted);
+        white-space: nowrap;
+      }
+      .hydro-sb-steam__actions {
+        display: flex;
+        align-items: center;
+        justify-content: space-between;
+        gap: 0.6rem;
+        padding-top: 0.62rem;
+        border-top: 1px solid rgb(var(--hydro-ink-rgb) / 8%);
+        font-size: 0.72rem;
+      }
+      .hydro-sb-steam__actions a {
+        color: var(--hydro-muted);
+        text-decoration: none;
+        font-weight: 600;
+        display: inline-flex;
+        align-items: center;
+        gap: 0.25rem;
+        transition: color 0.2s;
+      }
+      .hydro-sb-steam__actions a:hover {
+        color: var(--hydro-solid);
+      }
+    </style>
+
+    <div class="hydro-sidebar-card__heading">
+      <span aria-hidden="true" style="color: var(--hydro-teal)">◈</span>
+      <h2 th:text="${#strings.isEmpty(sidebarConfig?.steam_title) ? 'Steam' : sidebarConfig.steam_title}">Steam</h2>
+      <span class="hydro-sb-steam__status" data-sb-steam-pill data-state="offline">
+        <span class="hydro-sb-steam__dot" aria-hidden="true"></span>
+        <span data-sb-steam-status>读取中</span>
+      </span>
+    </div>
+
+    <div class="hydro-sb-steam__body">
+      <div class="hydro-sb-steam__profile">
+        <div class="hydro-sb-steam__avatar" data-sb-steam-avatar>ST</div>
+        <div class="hydro-sb-steam__who">
+          <strong data-sb-steam-name>荒溯</strong>
+          <span data-sb-steam-sub>Steam 游戏档案</span>
+        </div>
+        <span class="hydro-sb-steam__lv" data-sb-steam-lv>Lv.--</span>
+      </div>
+
+      <dl class="hydro-sb-steam__stats" aria-label="Steam 统计">
+        <div>
+          <dt>入库</dt>
+          <dd data-sb-steam-games>--</dd>
+        </div>
+        <div>
+          <dt>累计</dt>
+          <dd data-sb-steam-total>--</dd>
+        </div>
+        <div>
+          <dt>近两周</dt>
+          <dd data-sb-steam-recent>--</dd>
+        </div>
+      </dl>
+
+      <ul class="hydro-sb-steam__recent" data-sb-steam-list>
+        <li>
+          <a href="/steam">
+            <span class="hydro-sb-steam__thumb"></span>
+            <span class="hydro-sb-steam__gname">正在同步近期游玩…</span>
+            <span class="hydro-sb-steam__gtime">--</span>
+          </a>
+        </li>
+      </ul>
+
+      <div class="hydro-sb-steam__actions">
+        <a href="/steam">进入游戏库 <span aria-hidden="true">↗</span></a>
+        <a href="/steam#steam-recent">近期游玩 &amp; 热力图 →</a>
+      </div>
+    </div>
+
+    <script th:inline="none">
+      (() => {
+        const box = document.querySelector("[data-hydro-sidebar-steam]");
+        if (!box) return;
+        const API = "/apis/api.steam.timxs.com/v1alpha1";
+        const CACHE_PREFIX = "hydro-steam-v2:";
+        const TTL = 3 * 60 * 1000;
+
+        const esc = (s) =>
+          String(s ?? "")
+            .replace(/&/g, "&amp;")
+            .replace(/</g, "&lt;")
+            .replace(/>/g, "&gt;")
+            .replace(/"/g, "&quot;");
+
+        const fetchCached = async (ep) => {
+          const key = CACHE_PREFIX + ep.replace(/[^a-z0-9]/gi, "_");
+          try {
+            const raw = window.localStorage.getItem(key);
+            if (raw) {
+              const obj = JSON.parse(raw);
+              if (obj && obj.exp > Date.now()) return obj.val;
+            }
+          } catch {}
+          const r = await fetch(API + ep);
+          if (!r.ok) throw new Error(r.status);
+          const val = await r.json();
+          try {
+            window.localStorage.setItem(key, JSON.stringify({ exp: Date.now() + TTL, val }));
+          } catch {}
+          return val;
+        };
+
+        const fmtShort = (mins) => {
+          const m = Number(mins) || 0;
+          if (m <= 0) return "0h";
+          if (m < 60) return `${m}m`;
+          const h = m / 60;
+          return h >= 100 ? `${Math.round(h).toLocaleString()}h` : `${h.toFixed(1)}h`;
+        };
+
+        Promise.allSettled([
+          fetchCached("/profile"),
+          fetchCached("/stats"),
+          fetchCached("/recent?limit=8"),
+        ]).then(([pRes, sRes, rRes]) => {
+          if (pRes.status === "fulfilled") {
+            const p = pRes.value || {};
+            const sm = p.summary || {};
+            const av = sm.avatarFull || sm.avatarMedium || sm.avatar;
+            const name = sm.personaName || "荒溯";
+            const avEl = box.querySelector("[data-sb-steam-avatar]");
+            const nmEl = box.querySelector("[data-sb-steam-name]");
+            const subEl = box.querySelector("[data-sb-steam-sub]");
+            const lvEl = box.querySelector("[data-sb-steam-lv]");
+            const stEl = box.querySelector("[data-sb-steam-status]");
+            const pillEl = box.querySelector("[data-sb-steam-pill]");
+            if (avEl && av) avEl.innerHTML = `<img src="${esc(av)}" alt="${esc(name)}" loading="lazy" />`;
+            if (nmEl) nmEl.textContent = name;
+            if (lvEl && p.steamLevel != null) lvEl.textContent = `Lv.${p.steamLevel}`;
+            if (stEl) stEl.textContent = p.gameExtraInfo ? "游戏中" : p.statusText || (p.playing ? "游戏中" : "离线");
+            if (subEl) subEl.textContent = p.gameExtraInfo ? `正在玩 · ${p.gameExtraInfo}` : "Steam 游戏档案";
+            if (pillEl) {
+              pillEl.dataset.state = p.playing ? "playing" : Number(sm.personaState) > 0 ? "online" : "offline";
+            }
+          }
+
+          if (sRes.status === "fulfilled") {
+            const s = sRes.value || {};
+            const gEl = box.querySelector("[data-sb-steam-games]");
+            const tEl = box.querySelector("[data-sb-steam-total]");
+            const rEl = box.querySelector("[data-sb-steam-recent]");
+            if (gEl) gEl.textContent = `${Number(s.totalGames || 0)}`;
+            if (tEl) tEl.textContent = fmtShort(s.totalPlaytimeMinutes);
+            if (rEl) rEl.textContent = fmtShort(s.recentPlaytimeMinutes);
+          }
+
+          const listEl = box.querySelector("[data-sb-steam-list]");
+          if (listEl && rRes.status === "fulfilled") {
+            const recentSize = Math.max(1, Math.min(5, Number.parseInt(box.dataset.steamRecentSize || "2", 10) || 2));
+            const items = Array.isArray(rRes.value) ? rRes.value.slice(0, recentSize) : [];
+            if (!items.length) {
+              listEl.innerHTML = `<li><a href="/steam"><span class="hydro-sb-steam__thumb"></span><span class="hydro-sb-steam__gname">近两周暂无游玩</span><span class="hydro-sb-steam__gtime">查看库</span></a></li>`;
+            } else {
+              listEl.innerHTML = items
+                .map((g) => {
+                  const id = g.appId || g.appid || "";
+                  const img =
+                    g.headerImageUrl ||
+                    g.realHeaderImage ||
+                    (id ? `https://shared.akamai.steamstatic.com/store_item_assets/steam/apps/${id}/header.jpg` : "");
+                  const href = id ? `https://store.steampowered.com/app/${id}` : "/steam";
+                  const ext = id ? ' target="_blank" rel="noreferrer noopener"' : "";
+                  const t2w = g.playtime2WeeksFormatted || fmtShort(g.playtime2Weeks);
+                  return `<li><a href="${esc(href)}"${ext} title="${esc(g.name || "")}">
+                    <img class="hydro-sb-steam__thumb" src="${esc(img)}" alt="${esc(g.name || "")}" loading="lazy" />
+                    <span class="hydro-sb-steam__gname">${esc(g.name || "Untitled")}</span>
+                    <span class="hydro-sb-steam__gtime">${esc(t2w)}</span>
+                  </a></li>`;
+                })
+                .join("");
+            }
+          }
+        });
+      })();
+    </script>
+  </section>
+
+  <section
+    class="hydro-sidebar-card hydro-sidebar-hitokoto"
+    data-hydro-hitokoto-surface
+    th:each="sentence : ${sidebarHitokotoSentences}"
+    th:attr="
+      data-hydro-hitokoto-name=${sentence.name},
+      data-hydro-hitokoto-requested-category=${sidebarConfig?.hitokoto_category},
+      data-hydro-hitokoto-category=${sentence.categoryName},
+      data-hydro-hitokoto-effect=${sidebarConfig?.hitokoto_effect ?: 'typewriter'},
+      data-hydro-hitokoto-auto-refresh=${sidebarConfig?.hitokoto_auto_refresh_seconds ?: 0}
+    "
+    aria-live="polite"
+    aria-atomic="true"
+  >
+    <div class="hydro-sidebar-card__heading">
+      <span aria-hidden="true">“</span>
+      <h2 th:text="${sidebarConfig?.hitokoto_title ?: '此刻轻言'}">此刻轻言</h2>
+      <span class="hydro-sidebar-hitokoto__index" data-hydro-hitokoto-index th:text="|H·${sentence.viewCount}|"
+        >H·01</span
+      >
+    </div>
+    <blockquote>
+      <p data-hydro-hitokoto-content th:text="${sentence.content}">保持热爱，奔赴山海。</p>
+      <footer>
+        <span data-hydro-hitokoto-author th:text="${sentence.author ?: '佚名'}">佚名</span>
+        <span
+          data-hydro-hitokoto-source
+          th:hidden="${#strings.isEmpty(sentence.source)}"
+          th:text="${sentence.source}"
+        ></span>
+      </footer>
+    </blockquote>
+    <div class="hydro-sidebar-hitokoto__actions">
+      <a href="/hitokoto">更多轻言 <span aria-hidden="true">↗</span></a>
+      <div class="hydro-sidebar-hitokoto__btns">
+        <button
+          type="button"
+          class="hydro-sidebar-hitokoto__copy"
+          data-hydro-hitokoto-copy
+          aria-label="复制这句轻言"
+          title="复制轻言"
+        >
+          <svg class="hydro-hk-copy-icon" viewBox="0 0 24 24" aria-hidden="true">
+            <rect x="9" y="9" width="11" height="11" rx="2"></rect>
+            <path d="M5 15H4a2 2 0 0 1-2-2V4a2 2 0 0 1 2-2h9a2 2 0 0 1 2 2v1"></path>
+          </svg>
+          <svg class="hydro-hk-check-icon" viewBox="0 0 24 24" aria-hidden="true">
+            <path d="M20 6 9 17l-5-5"></path>
+          </svg>
+          <span data-copy-label>复制</span>
+        </button>
+        <button type="button" data-hydro-hitokoto-next>
+          <span>换一句</span>
+          <span data-hydro-hitokoto-countdown hidden></span>
+          <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M20 12a8 8 0 1 1-2.34-5.66M20 4v8h-8"></path></svg>
+        </button>
+      </div>
+    </div>
+    <p class="hydro-sidebar-hitokoto__status" data-hydro-hitokoto-status role="status" hidden></p>
+  </section>
+
+  <section
+    class="hydro-sidebar-card hydro-sidebar-wechat"
+    th:if="${sidebarConfig != null and sidebarConfig.show_wechat == true and not #strings.isEmpty(sidebarConfig.wechat_qr)}"
+  >
+    <div class="hydro-sidebar-wechat__qr" data-progressive-media data-media-error-text="二维码暂时不可见">
+      <img
+        th:src="${sidebarConfig.wechat_qr}"
+        th:alt="${sidebarConfig.wechat_label ?: '微信二维码'}"
+        width="180"
+        height="180"
+        loading="lazy"
+        decoding="async"
+        data-progressive-image
+      />
+    </div>
+    <div>
+      <span th:text="${sidebarConfig.wechat_label ?: '微信搜一搜'}">微信搜一搜</span>
+      <strong th:text="${sidebarConfig.wechat_keyword ?: site.title}">Hydro-Minim</strong>
+    </div>
+  </section>
+
+  <section class="hydro-sidebar-card hydro-sidebar-moment" th:if="${latestMoment != null}">
+    <div class="hydro-sidebar-card__heading">
+      <span aria-hidden="true">◎</span>
+      <h2 th:text="${sidebarConfig?.moments_title ?: '最近瞬间'}">最近瞬间</h2>
+    </div>
+    <a th:href="|/moments/${latestMoment.metadata.name}|">
+      <time
+        th:datetime="${latestMoment.spec.releaseTime}"
+        th:text="${#dates.format(latestMoment.spec.releaseTime, 'yyyy.MM.dd HH:mm')}"
+        >2026.01.01</time
+      >
+      <div
+        class="hydro-sidebar-moment__content"
+        th:if="${latestMoment.spec.content != null and not #strings.isEmpty(latestMoment.spec.content.html)}"
+        th:utext="${latestMoment.spec.content.html}"
+      ></div>
+      <span class="hydro-sidebar-card__more">查看瞬间 <b aria-hidden="true">→</b></span>
+    </a>
+  </section>
+
+  <section
+    class="hydro-sidebar-card hydro-sidebar-recent"
+    th:if="${recentPosts != null and not #lists.isEmpty(recentPosts)}"
+  >
+    <div class="hydro-sidebar-card__heading">
+      <span aria-hidden="true">↗</span>
+      <h2 th:text="${sidebarConfig?.recent_title ?: '最近发布'}">最近发布</h2>
+    </div>
+    <ol>
+      <li
+        th:each="post,stat : ${recentPosts}"
+        th:with="
+          rawFallbackCover=${stat.index % 3 == 0 ? theme.config.identity?.defaults?.article_cover_1 : (stat.index % 3 == 1 ? theme.config.identity?.defaults?.article_cover_2 : theme.config.identity?.defaults?.article_cover_3)},
+          fallbackCover=${#strings.isEmpty(rawFallbackCover) ? #theme.assets('/images/article-1.jpg') : rawFallbackCover},
+          cover=${#strings.isEmpty(post.spec.cover) ? fallbackCover : post.spec.cover}
+        "
+      >
+        <a th:href="@{${post.status.permalink}}">
+          <span class="hydro-sidebar-recent__media" data-progressive-media>
+            <img
+              th:src="${thumbnail.gen(cover, 's')}"
+              th:alt="${post.spec.title}"
+              width="160"
+              height="110"
+              loading="lazy"
+              decoding="async"
+              data-progressive-image
+              th:attr="data-fallback-cover=${fallbackCover}"
+            />
+          </span>
+          <span class="hydro-sidebar-recent__copy">
+            <strong th:text="${post.spec.title}">文章标题</strong>
+            <time
+              th:datetime="${#dates.format(post.spec.publishTime, 'yyyy-MM-dd')}"
+              th:text="${#dates.format(post.spec.publishTime, 'yyyy.MM.dd')}"
+              >2026.01.01</time
+            >
+          </span>
+        </a>
+      </li>
+    </ol>
+  </section>
+</aside>

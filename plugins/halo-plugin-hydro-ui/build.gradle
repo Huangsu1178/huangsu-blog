@@ -1,0 +1,25 @@
+plugins {
+    id 'java'
+}
+
+group = 'me.huangsu.hydroui'
+version = '1.0.0'
+
+java {
+    toolchain {
+        languageVersion = JavaLanguageVersion.of(21)
+    }
+}
+
+jar {
+    archiveBaseName.set('hydro-ui')
+    archiveVersion.set(project.version.toString())
+    manifest {
+        attributes(
+            'Plugin-Main-Class': 'run.halo.app.plugin.BasePlugin',
+            'Implementation-Title': 'plugin-hydro-ui',
+            'Implementation-Version': project.version.toString(),
+            'Build-Jdk-Spec': '21'
+        )
+    }
+}

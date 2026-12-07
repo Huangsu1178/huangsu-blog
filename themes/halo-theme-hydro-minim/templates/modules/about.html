@@ -1,0 +1,91 @@
+<section id="about" class="hydro-section hydro-about" data-about-section>
+  <div class="hydro-container">
+    <div class="hydro-about__grid" th:with="siteStats = ${siteStatsFinder.getStats()}">
+      <div class="hydro-about__intro">
+        <span class="hydro-about__eyebrow about-text-line" th:text="${theme.config.home?.about?.eyebrow ?: 'About'}">
+          About
+        </span>
+        <h2 class="hydro-about__title">
+          <span class="about-text-line" th:text="${theme.config.home?.about?.title ?: '关于'}">关于</span>
+          <span class="about-text-line" th:text="${theme.config.home?.about?.subtitle ?: '艺术的生活家'}">
+            艺术的生活家
+          </span>
+        </h2>
+        <div
+          class="hydro-about__lead hydro-setting-rich-text about-text-line"
+          th:utext="${theme.config.home?.about?.paragraph_1}"
+        ></div>
+      </div>
+
+      <div class="hydro-about__content">
+        <div class="hydro-about__statement about-text-line">
+          <div
+            class="hydro-about__paragraph hydro-setting-rich-text"
+            th:utext="${theme.config.home?.about?.paragraph_2}"
+          ></div>
+          <div
+            class="hydro-about__paragraph hydro-setting-rich-text"
+            th:utext="${theme.config.home?.about?.paragraph_3}"
+          ></div>
+        </div>
+
+        <div class="hydro-about__stats about-text-line" aria-label="站点统计">
+          <div class="hydro-about__stat hydro-about__stat--primary">
+            <span>访问</span>
+            <strong th:text="${siteStats?.visit ?: 0}">0</strong>
+          </div>
+          <div class="hydro-about__stat">
+            <span>文章</span>
+            <strong th:text="${siteStats?.post ?: 0}">63</strong>
+          </div>
+          <div class="hydro-about__stat">
+            <span>评论</span>
+            <strong th:text="${siteStats?.comment ?: 0}">0</strong>
+          </div>
+          <div class="hydro-about__stat">
+            <span>点赞</span>
+            <strong th:text="${siteStats?.upvote ?: 0}">0</strong>
+          </div>
+          <div class="hydro-about__stat">
+            <span>分类</span>
+            <strong th:text="${siteStats?.category ?: 0}">12</strong>
+          </div>
+        </div>
+
+        <div
+          class="hydro-socials about-text-line"
+          th:if="${theme.config.home?.about == null or (theme.config.home.about.show_socials != false and theme.config.home.about.show_socials != 'false')}"
+        >
+          <th:block
+            th:each="item : ${theme.config.identity?.social?.links}"
+            th:if="${not #strings.isEmpty(item.label)}"
+            th:with="hasSocialUrl=${not #strings.isEmpty(item.url) and item.url != '#'},hasSocialPopup=${not #strings.isEmpty(item.popup_content)}"
+          >
+            <a
+              th:if="${hasSocialUrl}"
+              th:href="${item.url}"
+              th:attr="aria-label=${item.label}"
+              th:target="${item.new_tab == true ? '_blank' : '_self'}"
+              rel="noreferrer noopener"
+            >
+              <th:block th:replace="~{modules/social-icon :: icon(item=${item})}" />
+            </a>
+            <details class="hydro-social-popover" th:if="${not hasSocialUrl and hasSocialPopup}">
+              <summary class="hydro-social-popover__trigger" th:attr="aria-label=|${item.label}：查看联系方式|">
+                <th:block th:replace="~{modules/social-icon :: icon(item=${item})}" />
+              </summary>
+              <div class="hydro-social-popover__bubble hydro-setting-rich-text" th:utext="${item.popup_content}"></div>
+            </details>
+            <span
+              class="hydro-social-static"
+              th:if="${#strings.isEmpty(item.url) and not hasSocialPopup}"
+              th:attr="aria-label=|${item.label}（仅展示）|"
+            >
+              <th:block th:replace="~{modules/social-icon :: icon(item=${item})}" />
+            </span>
+          </th:block>
+        </div>
+      </div>
+    </div>
+  </div>
+</section>

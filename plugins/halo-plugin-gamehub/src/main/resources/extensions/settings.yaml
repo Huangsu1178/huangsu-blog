@@ -1,0 +1,347 @@
+apiVersion: v1alpha1
+kind: Setting
+metadata:
+  name: gamehub-settings
+spec:
+  forms:
+    - group: guide
+      label: 快速上手与脚本
+      formSchema:
+        - $el: div
+          attrs:
+            style: "margin: 0 0 1rem; padding: 1rem 1.15rem; background: linear-gradient(135deg, #f0fdfa 0%, #f8fafc 100%); border: 1px solid #99f6e4; border-radius: 0.75rem; color: #0f172a; line-height: 1.65; font-size: 0.86rem;"
+          children:
+            - $el: div
+              attrs:
+                style: "font-size: 1rem; font-weight: 700; color: #0f766e; margin-bottom: 0.45rem;"
+              children: "欢迎使用荒溯游戏中心（GameHub）— 3 分钟完成全自动游戏同步"
+            - $el: p
+              attrs:
+                style: "margin: 0 0 0.75rem; color: #334155;"
+              children: "本插件用于把非 Steam 游戏（暗区突围端游、英雄联盟国服、雀魂麻将及任意其他游戏）的战绩与每日游玩时长自动汇总到你的 Halo 博客。无需第三方服务器、绝不读取游戏内存、绝不上传 QQ/微信 Cookie 到服务器。"
+            - $el: div
+              attrs:
+                style: "display: flex; flex-wrap: wrap; gap: 0.55rem; margin: 0.6rem 0 0.2rem;"
+              children:
+                - $el: a
+                  attrs:
+                    href: "/apis/api.gamehub.huangsu.me/v1alpha1/downloads/gamehub-client-bundle.zip"
+                    target: "_blank"
+                    rel: "noreferrer noopener"
+                    style: "display: inline-flex; align-items: center; gap: 0.35rem; padding: 0.45rem 0.9rem; border-radius: 0.5rem; background: #0f766e; color: #ffffff; font-weight: 600; font-size: 0.82rem; text-decoration: none;"
+                  children: "📦 下载 PC 同步工具包 (.zip)"
+                - $el: a
+                  attrs:
+                    href: "/apis/api.gamehub.huangsu.me/v1alpha1/downloads/gamehub-web-bridge.user.js"
+                    target: "_blank"
+                    rel: "noreferrer noopener"
+                    style: "display: inline-flex; align-items: center; gap: 0.35rem; padding: 0.45rem 0.9rem; border-radius: 0.5rem; background: #ffffff; color: #0f766e; border: 1px solid #5eead4; font-weight: 600; font-size: 0.82rem; text-decoration: none;"
+                  children: "🧩 一键安装油猴脚本 (.user.js)"
+                - $el: a
+                  attrs:
+                    href: "/apis/api.gamehub.huangsu.me/v1alpha1/guide"
+                    target: "_blank"
+                    rel: "noreferrer noopener"
+                    style: "display: inline-flex; align-items: center; gap: 0.35rem; padding: 0.45rem 0.9rem; border-radius: 0.5rem; background: #ffffff; color: #1e293b; border: 1px solid #cbd5e1; font-weight: 600; font-size: 0.82rem; text-decoration: none;"
+                  children: "📖 打开完整图文配置文档"
+                - $el: a
+                  attrs:
+                    href: "/gamehub"
+                    target: "_blank"
+                    rel: "noreferrer noopener"
+                    style: "display: inline-flex; align-items: center; gap: 0.35rem; padding: 0.45rem 0.9rem; border-radius: 0.5rem; background: #ffffff; color: #1e293b; border: 1px solid #cbd5e1; font-weight: 600; font-size: 0.82rem; text-decoration: none;"
+                  children: "🎮 预览独立档案页 (/gamehub)"
+        - $el: div
+          attrs:
+            style: "margin: 0 0 0.95rem; padding: 0.9rem 1.05rem; background: #ffffff; border: 1px solid #e2e8f0; border-radius: 0.7rem; font-size: 0.84rem; line-height: 1.7; color: #1e293b;"
+          children:
+            - $el: div
+              attrs:
+                style: "font-weight: 700; margin-bottom: 0.45rem; color: #0f172a;"
+              children: "配置步骤（首次安装必看）"
+            - $el: ol
+              attrs:
+                style: "margin: 0; padding-left: 1.25rem; display: grid; gap: 0.35rem;"
+              children:
+                - $el: li
+                  children: "第一步（设置令牌）：切换到「同步令牌与总览」标签，填写一串自定义高强度「数据推送令牌（Ingest Token）」（建议 20 位以上随机字母数字），点击底部保存。"
+                - $el: li
+                  children: "第二步（PC 端自动同步 LoL 战绩 + 暗区等游戏时长）：点击上方「下载 PC 同步工具包 (.zip)」解压到 Windows 电脑（需 Python 3.9+，零额外依赖）。把 gamehub-config.example.json 改名为 gamehub-config.json（博客域名已自动填好，只需粘贴你的 Token），运行 python gamehub-sync.py --test 验证通过后，双击 start-silent.vbs 静默运行即可。"
+                - $el: li
+                  children: "第三步（浏览器一键同步 WeGame 暗区战绩 + 雀魂全段位）：浏览器安装 Tampermonkey（篡改猴）扩展后，点击上方「一键安装油猴脚本 (.user.js)」（已自动绑定当前站点域名）。打开 WeGame 网页版或雀魂网页版，点油猴菜单「配置荒溯 GameHub 令牌」填入同一个 Token，看一眼战绩页或游戏大厅即静默更新博客。"
+                - $el: li
+                  children: "第四步（页面展示）：访问 /gamehub 可直接使用插件内置的独立游戏档案页（兼容任意 Halo 主题）；若你的主题已适配 Steam 融合（如 Hydro-Minim），/steam 页会自动合并跨平台热力图并展示非 Steam 战绩区。"
+        - $el: details
+          attrs:
+            style: "margin: 0 0 0.7rem; padding: 0.72rem 0.95rem; background: #f8fafc; border: 1px solid #e2e8f0; border-radius: 0.65rem; font-size: 0.82rem; line-height: 1.65; color: #334155;"
+          children:
+            - $el: summary
+              attrs:
+                style: "cursor: pointer; font-weight: 600; color: #0f172a;"
+              children: "🎯 各游戏同步机制与常见进程名速查（点击展开）"
+            - $el: ul
+              attrs:
+                style: "margin: 0.55rem 0 0; padding-left: 1.2rem; display: grid; gap: 0.3rem;"
+              children:
+                - $el: li
+                  children: "英雄联盟（国服端游）：gamehub-sync.py 读取本机客户端官方 LCU 接口（lockfile / 启动参数），自动同步头像、等级、单双排/灵活段位、本命英雄 TOP 3 与近 8 场战绩；游玩时长监听进程 League of Legends.exe。"
+                - $el: li
+                  children: "暗区突围：无限（国服端游）：时长由 gamehub-sync.py 监听 UAGame.exe / UAGame-Win64-Shipping.exe / ABInfinite.exe 自动上报热力图；撤离率、仓库资产、K/D 与近期对局由油猴脚本在 WeGame 网页暗区战绩页同源只读捕获。"
+                - $el: li
+                  children: "雀魂麻将（全段位）：铜/银/友人场通过雀魂网页大厅油猴脚本自动同步；打到金之间及以上后可在「雀魂麻将」标签开启免 Cookie 的「雀魂牌谱屋」每 6 小时自动拉取。"
+                - $el: li
+                  children: "扩展其他游戏：在 gamehub-config.json 的 tracked_games 追加进程名即可，例如三角洲行动（DeltaForceClient-Win64-Shipping.exe）、鸣潮（Client-Win64-Shipping.exe）、原神（YuanShen.exe）、星穹铁道（StarRail.exe）。"
+        - $el: details
+          attrs:
+            style: "margin: 0 0 0.4rem; padding: 0.72rem 0.95rem; background: #f8fafc; border: 1px solid #e2e8f0; border-radius: 0.65rem; font-size: 0.82rem; line-height: 1.65; color: #334155;"
+          children:
+            - $el: summary
+              attrs:
+                style: "cursor: pointer; font-weight: 600; color: #0f172a;"
+              children: "🔌 开放 Webhook API 速查（Playnite / 自写脚本接入）"
+            - $el: div
+              attrs:
+                style: "margin-top: 0.5rem;"
+              children: "所有写入接口均需携带请求头 X-GameHub-Token: <你的令牌>（或 Authorization: Bearer <你的令牌>），公开只读接口无需鉴权：GET /apis/api.gamehub.huangsu.me/v1alpha1/overview、GET .../heatmap、POST .../sessions（上报时长）、POST .../profiles（上报结构化档案）、POST .../wegame（上报 WeGame 原始 JSON）。详细 curl 示例请点击上方「打开完整图文配置文档」。"
+
+    - group: basic
+      label: 同步令牌与总览
+      formSchema:
+        - $el: div
+          attrs:
+            class: text-sm
+            style: "margin: 0 0 0.9rem; padding: 0.65rem 0.9rem; background: #f0fdfa; border: 1px solid #99f6e4; border-radius: 0.5rem; color: #115e59; line-height: 1.55;"
+          children:
+            - $el: span
+              children: "提示：数据推送令牌（Ingest Token）仅用于保护外部推送接口，请勿泄露给他人。若你刚安装本插件，请先在下方设置一串至少 16 位的随机令牌并保存，再回「快速上手与脚本」下载同步工具包。"
+        - $formkit: switch
+          name: enable_gamehub
+          label: 启用 GameHub 聚合展示
+          help: 关闭后 /steam 融合区与公开概览接口将标记为停用。
+          value: true
+        - $formkit: switch
+          name: enable_standalone_page
+          label: 启用插件内置独立页（/gamehub）
+          help: 开启后任意 Halo 主题均可直接访问 /gamehub 查看非 Steam 游戏档案与热力图，无需修改主题代码。
+          value: true
+        - $formkit: password
+          name: ingest_token
+          label: 数据推送令牌（Ingest Token）
+          help: 供 PC 脚本 gamehub-sync.py、油猴脚本与 Playnite Webhook 使用（请求头 X-GameHub-Token）；留空将拒绝所有写入请求。
+          value: ""
+        - $formkit: switch
+          name: merge_steam_heatmap
+          label: 合并非 Steam 游玩时长到全局热力图
+          help: 开启后主题 /steam 页的游玩活跃热力图将自动融合暗区突围、英雄联盟、雀魂及其他非 Steam 游戏的每日时长。
+          value: true
+        - $formkit: text
+          name: section_title
+          label: 非 Steam 战绩区标题
+          value: "非 Steam 战绩档案"
+        - $formkit: text
+          name: section_subtitle
+          label: 非 Steam 战绩区副标题
+          value: "暗区突围端游 · 英雄联盟国服 · 雀魂麻将与更多平台实时动态"
+
+    - group: arena
+      label: 暗区突围端游
+      formSchema:
+        - $el: div
+          attrs:
+            class: text-sm
+            style: "margin: 0 0 0.85rem; padding: 0.65rem 0.9rem; background: #f8fafc; border: 1px solid #cbd5e1; border-radius: 0.5rem; color: #334155; line-height: 1.55;"
+          children:
+            - $el: span
+              children: "自动同步方式：① Windows 运行 gamehub-sync.py 自动监听暗区进程上报每日游玩时长；② 浏览器安装油猴脚本后，打开 WeGame 网页版暗区战绩页即可自动同步段位、资产、撤离率与近期撤离局。下方字段仅作首次同步前的手动兜底。"
+        - $formkit: switch
+          name: enabled
+          label: 显示暗区突围档案卡
+          value: true
+        - $formkit: text
+          name: display_name
+          label: 展示名称
+          value: "暗区突围：无限"
+        - $formkit: text
+          name: platform
+          label: 平台标签
+          value: "WeGame 端游"
+        - $formkit: text
+          name: cover_url
+          label: 封面图地址
+          help: 默认使用 Steam 官方高清头图，也可替换为任意图片 URL。
+          value: "https://shared.fastly.steamstatic.com/store_item_assets/steam/apps/2073620/header.jpg"
+        - $formkit: text
+          name: player_name
+          label: 先锋昵称（兜底）
+          value: ""
+        - $formkit: text
+          name: season
+          label: 当前赛季（兜底）
+          value: ""
+        - $formkit: text
+          name: rank_text
+          label: 赛季段位（兜底）
+          value: ""
+        - $formkit: text
+          name: extraction_rate
+          label: 撤离率（兜底，如 54.2%）
+          value: ""
+        - $formkit: text
+          name: total_assets
+          label: 仓库总资产（兜底，如 4,820 万）
+          value: ""
+        - $formkit: text
+          name: kd_ratio
+          label: 击败/淘汰比 K/D（兜底）
+          value: ""
+        - $formkit: text
+          name: favorite_map
+          label: 常驻地图（兜底，如 电视台 / 农场）
+          value: ""
+
+    - group: lol
+      label: 英雄联盟端游
+      formSchema:
+        - $el: div
+          attrs:
+            class: text-sm
+            style: "margin: 0 0 0.85rem; padding: 0.65rem 0.9rem; background: #f8fafc; border: 1px solid #cbd5e1; border-radius: 0.5rem; color: #334155; line-height: 1.55;"
+          children:
+            - $el: span
+              children: "自动同步方式：在 Windows 电脑运行 gamehub-sync.py 后，启动国服英雄联盟客户端即自动连接官方本地 LCU 接口同步召唤师头像、等级、单双排/灵活段位、熟练度 TOP 3 英雄与近 8 场对局（免 Cookie、不读内存、零封号风险）。"
+        - $formkit: switch
+          name: enabled
+          label: 显示英雄联盟档案卡
+          value: true
+        - $formkit: text
+          name: display_name
+          label: 展示名称
+          value: "英雄联盟"
+        - $formkit: text
+          name: platform
+          label: 平台标签
+          value: "国服 · LCU"
+        - $formkit: text
+          name: server_name
+          label: 所属大区
+          value: "国服"
+        - $formkit: text
+          name: cover_url
+          label: 封面图地址
+          value: "/themes/halo-theme-hydro-minim/assets/images/games/lol-cover.svg"
+        - $formkit: text
+          name: player_name
+          label: 召唤师名（兜底）
+          value: ""
+        - $formkit: text
+          name: rank_text
+          label: 当前段位（兜底）
+          value: ""
+
+    - group: majsoul
+      label: 雀魂麻将
+      formSchema:
+        - $el: div
+          attrs:
+            class: text-sm
+            style: "margin: 0 0 0.85rem; padding: 0.65rem 0.9rem; background: #f8fafc; border: 1px solid #cbd5e1; border-radius: 0.5rem; color: #334155; line-height: 1.55;"
+          children:
+            - $el: span
+              children: "自动同步方式：① 铜/银之间与友人场：安装油猴脚本后，在浏览器打开一次雀魂网页大厅即自动同步全段位资料；② 金之间及以上：可开启下方「雀魂牌谱屋」免 Cookie 定时自动拉取，每 6 小时更新和牌/放铳/顺位数据。"
+        - $formkit: switch
+          name: enabled
+          label: 显示雀魂麻将档案卡
+          value: true
+        - $formkit: text
+          name: display_name
+          label: 展示名称
+          value: "雀魂麻将"
+        - $formkit: text
+          name: platform
+          label: 平台标签
+          value: "雀魂 · 全段位"
+        - $formkit: text
+          name: cover_url
+          label: 封面图地址
+          value: "https://shared.fastly.steamstatic.com/store_item_assets/steam/apps/1329410/header_schinese.jpg"
+        - $formkit: switch
+          name: enable_koromo_sync
+          label: 开启雀魂牌谱屋定时拉取（仅金之间及以上）
+          help: 开启后每 6 小时自动从雀魂牌谱屋拉取最新段位、和牌率、放铳率、立直率、副露率与顺位分布。
+          value: false
+        - $formkit: text
+          name: koromo_nickname
+          label: 雀魂游戏昵称（牌谱屋查询用）
+          value: ""
+        - $formkit: select
+          name: koromo_mode
+          label: 牌谱屋统计模式
+          value: "pl4"
+          options:
+            - label: 四人麻将（默认）
+              value: "pl4"
+            - label: 三人麻将
+              value: "pl3"
+        - $formkit: text
+          name: player_name
+          label: 雀士昵称（兜底）
+          value: ""
+        - $formkit: text
+          name: rank_4p
+          label: 四麻段位（兜底，如 雀士★2）
+          value: ""
+        - $formkit: text
+          name: rank_3p
+          label: 三麻段位（兜底）
+          value: ""
+
+    - group: custom
+      label: 其他非 Steam 游戏
+      formSchema:
+        - $el: div
+          attrs:
+            class: text-sm
+            style: "margin: 0 0 0.85rem; padding: 0.65rem 0.9rem; background: #f8fafc; border: 1px solid #cbd5e1; border-radius: 0.5rem; color: #334155; line-height: 1.55;"
+          children:
+            - $el: span
+              children: "两种扩展方式：① 在下方直接手动添加（支持 PS5 / Switch / 手游 / 独立端游等）；② 在 PC 端 gamehub-config.json 的 tracked_games 中新增进程名，上报时长后会自动以相同 game_key 合并展示并计入热力图。"
+        - $formkit: repeater
+          name: games
+          label: 扩展非 Steam 游戏列表
+          children:
+            - $formkit: text
+              name: game_key
+              label: 游戏唯一标识（英文短码，如 delta-force / wuwa）
+              validation: required
+            - $formkit: text
+              name: name
+              label: 游戏名称
+              validation: required
+            - $formkit: text
+              name: platform
+              label: 平台标签（如 WeGame / PS5 / Switch / 手游）
+              value: "PC"
+            - $formkit: text
+              name: cover_url
+              label: 封面图地址
+              value: ""
+            - $formkit: text
+              name: rank_text
+              label: 当前段位 / 进度标签
+              value: ""
+            - $formkit: text
+              name: status_text
+              label: 游玩状态（如 常驻 / 通关 / 联机）
+              value: "游玩中"
+            - $formkit: number
+              name: total_hours
+              label: 初始累计时长（小时，会与自动上报叠加）
+              value: 0
+            - $formkit: text
+              name: note
+              label: 一句话简评或亮点
+              value: ""
+            - $formkit: text
+              name: url
+              label: 外部链接（可选）
+              value: ""

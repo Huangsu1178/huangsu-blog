@@ -1,0 +1,251 @@
+<!doctype html>
+<html
+  th:lang="${#locale.toLanguageTag}"
+  th:style="|--hydro-light-bg:${theme.config.presentation?.color?.background_color ?: '#F3F3F3'}; --hydro-dark-bg:${theme.config.presentation?.color?.dark_background_color ?: '#101112'}; --hydro-coral-light:${theme.config.presentation?.color?.accent_color ?: '#FF6B6B'}; --hydro-coral-dark:${theme.config.presentation?.color?.dark_accent_color ?: theme.config.presentation?.color?.accent_color ?: '#FF8A8A'};|"
+  th:attr="
+    data-theme-default=${theme.config.presentation?.color?.color_scheme ?: 'auto'},
+    data-hydro-smooth-scroll=${theme.config.presentation?.motion == null or theme.config.presentation.motion.smooth_scroll != false},
+    data-hydro-motion=${(theme.config.presentation?.motion == null or theme.config.presentation.motion.enable_motion != false) ? 'on' : 'off'},
+    data-hydro-theme-transition=${theme.config.presentation?.motion == null or theme.config.presentation.motion.enable_theme_transition != false},
+    data-hydro-hero-motion=${theme.config.presentation?.motion == null or theme.config.presentation.motion.enable_hero_motion != false},
+    data-hydro-card-hover=${theme.config.presentation?.motion == null or theme.config.presentation.motion.enable_card_hover != false},
+    data-hydro-lightbox=${theme.config.presentation?.motion == null or theme.config.presentation.motion.enable_lightbox != false},
+    data-hydro-hitokoto-plugin-available=${pluginFinder.available('hitokoto-hub')},
+    data-hydro-hitokoto-embed-enabled=${theme.config.plugins?.hitokoto == null or theme.config.plugins.hitokoto.enable_embed != false}
+  "
+  xmlns:th="http://www.thymeleaf.org"
+>
+  <head>
+    <meta charset="UTF-8" />
+<meta http-equiv="X-UA-Compatible" content="IE=edge" />
+<meta name="viewport" content="width=device-width, initial-scale=1, maximum-scale=2" />
+<meta
+  name="theme-color"
+  media="(prefers-color-scheme: light)"
+  th:content="${theme.config.presentation?.color?.background_color ?: '#F3F3F3'}"
+/>
+<meta
+  name="theme-color"
+  media="(prefers-color-scheme: dark)"
+  th:content="${theme.config.presentation?.color?.dark_background_color ?: '#101112'}"
+/>
+<link
+  rel="icon"
+  type="image/svg+xml"
+  th:with="faviconHref = ${site.favicon ?: (theme.config.identity?.brand == null || #strings.isEmpty(theme.config.identity.brand.logo) ? #theme.assets('/brand/huangsu-station-mark.svg') : theme.config.identity.brand.logo)}"
+  th:href="${faviconHref}"
+/>
+<th:block
+  th:if="${not #strings.isEmpty(theme.config.advanced?.inject?.head_html)}"
+  th:utext="${theme.config.advanced.inject.head_html}"
+/>
+<script th:inline="javascript">
+  (() => {
+    try {
+      if ("scrollRestoration" in window.history) {
+        window.history.scrollRestoration = "manual";
+      }
+    } catch {
+      // Ignore history access failures in embedded browsers.
+    }
+
+    const root = document.documentElement;
+    const defaultMode =
+      root.dataset.themeDefault || /*[[${theme.config.presentation?.color?.color_scheme ?: 'auto'}]]*/ "auto";
+    let storedMode = null;
+    try {
+      storedMode = window.localStorage.getItem("hydro-color-scheme");
+    } catch {
+      storedMode = null;
+    }
+    const validMode = storedMode === "light" || storedMode === "dark" || storedMode === "auto" ? storedMode : null;
+    const requestedMode = validMode || defaultMode || "auto";
+    const prefersDark = window.matchMedia("(prefers-color-scheme: dark)").matches;
+    const resolvedMode = requestedMode === "dark" || (requestedMode === "auto" && prefersDark) ? "dark" : "light";
+    
+    root.dataset.hydroTheme = resolvedMode;
+    root.dataset.theme = resolvedMode;
+    root.dataset.mode = resolvedMode;
+    root.dataset.colorScheme = requestedMode;
+    root.style.colorScheme = resolvedMode;
+    root.classList.toggle("dark", resolvedMode === "dark");
+    root.classList.toggle("light", resolvedMode === "light");
+    root.classList.toggle("color-scheme-dark", requestedMode === "dark");
+    root.classList.toggle("color-scheme-light", requestedMode === "light");
+    root.classList.toggle("color-scheme-auto", requestedMode === "auto");
+    const themeBg = (root.style.getPropertyValue(resolvedMode === "dark" ? "--hydro-dark-bg" : "--hydro-light-bg") || (resolvedMode === "dark" ? "#101112" : "#F3F3F3")).trim();
+    document.querySelectorAll('meta[name="theme-color"]').forEach((m) => { m.removeAttribute("media"); m.setAttribute("content", themeBg); });
+  })();
+</script>
+
+    
+    <title th:text="|${singlePage.spec.title} - ${site.title}|">留言</title>
+  
+    <script type="module" crossorigin src="/themes/halo-theme-hydro-minim/assets/modulepreload-polyfill-BM1gQmJw.js"></script>
+    <script type="module" crossorigin src="/themes/halo-theme-hydro-minim/assets/vendor~archives~author~bangumis~categories~category~doc-catalog~doc~docs~equipments~friends~uezd0z11-CpM0iNKJ.js"></script>
+    <script type="module" crossorigin src="/themes/halo-theme-hydro-minim/assets/main-0gV2zhOT.js?v=32"></script>
+    <link rel="stylesheet" crossorigin href="/themes/halo-theme-hydro-minim/assets/main-CnEKrXZL.css">
+    <th:block th:replace="~{modules/head-enhancements :: head}" />
+  </head>
+  <body
+    class="hydro-page"
+    th:attr="
+      data-smooth-scroll=${theme.config.presentation?.motion == null or theme.config.presentation.motion.smooth_scroll != false},
+      data-enable-motion=${theme.config.presentation?.motion == null or theme.config.presentation.motion.enable_motion != false},
+      data-theme-transition=${theme.config.presentation?.motion == null or theme.config.presentation.motion.enable_theme_transition != false},
+      data-enable-hero-motion=${theme.config.presentation?.motion == null or theme.config.presentation.motion.enable_hero_motion != false},
+      data-enable-card-hover=${theme.config.presentation?.motion == null or theme.config.presentation.motion.enable_card_hover != false},
+      data-enable-lightbox=${theme.config.presentation?.motion == null or theme.config.presentation.motion.enable_lightbox != false},
+      data-theme-to-light-label=${theme.config.presentation?.theme_toggle?.to_light_label ?: '切换为浅色模式'},
+      data-theme-to-dark-label=${theme.config.presentation?.theme_toggle?.to_dark_label ?: '切换为深色模式'},
+      data-allow-color-switch=${theme.config.navigation?.header == null or theme.config.navigation.header.allow_color_switch != false},
+      data-member-plugin-available=${pluginFinder.available('PluginMember')},
+      data-member-authenticated=${#authorization.expression('isAuthenticated()')},
+      data-back-to-top-threshold=${theme.config.navigation?.floating?.back_to_top_threshold ?: 100},
+      data-post-share-copied-text=${theme.config.content?.post?.share_copied_text ?: '已复制'},
+      data-post-share-copy-prompt-title=${theme.config.content?.post?.copy_prompt_title ?: '复制链接'},
+      data-post-upvote-error-text=${theme.config.content?.post?.upvote_error_text ?: '点赞失败，请稍后再试'},
+      data-moment-upvote-error-text=${theme.config.plugins?.moments?.upvote_error_text ?: (theme.config.content?.post?.upvote_error_text ?: '点赞失败，请稍后再试')},
+      data-doc-toc-empty-text=${theme.config.plugins?.docs?.toc_empty_text ?: '无目录'}
+    "
+  >
+    <canvas
+      th:if="${theme.config.presentation?.motion == null or (theme.config.presentation.motion.enable_motion != false and theme.config.presentation.motion.enable_background_particles != false)}"
+      th:attr="
+        data-hydro-particle-desktop-count=${theme.config.presentation?.motion?.background_particle_desktop_count ?: 65},
+        data-hydro-particle-mobile-count=${theme.config.presentation?.motion?.background_particle_mobile_count ?: 24},
+        data-hydro-particle-size=${theme.config.presentation?.motion?.background_particle_size ?: 100},
+        data-hydro-particle-opacity=${theme.config.presentation?.motion?.background_particle_opacity ?: 100},
+        data-hydro-particle-orbits=${theme.config.presentation?.motion == null or theme.config.presentation.motion.background_particle_orbits != false},
+        data-hydro-particle-pointer=${theme.config.presentation?.motion == null or theme.config.presentation.motion.background_particle_pointer != false},
+        data-hydro-particle-pointer-radius=${theme.config.presentation?.motion?.background_particle_pointer_radius ?: 180},
+        data-hydro-particle-pointer-strength=${theme.config.presentation?.motion?.background_particle_pointer_strength ?: 24}
+      "
+      class="hydro-particle-field"
+      data-hydro-background-particles
+      aria-hidden="true"
+    ></canvas>
+
+    <div
+      th:if="${theme.config.presentation?.motion == null or theme.config.presentation.motion.show_grain != false}"
+      class="grain-overlay"
+      aria-hidden="true"
+    ></div>
+
+    <th:block th:replace="~{modules/header}" />
+
+    <main>
+      
+  
+
+  <article
+    class="hydro-guestbook-page"
+    th:with="
+      pageConfig=${theme.config.content?.page},
+      pageContent=${singlePage.content.content ?: ''},
+      enableGuestbookComment=${pageConfig == null or pageConfig.enable_comment != false}
+    "
+  >
+    <section class="hydro-list-hero hydro-guestbook-hero">
+      <div class="hydro-container">
+        <div class="hydro-guestbook-hero__copy">
+          <p>Guestbook</p>
+          <h1 th:text="${singlePage.spec.title}">留言</h1>
+          <span>把想法、问题和问候放在这里，别整太官方，像路过窗边顺手敲两下。</span>
+        </div>
+        <dl class="hydro-guestbook-hero__meta">
+          <div>
+            <dt>Channel</dt>
+            <dd>SinglePage</dd>
+          </div>
+          <div>
+            <dt>Status</dt>
+            <dd th:text="${enableGuestbookComment and haloCommentEnabled ? 'Open' : 'Paused'}">Open</dd>
+          </div>
+        </dl>
+      </div>
+    </section>
+
+    <section class="hydro-guestbook-page__body">
+      <div class="hydro-container">
+        <div class="hydro-guestbook-layout">
+          <aside class="hydro-guestbook-guide" aria-label="留言提示">
+            <span>Before writing</span>
+            <h2>留言之前</h2>
+            <p>欢迎闲聊、反馈、勘误和合作想法。说清上下文，回复效率会高不少，省得大家对着半句话猜谜。</p>
+            <ul class="hydro-guestbook-rules">
+              <li>
+                <strong>01</strong>
+                <span>说明你想聊什么，问题越具体越好。</span>
+              </li>
+              <li>
+                <strong>02</strong>
+                <span>留下可联系信息，方便后续接上话。</span>
+              </li>
+              <li>
+                <strong>03</strong>
+                <span>保持友善，别把留言区搞成战场。</span>
+              </li>
+            </ul>
+            <a class="hydro-guestbook-anchor" href="#comment">去留言</a>
+          </aside>
+
+          <div class="hydro-guestbook-main">
+            <div class="hydro-guestbook-intro" th:if="${not #strings.isEmpty(pageContent)}">
+              <div class="hydro-prose" th:utext="${pageContent}"></div>
+            </div>
+            <div class="hydro-guestbook-intro hydro-guestbook-intro--default" th:if="${#strings.isEmpty(pageContent)}">
+              <span>Message board</span>
+              <h2>这里留给访客发声</h2>
+              <p>可以写建议、打招呼、报错，也可以留下一个以后再聊的话题。内容由 Halo 评论组件接管。</p>
+            </div>
+
+            <section id="comment" class="hydro-guestbook-message" aria-label="留言区">
+              <div
+                class="hydro-comments hydro-guestbook-comments"
+                th:if="${enableGuestbookComment and haloCommentEnabled}"
+              >
+                <h2 th:text="${pageConfig?.comments_title ?: '留言'}">留言</h2>
+                <halo:comment group="content.halo.run" kind="SinglePage" th:attr="name=${singlePage.metadata.name}" />
+              </div>
+
+              <div
+                class="hydro-plugin-empty hydro-guestbook-unavailable"
+                th:if="${not enableGuestbookComment or not haloCommentEnabled}"
+              >
+                <span>Comment</span>
+                <strong th:text="${enableGuestbookComment ? '需要启用评论插件' : '留言区已关闭'}"
+                  >需要启用评论插件</strong
+                >
+                <p
+                  th:text="${enableGuestbookComment ? '安装并启用 Halo 评论组件后，留言板会在这里显示输入框和留言列表。' : '当前主题设置关闭了独立页面评论区，开启后留言板会恢复。'}"
+                >
+                  安装并启用 Halo 评论组件后，留言板会在这里显示输入框和留言列表。
+                </p>
+              </div>
+            </section>
+          </div>
+        </div>
+      </div>
+    </section>
+  </article>
+
+    </main>
+
+    <th:block th:replace="~{modules/footer}" />
+
+    <!-- FAB + 返回顶部 -->
+    <th:block th:replace="~{modules/fab}" />
+
+    <halo:footer />
+    <th:block
+      th:if="${not #strings.isEmpty(theme.config.advanced?.inject?.footer_html)}"
+      th:utext="${theme.config.advanced.inject.footer_html}"
+    />
+    <script
+      th:if="${not #strings.isEmpty(theme.config.advanced?.inject?.code_js)}"
+      th:utext="${theme.config.advanced.inject.code_js}"
+    ></script>
+  </body>
+</html>
+

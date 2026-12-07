@@ -1,0 +1,728 @@
+<article
+  class="hydro-home-poster"
+  th:with="
+    posterConfig=${theme.config.home?.poster},
+    posterEyebrow=${posterConfig == null or posterConfig.eyebrow == null ? 'Hydro / Index' : #strings.trim('' + posterConfig.eyebrow)},
+    posterTitle=${#strings.isEmpty(posterConfig?.title) ? site.title : posterConfig.title},
+    posterDescription=${#strings.isEmpty(posterConfig?.description) ? site.subtitle : posterConfig.description},
+    posterItems=${posterConfig?.items},
+    posterCatalogMode=${#strings.isEmpty(posterConfig?.catalog_mode) ? 'builtin' : posterConfig.catalog_mode},
+    useBuiltinCatalog=${posterCatalogMode != 'custom' or posterItems == null or #lists.isEmpty(posterItems)},
+    configuredCatalogItems=${posterConfig?.catalog_items},
+    defaultCatalogSelection='|Halo|Spring Boot|React|VS Code|GitHub|Steam|Git|Java|Python|TypeScript|IntelliJ IDEA|哔哩哔哩|Docker|PostgreSQL|Redis|Claude|Gemini|Cursor|Cloudflare|Next.js|Tailwind CSS|',
+    catalogSelection=${configuredCatalogItems == null or #lists.isEmpty(configuredCatalogItems) ? defaultCatalogSelection : '|' + #strings.listJoin(configuredCatalogItems, '|') + '|'}
+  "
+  data-hydro-home-poster
+  data-hydro-poster-v2
+>
+  <style id="hydro-poster-v2-style">
+    .hydro-home-poster[data-hydro-poster-v2] {
+      grid-template-columns: minmax(0, 1fr) minmax(18.5rem, 1fr);
+    }
+    .hydro-home-poster[data-hydro-poster-v2] .hydro-home-poster__copy {
+      padding: clamp(1.65rem, 2.8vw, 2.55rem) clamp(0.75rem, 1.3vw, 1.15rem) clamp(1.65rem, 2.8vw, 2.55rem) clamp(1.8rem, 3vw, 2.75rem);
+    }
+    .hydro-home-poster__stickers.hydro-sticker-v2 {
+      --v2-gap: 0.66rem;
+      display: grid;
+      grid-template-columns: repeat(3, minmax(0, 1fr));
+      gap: var(--v2-gap);
+      height: 100%;
+      min-width: 0;
+      /* 充足的左右留白，确保外侧两列 3D 倾斜与扩散阴影完全不被任何边界裁切 */
+      padding: 0 1.35rem 0 1.1rem;
+      overflow-x: visible;
+      overflow-y: clip;
+      position: relative;
+      isolation: isolate;
+      -webkit-mask-image: linear-gradient(
+        to bottom,
+        transparent 0%,
+        rgba(0, 0, 0, 0.45) 7%,
+        #000 17%,
+        #000 83%,
+        rgba(0, 0, 0, 0.45) 93%,
+        transparent 100%
+      );
+      mask-image: linear-gradient(
+        to bottom,
+        transparent 0%,
+        rgba(0, 0, 0, 0.45) 7%,
+        #000 17%,
+        #000 83%,
+        rgba(0, 0, 0, 0.45) 93%,
+        transparent 100%
+      );
+    }
+    /* 移除单列 overflow: hidden，彻底消除列轨道边界切割感 */
+    .hydro-sticker-v2__col {
+      min-width: 0;
+      min-height: 0;
+      overflow: visible;
+      position: relative;
+      z-index: 1;
+    }
+    .hydro-sticker-v2__col:hover,
+    .hydro-sticker-v2__col:focus-within {
+      z-index: 4;
+    }
+    .hydro-sticker-v2__track {
+      display: flex;
+      flex-direction: column;
+      gap: var(--v2-gap);
+      will-change: transform;
+      animation: hydro-sticker-v2-y var(--v2-duration, 30s) linear var(--v2-delay, 0s) infinite;
+    }
+    .hydro-sticker-v2__col--reverse .hydro-sticker-v2__track {
+      animation-direction: reverse;
+    }
+    .hydro-sticker-v2__group {
+      display: flex;
+      flex-direction: column;
+      gap: var(--v2-gap);
+      flex-shrink: 0;
+    }
+    /* Override legacy wall-wide pause with silky per-column pause */
+    .hydro-home-poster__stickers.hydro-sticker-v2:hover .hydro-sticker-v2__track,
+    .hydro-home-poster__stickers.hydro-sticker-v2:focus-within .hydro-sticker-v2__track {
+      animation-play-state: running;
+    }
+    .hydro-sticker-v2__col:hover .hydro-sticker-v2__track,
+    .hydro-sticker-v2__col:focus-within .hydro-sticker-v2__track {
+      animation-play-state: paused;
+    }
+    .hydro-sticker-v2 .hydro-home-sticker {
+      --sticker-accent-rgb: var(--hydro-teal-rgb);
+      aspect-ratio: 1 / 1.02;
+      width: 100%;
+      min-width: 0;
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      justify-content: center;
+      gap: 0.42rem;
+      padding: 0.68rem 0.4rem 0.58rem;
+      border-radius: 1.02rem;
+      border: 1px solid rgb(var(--hydro-ink-rgb) / 8%);
+      background:
+        radial-gradient(circle at 50% 0%, rgb(var(--sticker-accent-rgb) / 7%), transparent 68%),
+        linear-gradient(160deg, rgb(var(--hydro-paper-rgb) / 82%), rgb(var(--hydro-paper-rgb) / 54%));
+      box-shadow:
+        inset 0 1px 0 rgb(255 255 255 / 88%),
+        0 6px 18px rgb(var(--hydro-shadow-rgb) / 5%);
+      text-align: center;
+      text-decoration: none;
+      position: relative;
+      overflow: visible;
+      transform-style: preserve-3d;
+      transition:
+        transform 0.28s cubic-bezier(0.22, 1, 0.36, 1),
+        border-color 0.24s ease,
+        box-shadow 0.28s ease,
+        background 0.28s ease,
+        opacity 0.24s ease;
+    }
+    .hydro-sticker-v2 .hydro-home-sticker::after {
+      content: "";
+      position: absolute;
+      inset: 0;
+      border-radius: inherit;
+      pointer-events: none;
+      background: linear-gradient(135deg, rgb(255 255 255 / 26%) 0%, transparent 48%);
+      opacity: 0.7;
+    }
+    .hydro-sticker-v2__col:hover .hydro-home-sticker:not(:hover):not(:focus-visible):not(.is-hydro-card-hovered) {
+      opacity: 0.72;
+    }
+    .hydro-sticker-v2 a.hydro-home-sticker:hover,
+    .hydro-sticker-v2 a.hydro-home-sticker:focus-visible,
+    .hydro-sticker-v2 a.hydro-home-sticker.is-hydro-card-hovered,
+    .hydro-sticker-v2 div.hydro-home-sticker:hover,
+    .hydro-sticker-v2 div.hydro-home-sticker.is-hydro-card-hovered {
+      opacity: 1;
+      z-index: 6;
+      transform: translate3d(0, -5px, 0) scale(1.05);
+      border-color: rgb(var(--sticker-accent-rgb) / 44%);
+      background:
+        radial-gradient(circle at 50% 18%, rgb(var(--sticker-accent-rgb) / 18%), transparent 72%),
+        linear-gradient(160deg, rgb(var(--hydro-paper-rgb) / 96%), rgb(var(--hydro-paper-rgb) / 76%));
+      box-shadow:
+        inset 0 1px 0 rgb(255 255 255 / 95%),
+        0 14px 30px rgb(var(--sticker-accent-rgb) / 18%),
+        0 6px 16px rgb(var(--hydro-shadow-rgb) / 8%);
+    }
+    .hydro-sticker-v2 .hydro-home-sticker > .hydro-sticker-glyph {
+      width: clamp(2.1rem, 2.65vw, 2.6rem);
+      height: clamp(2.1rem, 2.65vw, 2.6rem);
+      aspect-ratio: 1;
+      border-radius: 0;
+      display: grid;
+      place-items: center;
+      overflow: visible;
+      flex-shrink: 0;
+      position: relative;
+      z-index: 1;
+      transform: translate3d(0, 0, 0);
+      transition: transform 0.28s cubic-bezier(0.22, 1, 0.36, 1);
+    }
+    .hydro-sticker-v2 .hydro-home-sticker > .hydro-sticker-glyph img,
+    .hydro-sticker-v2 .hydro-home-sticker > .hydro-sticker-glyph svg {
+      width: 100%;
+      height: 100%;
+      object-fit: contain;
+      display: block;
+      opacity: 1 !important;
+      filter: drop-shadow(0 3px 7px rgb(15 23 42 / 9%));
+      transition: filter 0.28s ease, transform 0.28s cubic-bezier(0.22, 1, 0.36, 1);
+    }
+    .hydro-sticker-v2 .hydro-home-sticker:hover > .hydro-sticker-glyph,
+    .hydro-sticker-v2 .hydro-home-sticker.is-hydro-card-hovered > .hydro-sticker-glyph {
+      transform: translate3d(0, -2px, 16px) scale(1.1);
+    }
+    .hydro-sticker-v2 .hydro-home-sticker:hover > .hydro-sticker-glyph img,
+    .hydro-sticker-v2 .hydro-home-sticker.is-hydro-card-hovered > .hydro-sticker-glyph img {
+      filter: drop-shadow(0 8px 14px rgb(var(--sticker-accent-rgb) / 28%));
+    }
+    .hydro-sticker-v2 .hydro-home-sticker small {
+      position: static;
+      z-index: 1;
+      display: block;
+      max-width: 100%;
+      padding: 0 0.16rem;
+      font-size: 0.66rem;
+      font-weight: 600;
+      line-height: 1.2;
+      letter-spacing: -0.01em;
+      color: rgb(var(--hydro-ink-rgb) / 62%);
+      text-overflow: ellipsis;
+      white-space: nowrap;
+      overflow: hidden;
+      transform: translate3d(0, 0, 0);
+      transition: color 0.22s ease, transform 0.28s cubic-bezier(0.22, 1, 0.36, 1);
+    }
+    .hydro-sticker-v2 .hydro-home-sticker:hover small,
+    .hydro-sticker-v2 .hydro-home-sticker.is-hydro-card-hovered small {
+      color: rgb(var(--hydro-ink-rgb) / 94%);
+      transform: translate3d(0, 0, 9px);
+    }
+
+    /* Dark Mode: vivid full-color icons + crisp auto-invert ONLY for monochrome dark brands */
+    :root[data-hydro-theme="dark"] .hydro-sticker-v2 .hydro-home-sticker {
+      border-color: rgb(255 255 255 / 9%);
+      background:
+        radial-gradient(circle at 50% 0%, rgb(var(--sticker-accent-rgb) / 14%), transparent 68%),
+        linear-gradient(160deg, rgb(255 255 255 / 6%), rgb(255 255 255 / 2.5%));
+      box-shadow:
+        inset 0 1px 0 rgb(255 255 255 / 10%),
+        0 8px 22px rgb(0 0 0 / 28%);
+    }
+    :root[data-hydro-theme="dark"] .hydro-sticker-v2 .hydro-home-sticker::after {
+      background: linear-gradient(135deg, rgb(255 255 255 / 7%) 0%, transparent 48%);
+    }
+    :root[data-hydro-theme="dark"] .hydro-sticker-v2 a.hydro-home-sticker:hover,
+    :root[data-hydro-theme="dark"] .hydro-sticker-v2 a.hydro-home-sticker:focus-visible,
+    :root[data-hydro-theme="dark"] .hydro-sticker-v2 a.hydro-home-sticker.is-hydro-card-hovered,
+    :root[data-hydro-theme="dark"] .hydro-sticker-v2 div.hydro-home-sticker:hover,
+    :root[data-hydro-theme="dark"] .hydro-sticker-v2 div.hydro-home-sticker.is-hydro-card-hovered {
+      border-color: rgb(var(--sticker-accent-rgb) / 54%);
+      background:
+        radial-gradient(circle at 50% 18%, rgb(var(--sticker-accent-rgb) / 26%), transparent 74%),
+        linear-gradient(160deg, rgb(255 255 255 / 11%), rgb(255 255 255 / 4.5%));
+      box-shadow:
+        inset 0 1px 0 rgb(255 255 255 / 16%),
+        0 14px 30px rgb(var(--sticker-accent-rgb) / 24%),
+        0 6px 18px rgb(0 0 0 / 38%);
+    }
+    :root[data-hydro-theme="dark"] .hydro-sticker-v2 .hydro-sticker-glyph--builtin img {
+      filter: drop-shadow(0 3px 8px rgb(0 0 0 / 35%)) !important;
+    }
+    :root[data-hydro-theme="dark"] .hydro-sticker-v2 .hydro-sticker-glyph--builtin[data-hydro-icon-mono="true"] img {
+      filter: invert(1) brightness(1.08) drop-shadow(0 2px 6px rgb(255 255 255 / 12%)) !important;
+    }
+    :root[data-hydro-theme="dark"] .hydro-sticker-v2 .hydro-home-sticker small {
+      color: rgb(var(--hydro-ink-rgb) / 68%);
+    }
+
+    @keyframes hydro-sticker-v2-y {
+      0% { transform: translate3d(0, 0, 0); }
+      100% { transform: translate3d(0, calc(-50% - var(--v2-gap) / 2), 0); }
+    }
+    @keyframes hydro-sticker-v2-x {
+      0% { transform: translate3d(0, 0, 0); }
+      100% { transform: translate3d(calc(-50% - var(--v2-gap) / 2), 0, 0); }
+    }
+
+    @media (max-width: 1180px) and (min-width: 1025px) {
+      .hydro-home-poster[data-hydro-poster-v2] {
+        grid-template-columns: minmax(0, 0.96fr) minmax(15.5rem, 1.04fr);
+      }
+      .hydro-home-poster__stickers.hydro-sticker-v2 {
+        --v2-gap: 0.54rem;
+        padding: 0 1.05rem 0 0.85rem;
+      }
+      .hydro-sticker-v2 .hydro-home-sticker {
+        padding: 0.55rem 0.32rem 0.48rem;
+        border-radius: 0.88rem;
+      }
+    }
+
+    /* Tablet & Mobile: switch to silky 2-row horizontal counter-flowing marquee */
+    @media (max-width: 1024px) {
+      .hydro-home-poster[data-hydro-poster-v2] {
+        grid-template-columns: 1fr;
+      }
+      .hydro-home-poster__stickers.hydro-sticker-v2 {
+        --v2-gap: 0.64rem;
+        display: flex;
+        flex-direction: column;
+        gap: var(--v2-gap);
+        height: auto !important;
+        overflow-x: clip;
+        overflow-y: visible;
+        padding: 0.85rem 0 1.35rem !important;
+        -webkit-mask-image: linear-gradient(
+          to right,
+          transparent 0%,
+          rgba(0, 0, 0, 0.5) 6%,
+          #000 14%,
+          #000 86%,
+          rgba(0, 0, 0, 0.5) 94%,
+          transparent 100%
+        );
+        mask-image: linear-gradient(
+          to right,
+          transparent 0%,
+          rgba(0, 0, 0, 0.5) 6%,
+          #000 14%,
+          #000 86%,
+          rgba(0, 0, 0, 0.5) 94%,
+          transparent 100%
+        );
+      }
+      .hydro-sticker-v2__col[data-col="2"] {
+        display: none;
+      }
+      .hydro-sticker-v2__track {
+        flex-direction: row;
+        width: max-content;
+        animation-name: hydro-sticker-v2-x;
+      }
+      .hydro-sticker-v2__group {
+        flex-direction: row;
+      }
+      .hydro-sticker-v2 .hydro-home-sticker {
+        width: 5.5rem;
+        height: 5.5rem;
+        aspect-ratio: 1;
+        flex: 0 0 auto;
+        border-radius: 0.92rem;
+        padding: 0.55rem 0.35rem 0.48rem;
+      }
+      .hydro-sticker-v2 .hydro-home-sticker > .hydro-sticker-glyph {
+        width: 2.15rem;
+        height: 2.15rem;
+      }
+    }
+
+    @media (prefers-reduced-motion: reduce) {
+      .hydro-sticker-v2__track {
+        animation: none !important;
+        transform: none !important;
+      }
+      .hydro-sticker-v2__group[aria-hidden="true"] {
+        display: none !important;
+      }
+      .hydro-home-poster__stickers.hydro-sticker-v2 {
+        overflow-y: auto;
+        -webkit-mask-image: none;
+        mask-image: none;
+      }
+    }
+    html[data-hydro-motion="off"] .hydro-sticker-v2__track {
+      animation: none !important;
+      transform: none !important;
+    }
+    html[data-hydro-motion="off"] .hydro-sticker-v2__group[aria-hidden="true"] {
+      display: none !important;
+    }
+    html[data-hydro-motion="off"] .hydro-home-poster__stickers.hydro-sticker-v2 {
+      overflow-y: auto;
+      -webkit-mask-image: none;
+      mask-image: none;
+    }
+  </style>
+
+  <div class="hydro-home-poster__copy">
+    <span class="hydro-home-poster__eyebrow" th:if="${not #strings.isEmpty(posterEyebrow)}" th:text="${posterEyebrow}">Hydro / Index</span>
+    <h2 th:text="${posterTitle}">Hydro-Minim</h2>
+    <div
+      class="hydro-home-poster__description hydro-setting-rich-text"
+      th:if="${not #strings.isEmpty(posterDescription)}"
+      th:utext="${posterDescription}"
+    >
+      轻快、简洁、流畅。
+    </div>
+
+    <div class="hydro-home-poster__actions">
+      <a
+        class="hydro-home-poster__action hydro-home-poster__action--primary"
+        th:if="${not #strings.isEmpty(posterConfig?.primary_label) and not #strings.isEmpty(posterConfig?.primary_url)}"
+        th:href="${posterConfig.primary_url}"
+      >
+        <span aria-hidden="true">→</span>
+        <strong th:text="${posterConfig.primary_label}">开始阅读</strong>
+      </a>
+      <a
+        class="hydro-home-poster__action hydro-home-poster__action--secondary"
+        th:if="${not #strings.isEmpty(posterConfig?.secondary_label) and not #strings.isEmpty(posterConfig?.secondary_url)}"
+        th:href="${posterConfig.secondary_url}"
+      >
+        <span aria-hidden="true">+</span>
+        <strong th:text="${posterConfig.secondary_label}">项目集</strong>
+      </a>
+    </div>
+  </div>
+
+  <div
+    class="hydro-home-poster__stickers hydro-sticker-v2"
+    aria-label="技术栈与常用生态"
+    data-hydro-sticker-v2="true"
+    th:attr="data-v2-random=${useBuiltinCatalog and posterConfig?.catalog_random == true},data-v2-random-size=${posterConfig?.catalog_random_size ?: 21},data-v2-speed=${#strings.isEmpty(posterConfig?.marquee_speed) ? 'normal' : posterConfig.marquee_speed}"
+  >
+    <!-- Builtin catalog mode: 3 columns -->
+    <th:block th:if="${useBuiltinCatalog}">
+      <div class="hydro-sticker-v2__col" data-col="0">
+        <div class="hydro-sticker-v2__track">
+          <div class="hydro-sticker-v2__group">
+            <th:block th:replace="~{modules/home-sticker-catalog :: column1(duplicate=false, selection=${catalogSelection})}" />
+          </div>
+          <div class="hydro-sticker-v2__group" aria-hidden="true">
+            <th:block th:replace="~{modules/home-sticker-catalog :: column1(duplicate=true, selection=${catalogSelection})}" />
+          </div>
+        </div>
+      </div>
+
+      <div class="hydro-sticker-v2__col hydro-sticker-v2__col--reverse" data-col="1">
+        <div class="hydro-sticker-v2__track">
+          <div class="hydro-sticker-v2__group">
+            <th:block th:replace="~{modules/home-sticker-catalog :: column2(duplicate=false, selection=${catalogSelection})}" />
+          </div>
+          <div class="hydro-sticker-v2__group" aria-hidden="true">
+            <th:block th:replace="~{modules/home-sticker-catalog :: column2(duplicate=true, selection=${catalogSelection})}" />
+          </div>
+        </div>
+      </div>
+
+      <div class="hydro-sticker-v2__col" data-col="2">
+        <div class="hydro-sticker-v2__track">
+          <div class="hydro-sticker-v2__group">
+            <th:block th:replace="~{modules/home-sticker-catalog :: column3(duplicate=false, selection=${catalogSelection})}" />
+          </div>
+          <div class="hydro-sticker-v2__group" aria-hidden="true">
+            <th:block th:replace="~{modules/home-sticker-catalog :: column3(duplicate=true, selection=${catalogSelection})}" />
+          </div>
+        </div>
+      </div>
+    </th:block>
+
+    <!-- Custom items mode: 3 columns -->
+    <th:block th:if="${not useBuiltinCatalog}">
+      <th:block th:each="colIdx : ${#numbers.sequence(0, 2)}">
+        <div
+          th:class="${colIdx == 1 ? 'hydro-sticker-v2__col hydro-sticker-v2__col--reverse' : 'hydro-sticker-v2__col'}"
+          th:attr="data-col=${colIdx}"
+        >
+          <div class="hydro-sticker-v2__track">
+            <div class="hydro-sticker-v2__group">
+              <th:block
+                th:each="item,stat : ${posterItems}"
+                th:if="${stat.index % 3 == colIdx}"
+                th:with="itemCategory=${#strings.isEmpty(item.category) ? '自定义' : item.category}"
+              >
+                <a
+                  class="hydro-home-sticker"
+                  th:if="${not #strings.isEmpty(item.url)}"
+                  th:href="${item.url}"
+                  th:attr="aria-label=${item.label + ' · ' + itemCategory},data-hydro-sticker-category=${itemCategory},data-hydro-sticker-id=${item.label},data-hydro-sticker-icon=${item.icon},target=${item.new_tab == null or item.new_tab ? '_blank' : null},rel=${item.new_tab == null or item.new_tab ? 'noopener noreferrer' : null}"
+                >
+                  <th:block th:replace="~{modules/home-sticker-icon :: icon(label=${item.label}, icon=${item.icon}, image=${item.image})}" />
+                  <small th:text="${item.label}">Halo</small>
+                </a>
+                <div
+                  class="hydro-home-sticker"
+                  th:unless="${not #strings.isEmpty(item.url)}"
+                  th:attr="data-hydro-sticker-category=${itemCategory},data-hydro-sticker-id=${item.label},data-hydro-sticker-icon=${item.icon}"
+                >
+                  <th:block th:replace="~{modules/home-sticker-icon :: icon(label=${item.label}, icon=${item.icon}, image=${item.image})}" />
+                  <small th:text="${item.label}">Halo</small>
+                </div>
+              </th:block>
+            </div>
+            <div class="hydro-sticker-v2__group" aria-hidden="true">
+              <th:block
+                th:each="item,stat : ${posterItems}"
+                th:if="${stat.index % 3 == colIdx}"
+                th:with="itemCategory=${#strings.isEmpty(item.category) ? '自定义' : item.category}"
+              >
+                <div
+                  class="hydro-home-sticker"
+                  th:attr="data-hydro-sticker-category=${itemCategory},data-hydro-sticker-id=${item.label},data-hydro-sticker-icon=${item.icon}"
+                  tabindex="-1"
+                >
+                  <th:block th:replace="~{modules/home-sticker-icon :: icon(label=${item.label}, icon=${item.icon}, image=${item.image})}" />
+                  <small th:text="${item.label}">Halo</small>
+                </div>
+              </th:block>
+            </div>
+          </div>
+        </div>
+      </th:block>
+    </th:block>
+  </div>
+
+  <script th:inline="none">
+    (function () {
+      const ACCENTS = {
+        halo: "11 135 253",
+        springboot: "119 188 31",
+        javascript: "234 179 8",
+        typescript: "49 120 198",
+        python: "55 118 171",
+        openjdk: "234 88 12",
+        react: "14 165 233",
+        vuedotjs: "65 184 131",
+        svelte: "255 62 0",
+        angular: "221 0 49",
+        nextdotjs: "71 85 105",
+        nuxt: "0 220 130",
+        tailwindcss: "14 165 233",
+        css: "38 77 228",
+        gsap: "10 228 72",
+        vite: "139 92 246",
+        nodedotjs: "83 158 67",
+        go: "0 173 216",
+        rust: "234 88 12",
+        docker: "36 150 237",
+        postgresql: "51 103 145",
+        redis: "216 44 32",
+        mysql: "0 117 143",
+        mongodb: "0 200 83",
+        elasticsearch: "0 191 179",
+        rabbitmq: "255 102 0",
+        apachekafka: "71 85 105",
+        graphql: "225 0 152",
+        fastapi: "0 150 136",
+        django: "9 121 75",
+        csharp: "139 92 246",
+        kotlin: "127 82 255",
+        dotnet: "92 45 145",
+        php: "119 123 180",
+        laravel: "255 45 32",
+        thymeleaf: "0 149 71",
+        visualstudiocode: "0 122 204",
+        intellijidea: "254 40 87",
+        pycharm: "33 215 137",
+        webstorm: "0 205 215",
+        androidstudio: "61 220 132",
+        obsidian: "124 58 237",
+        notion: "71 85 105",
+        figma: "162 89 255",
+        blender: "232 125 13",
+        postman: "255 108 55",
+        insomnia: "102 51 204",
+        termius: "16 185 129",
+        discord: "88 101 242",
+        spotify: "29 185 84",
+        telegram: "42 171 238",
+        unity: "71 85 105",
+        vlcmediaplayer: "255 136 0",
+        davinciresolve: "0 168 243",
+        github: "71 85 105",
+        stackoverflow: "244 128 36",
+        mdnwebdocs: "56 189 248",
+        bilibili: "251 114 153",
+        youtube: "255 0 0",
+        reddit: "255 69 0",
+        zhihu: "0 132 255",
+        juejin: "30 128 255",
+        x: "71 85 105",
+        gitlab: "252 109 38",
+        gitee: "199 29 35",
+        leetcode: "231 164 31",
+        ycombinator: "255 102 0",
+        medium: "71 85 105",
+        devdotto: "71 85 105",
+        wikipedia: "100 116 139",
+        huggingface: "245 158 11",
+        openai: "16 163 127",
+        claude: "217 119 87",
+        gemini: "66 133 244",
+        deepseek: "77 107 254",
+        cursor: "99 102 241",
+        ollama: "100 116 139",
+        steam: "27 118 188",
+        epicgames: "71 85 105",
+        leagueoflegends: "194 143 44",
+        valorant: "250 68 84",
+        playstation: "0 112 209",
+        nintendoswitch: "221 47 40",
+        xbox: "16 124 16",
+        minecraft: "89 169 54",
+        dota2: "194 52 28",
+        fortnite: "14 165 233",
+        pubg: "230 155 0",
+        roblox: "59 130 246",
+        ea: "239 68 68",
+        ubisoft: "0 112 255",
+        rockstargames: "252 175 23",
+        riotgames: "235 0 41",
+        git: "240 80 50",
+        kubernetes: "50 108 229",
+        cloudflare: "246 130 31",
+        vercel: "71 85 105",
+        nginx: "0 150 57",
+        linux: "234 179 8",
+        gnubash: "78 170 37",
+        powershell: "59 130 246",
+        googlechrome: "66 133 244",
+        firefoxbrowser: "255 113 57",
+        npm: "203 56 55",
+        pnpm: "246 146 32",
+        yarn: "44 142 187",
+        apachemaven: "199 26 54",
+        gradle: "2 48 58",
+        jenkins: "210 73 57",
+        terraform: "123 66 188",
+        grafana: "244 104 0"
+      };
+
+      function shuffle(list) {
+        const arr = list.slice();
+        for (let i = arr.length - 1; i > 0; i--) {
+          const j = Math.floor(Math.random() * (i + 1));
+          const tmp = arr[i];
+          arr[i] = arr[j];
+          arr[j] = tmp;
+        }
+        return arr;
+      }
+
+      function applyAccent(el) {
+        const key = (
+          el.dataset.hydroStickerIcon ||
+          el.querySelector("[data-hydro-icon-key]")?.dataset.hydroIconKey ||
+          ""
+        ).toLowerCase();
+        if (key && ACCENTS[key]) {
+          el.style.setProperty("--sticker-accent-rgb", ACCENTS[key]);
+        }
+      }
+
+      function makeClone(node) {
+        const isLink = node.tagName === "A" && node.getAttribute("href");
+        const clone = document.createElement(isLink ? "a" : "div");
+        clone.className = node.className;
+        clone.setAttribute("tabindex", "-1");
+        if (isLink) {
+          clone.setAttribute("href", node.getAttribute("href"));
+          if (node.getAttribute("target")) clone.setAttribute("target", node.getAttribute("target"));
+          if (node.getAttribute("rel")) clone.setAttribute("rel", node.getAttribute("rel"));
+          if (node.getAttribute("aria-label")) clone.setAttribute("aria-label", node.getAttribute("aria-label"));
+        }
+        if (node.dataset.hydroStickerCategory) {
+          clone.dataset.hydroStickerCategory = node.dataset.hydroStickerCategory;
+        }
+        if (node.dataset.hydroStickerId) {
+          clone.dataset.hydroStickerId = node.dataset.hydroStickerId;
+        }
+        if (node.dataset.hydroStickerIcon) {
+          clone.dataset.hydroStickerIcon = node.dataset.hydroStickerIcon;
+        }
+        const accent = node.style.getPropertyValue("--sticker-accent-rgb");
+        if (accent) clone.style.setProperty("--sticker-accent-rgb", accent);
+        clone.innerHTML = node.innerHTML;
+        return clone;
+      }
+
+      document.querySelectorAll("[data-hydro-sticker-v2]").forEach(function (wall) {
+        const cols = Array.from(wall.querySelectorAll(".hydro-sticker-v2__col"));
+        if (!cols.length) return;
+
+        // Collect all unique primary stickers across columns
+        const seen = new Set();
+        const pool = [];
+        cols.forEach(function (col) {
+          const primary = col.querySelector('.hydro-sticker-v2__group:not([aria-hidden="true"])');
+          if (!primary) return;
+          Array.from(primary.querySelectorAll(".hydro-home-sticker")).forEach(function (el) {
+            const id = el.dataset.hydroStickerId || el.textContent.trim();
+            if (!id || seen.has(id)) return;
+            seen.add(id);
+            applyAccent(el);
+            pool.push(el);
+          });
+        });
+
+        if (!pool.length) return;
+
+        const isRandom = wall.dataset.v2Random === "true";
+        const parsedSize = Number.parseInt(wall.dataset.v2RandomSize || "21", 10);
+        const targetSize = Number.isFinite(parsedSize) && parsedSize >= 6 ? parsedSize : 21;
+
+        let chosen = pool;
+        if (isRandom) {
+          chosen = shuffle(pool);
+          if (chosen.length > targetSize) {
+            chosen = chosen.slice(0, targetSize);
+          }
+        }
+
+        // Balance chosen items evenly across 3 columns
+        const buckets = cols.map(function () { return []; });
+        chosen.forEach(function (el, idx) {
+          buckets[idx % cols.length].push(el);
+        });
+
+        // Ensure every column has at least 5 items so the infinite loop never shows a gap
+        const speedFactors = [1.0, 1.18, 1.07];
+        const phaseOffsets = [-3.2, -11.6, -18.4];
+
+        cols.forEach(function (col, idx) {
+          const track = col.querySelector(".hydro-sticker-v2__track");
+          const primary = col.querySelector('.hydro-sticker-v2__group:not([aria-hidden="true"])');
+          const dup = col.querySelector('.hydro-sticker-v2__group[aria-hidden="true"]');
+          if (!track || !primary || !dup) return;
+
+          let list = buckets[idx];
+          if (!list.length) {
+            list = [pool[idx % pool.length]];
+          }
+          // Rebuild primary & clone cleanly
+          primary.innerHTML = "";
+          dup.innerHTML = "";
+
+          const minPerCol = 5;
+          const expanded = list.slice();
+          while (expanded.length < minPerCol) {
+            expanded.push(makeClone(list[expanded.length % list.length]));
+          }
+
+          expanded.forEach(function (node) {
+            primary.appendChild(node);
+            dup.appendChild(makeClone(node));
+          });
+
+          const speedMap = { slow: 6.2, normal: 4.4, fast: 2.8 };
+          const secPerItem = speedMap[wall.dataset.v2Speed] || 4.4;
+          const baseSeconds = Math.max(16, expanded.length * secPerItem);
+          const duration = (baseSeconds * (speedFactors[idx] || 1)).toFixed(1);
+          const delay = (phaseOffsets[idx] || 0).toFixed(1);
+          track.style.setProperty("--v2-duration", duration + "s");
+          track.style.setProperty("--v2-delay", delay + "s");
+        });
+
+        wall.classList.add("is-hydro-sticker-v2-ready");
+      });
+    })();
+  </script>
+</article>

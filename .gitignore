@@ -1,0 +1,22 @@
+# Local secrets & runtime configs
+.env
+*.env
+*.key
+*.pem
+*credentials*
+gamehub-config.json
+
+# Build outputs & caches
+build/
+.gradle/
+*.jar
+node_modules/
+__pycache__/
+*.pyc
+
+# OS / editor artifacts
+.DS_Store
+Thumbs.db
+*.swp
+*.bak
+*.orig

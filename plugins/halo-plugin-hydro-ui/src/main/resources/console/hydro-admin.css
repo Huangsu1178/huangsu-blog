@@ -1,0 +1,662 @@
+/* ==========================================================================
+   Hydro UI Bridge v1.0.0 — 荒溯小站 Halo 后台 (/console) 与个人中心 (/uc)
+   「氢·简」浅色清透同款视觉语言 + 克制交互增强（原生兼容所有内置与第三方插件页）
+   ========================================================================== */
+
+@font-face {
+  font-family: "JetBrains Mono";
+  font-style: normal;
+  font-weight: 400 700;
+  font-display: swap;
+  src: url("/themes/halo-theme-hydro-minim/assets/fonts/jetbrains-mono/jetbrains-mono-latin-wght-normal.woff2")
+    format("woff2");
+}
+
+:root {
+  --colors-primary: 20 148 139;
+  --colors-secondary: 24 27 31;
+  --colors-danger: 230 92 88;
+  --borderRadius-base: 0.82rem;
+
+  --hydro-adm-teal: #14948b;
+  --hydro-adm-teal-deep: #0e766f;
+  --hydro-adm-teal-rgb: 20 148 139;
+  --hydro-adm-coral: #e65c58;
+  --hydro-adm-coral-rgb: 230 92 88;
+  --hydro-adm-ink: #181b1f;
+  --hydro-adm-ink-rgb: 24 27 31;
+  --hydro-adm-muted: #5c6570;
+  --hydro-adm-bg: #f3f3f3;
+  --hydro-adm-line: rgb(24 27 31 / 8.5%);
+  --hydro-adm-line-soft: rgb(24 27 31 / 6%);
+  --hydro-adm-surface: rgb(255 255 255 / 84%);
+  --hydro-adm-surface-strong: rgb(255 255 255 / 93%);
+  --hydro-adm-shadow: 0 12px 34px rgb(15 23 42 / 4.5%);
+  --hydro-adm-font-sans: "HarmonyOS Sans", "PingFang SC", "Hiragino Sans GB", "Microsoft YaHei", system-ui, -apple-system, sans-serif;
+  --hydro-adm-font-mono: "JetBrains Mono", ui-monospace, SFMono-Regular, Menlo, Consolas, monospace;
+}
+
+/* ===== 1. 全局字体、纸底与选区 ===== */
+html[data-hydro-admin="on"],
+html[data-hydro-admin="on"] body {
+  background-color: var(--hydro-adm-bg) !important;
+  color: var(--hydro-adm-ink);
+  font-family: var(--hydro-adm-font-sans);
+  -webkit-font-smoothing: antialiased;
+  -moz-osx-font-smoothing: grayscale;
+}
+html[data-hydro-admin="on"] body {
+  position: relative;
+  isolation: isolate;
+}
+html[data-hydro-admin="on"] ::selection {
+  background: rgb(var(--hydro-adm-teal-rgb) / 22%);
+  color: #0b2422;
+}
+html[data-hydro-admin="on"] code,
+html[data-hydro-admin="on"] pre,
+html[data-hydro-admin="on"] kbd,
+html[data-hydro-admin="on"] .font-mono,
+html[data-hydro-admin="on"] .sidebar__search-shortcut {
+  font-family: var(--hydro-adm-font-mono);
+}
+
+/* 极克制的双色呼吸氛围纸底（不建高 z-index，永不干扰弹窗与编辑器） */
+.hydro-adm-aura {
+  position: fixed;
+  inset: 0;
+  z-index: -1;
+  pointer-events: none;
+  overflow: hidden;
+  background:
+    radial-gradient(circle 42rem at 12% 4%, rgb(var(--hydro-adm-teal-rgb) / 8.5%), transparent 65%),
+    radial-gradient(circle 38rem at 92% 90%, rgb(var(--hydro-adm-coral-rgb) / 6%), transparent 66%),
+    radial-gradient(circle 30rem at 76% 18%, rgb(var(--hydro-adm-teal-rgb) / 4.5%), transparent 64%),
+    var(--hydro-adm-bg);
+  transition: opacity 0.35s ease;
+}
+html[data-hydro-editor="true"] .hydro-adm-aura {
+  opacity: 0;
+}
+
+/* 全局基础防误选（导航、侧栏、按钮、表头、标签、弹窗头） */
+html[data-hydro-admin="on"] :where(
+  .sidebar,
+  .menu-label,
+  .menu-item-title,
+  .page-header__title,
+  .card-header-title,
+  .modal-header-title,
+  .tabbar-item,
+  .btn-default,
+  .btn-primary,
+  .btn-secondary,
+  .btn-danger,
+  .btn-ghost,
+  .tag-wrapper,
+  .user-profile,
+  .main-content__footer,
+  .hydro-adm-brand,
+  .hydro-adm-quickbar
+) {
+  user-select: none;
+  -webkit-user-select: none;
+}
+
+/* 保障所有输入框与编辑器自由选中 */
+html[data-hydro-admin="on"] :where(
+  input,
+  textarea,
+  select,
+  [contenteditable],
+  .ProseMirror,
+  .ProseMirror *,
+  .cm-editor,
+  .cm-editor *
+) {
+  user-select: text;
+  -webkit-user-select: text;
+}
+
+/* ===== 2. 清透磨砂侧栏 + 品牌标识 + 快捷胶囊 ===== */
+html[data-hydro-admin="on"] .sidebar {
+  background: rgb(255 255 255 / 76%) !important;
+  -webkit-backdrop-filter: blur(22px) saturate(165%);
+  backdrop-filter: blur(22px) saturate(165%);
+  border-right: 1px solid var(--hydro-adm-line);
+  box-shadow:
+    inset -1px 0 0 rgb(255 255 255 / 75%),
+    8px 0 32px rgb(15 23 42 / 3.5%) !important;
+}
+html[data-hydro-admin="on"] .sidebar__logo-container {
+  padding: 1.05rem 0.95rem 0.65rem !important;
+  justify-content: flex-start !important;
+}
+html[data-hydro-admin="on"] .sidebar__logo {
+  width: 100%;
+  display: flex;
+  align-items: center;
+}
+html[data-hydro-admin="on"] .sidebar__logo.is-hydro-branded > svg,
+html[data-hydro-admin="on"] .sidebar__logo.is-hydro-branded > img:not(.hydro-adm-brand__img) {
+  display: none !important;
+}
+.hydro-adm-brand {
+  display: flex;
+  align-items: center;
+  gap: 0.68rem;
+  width: 100%;
+  padding: 0.42rem 0.56rem;
+  border-radius: 0.92rem;
+  border: 1px solid rgb(24 27 31 / 7%);
+  background: linear-gradient(145deg, rgb(255 255 255 / 92%), rgb(255 255 255 / 58%));
+  box-shadow:
+    inset 0 1px 0 rgb(255 255 255 / 95%),
+    0 6px 18px rgb(15 23 42 / 4%);
+  transition: border-color 0.22s ease, transform 0.22s cubic-bezier(0.22, 1, 0.36, 1), box-shadow 0.22s ease;
+}
+.hydro-adm-brand:hover {
+  border-color: rgb(var(--hydro-adm-teal-rgb) / 36%);
+  transform: translateY(-1px);
+  box-shadow:
+    inset 0 1px 0 rgb(255 255 255 / 95%),
+    0 10px 24px rgb(var(--hydro-adm-teal-rgb) / 10%);
+}
+.hydro-adm-brand__mark {
+  width: 2.15rem;
+  height: 2.15rem;
+  padding: 0.28rem;
+  border-radius: 0.64rem;
+  border: 1px solid rgb(var(--hydro-adm-teal-rgb) / 18%);
+  background: linear-gradient(155deg, #fff, rgb(var(--hydro-adm-teal-rgb) / 8%));
+  display: grid;
+  place-items: center;
+  flex-shrink: 0;
+  box-shadow: inset 0 1px 0 #fff;
+}
+.hydro-adm-brand__img {
+  width: 100%;
+  height: 100%;
+  object-fit: contain;
+  display: block;
+  -webkit-user-drag: none;
+  user-drag: none;
+}
+.hydro-adm-brand__copy {
+  min-width: 0;
+  display: flex;
+  flex-direction: column;
+  gap: 0.1rem;
+}
+.hydro-adm-brand__title {
+  font-size: 0.92rem;
+  font-weight: 800;
+  letter-spacing: -0.02em;
+  color: var(--hydro-adm-ink);
+  line-height: 1.15;
+}
+.hydro-adm-brand__sub {
+  display: inline-flex;
+  align-items: center;
+  gap: 0.3rem;
+  font-family: var(--hydro-adm-font-mono);
+  font-size: 0.6rem;
+  font-weight: 700;
+  letter-spacing: 0.1em;
+  color: var(--hydro-adm-teal-deep);
+  text-transform: uppercase;
+}
+.hydro-adm-brand__dot {
+  width: 0.36rem;
+  height: 0.36rem;
+  border-radius: 50%;
+  background: var(--hydro-adm-teal);
+  box-shadow: 0 0 0 2.5px rgb(var(--hydro-adm-teal-rgb) / 20%);
+}
+
+/* 侧栏快捷跳转条 */
+.hydro-adm-quickbar {
+  display: grid;
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+  gap: 0.42rem;
+  padding: 0 0.95rem 0.65rem;
+}
+.hydro-adm-quickbar__link {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  gap: 0.28rem;
+  padding: 0.34rem 0.5rem;
+  border-radius: 0.64rem;
+  border: 1px solid var(--hydro-adm-line);
+  background: rgb(255 255 255 / 72%);
+  color: var(--hydro-adm-muted);
+  font-size: 0.72rem;
+  font-weight: 600;
+  text-decoration: none;
+  transition: color 0.18s ease, border-color 0.18s ease, background-color 0.18s ease, transform 0.2s ease;
+}
+.hydro-adm-quickbar__link:hover {
+  color: var(--hydro-adm-teal-deep);
+  border-color: rgb(var(--hydro-adm-teal-rgb) / 36%);
+  background: rgb(var(--hydro-adm-teal-rgb) / 8%);
+  transform: translateY(-1px);
+}
+
+/* 侧栏搜索栏 */
+html[data-hydro-admin="on"] .sidebar__search-wrapper {
+  padding-left: 0.95rem !important;
+  padding-right: 0.95rem !important;
+  margin-bottom: 0.35rem;
+}
+html[data-hydro-admin="on"] .sidebar__search {
+  border-radius: 0.78rem !important;
+  border: 1px solid var(--hydro-adm-line);
+  background: rgb(255 255 255 / 74%) !important;
+  color: var(--hydro-adm-muted) !important;
+  padding: 0.46rem 0.68rem !important;
+  box-shadow: inset 0 1px 0 rgb(255 255 255 / 90%);
+  transition: border-color 0.2s ease, background-color 0.2s ease, box-shadow 0.2s ease !important;
+}
+html[data-hydro-admin="on"] .sidebar__search:hover {
+  border-color: rgb(var(--hydro-adm-teal-rgb) / 36%);
+  background: rgb(255 255 255 / 96%) !important;
+  color: var(--hydro-adm-ink) !important;
+  box-shadow: 0 6px 16px rgb(var(--hydro-adm-teal-rgb) / 8%);
+}
+html[data-hydro-admin="on"] .sidebar__search-text {
+  font-size: 0.84rem !important;
+}
+html[data-hydro-admin="on"] .sidebar__search-shortcut {
+  font-size: 0.68rem !important;
+  padding: 0.08rem 0.38rem;
+  border-radius: 0.38rem;
+  border: 1px solid rgb(24 27 31 / 10%);
+  background: rgb(24 27 31 / 3.5%);
+  color: var(--hydro-adm-muted);
+}
+
+/* 侧栏分组标题与青色流体胶囊激活态 */
+html[data-hydro-admin="on"] .menu-label {
+  font-size: 0.68rem !important;
+  font-weight: 700 !important;
+  letter-spacing: 0.09em;
+  text-transform: uppercase;
+  color: rgb(24 27 31 / 42%) !important;
+}
+html[data-hydro-admin="on"] .menu-item-title {
+  border-radius: 0.72rem !important;
+  padding: 0.48rem 0.68rem !important;
+  font-size: 0.875rem !important;
+  font-weight: 500 !important;
+  color: rgb(24 27 31 / 74%);
+  transition:
+    background-color 0.2s ease,
+    color 0.2s ease,
+    transform 0.22s cubic-bezier(0.22, 1, 0.36, 1),
+    box-shadow 0.22s ease !important;
+}
+html[data-hydro-admin="on"] .menu-item-title:hover {
+  background-color: rgb(var(--hydro-adm-teal-rgb) / 7%) !important;
+  color: var(--hydro-adm-ink) !important;
+  transform: translateX(2px);
+}
+html[data-hydro-admin="on"] .menu-item-title.active {
+  background: linear-gradient(
+    135deg,
+    rgb(var(--hydro-adm-teal-rgb) / 14%) 0%,
+    rgb(var(--hydro-adm-teal-rgb) / 7.5%) 100%
+  ) !important;
+  color: var(--hydro-adm-teal-deep) !important;
+  font-weight: 600 !important;
+  box-shadow:
+    inset 0 0 0 1px rgb(var(--hydro-adm-teal-rgb) / 22%),
+    inset 0 1px 0 rgb(255 255 255 / 85%),
+    0 4px 14px rgb(var(--hydro-adm-teal-rgb) / 8%);
+  transform: none;
+}
+html[data-hydro-admin="on"] .menu-item-title.active::before {
+  content: "";
+  position: absolute;
+  left: 0.22rem;
+  top: 50%;
+  transform: translateY(-50%);
+  width: 3px;
+  height: 1.05rem;
+  border-radius: 999px;
+  background: var(--hydro-adm-teal);
+}
+
+/* 侧栏底部账号名片 */
+html[data-hydro-admin="on"] .user-profile {
+  background: rgb(255 255 255 / 62%) !important;
+  border-top: 1px solid var(--hydro-adm-line-soft);
+  padding: 0.65rem 0.9rem !important;
+}
+html[data-hydro-admin="on"] .user-profile__name {
+  font-weight: 700 !important;
+  color: var(--hydro-adm-ink);
+}
+html[data-hydro-admin="on"] .user-profile__action-button {
+  transition: background-color 0.2s ease, transform 0.2s ease !important;
+}
+html[data-hydro-admin="on"] .user-profile__action-button:hover {
+  background-color: rgb(var(--hydro-adm-teal-rgb) / 10%) !important;
+  transform: translateY(-1px);
+}
+html[data-hydro-admin="on"] .user-profile__action-button:hover .user-profile__action-icon {
+  color: var(--hydro-adm-teal-deep) !important;
+}
+
+/* ===== 3. 顶部页头、卡片、列表与页脚统一清透材质 ===== */
+html[data-hydro-admin="on"] .page-header {
+  background: rgb(255 255 255 / 78%) !important;
+  -webkit-backdrop-filter: blur(18px) saturate(160%);
+  backdrop-filter: blur(18px) saturate(160%);
+  border-bottom: 1px solid var(--hydro-adm-line);
+  box-shadow:
+    inset 0 -1px 0 rgb(255 255 255 / 80%),
+    0 6px 24px rgb(15 23 42 / 3%);
+  padding: 0.62rem 1.25rem !important;
+}
+html[data-hydro-admin="on"] .page-header__title {
+  color: var(--hydro-adm-ink) !important;
+  font-weight: 750 !important;
+  letter-spacing: -0.02em;
+}
+
+/* 通用 VCard / 面板 / 仪表盘卡片（高光描边 + 轻盈投影 + 克制指针边界流光） */
+html[data-hydro-admin="on"] .card-wrapper {
+  position: relative;
+  border-radius: 1.08rem !important;
+  border: 1px solid var(--hydro-adm-line) !important;
+  background: var(--hydro-adm-surface) !important;
+  box-shadow:
+    inset 0 1px 0 rgb(255 255 255 / 92%),
+    0 0 0 1px rgb(var(--hydro-adm-teal-rgb) / 2.2%),
+    var(--hydro-adm-shadow) !important;
+  transition: border-color 0.24s ease, box-shadow 0.26s ease;
+}
+html[data-hydro-admin="on"]:not([data-hydro-editor="true"]) .card-wrapper:hover {
+  border-color: rgb(var(--hydro-adm-teal-rgb) / 24%) !important;
+}
+html[data-hydro-admin="on"] .card-wrapper[data-hydro-adm-spot="1"]::before {
+  content: "";
+  position: absolute;
+  inset: 0;
+  border-radius: inherit;
+  padding: 1px;
+  pointer-events: none;
+  opacity: var(--hm-so, 0);
+  transition: opacity 0.28s ease;
+  background: radial-gradient(
+    240px circle at var(--hm-sx, -999px) var(--hm-sy, -999px),
+    rgb(var(--hydro-adm-teal-rgb) / 42%) 0%,
+    rgb(var(--hydro-adm-coral-rgb) / 14%) 44%,
+    transparent 74%
+  );
+  -webkit-mask: linear-gradient(#fff 0 0) content-box, linear-gradient(#fff 0 0);
+  -webkit-mask-composite: xor;
+  mask: linear-gradient(#fff 0 0) content-box, linear-gradient(#fff 0 0);
+  mask-composite: exclude;
+}
+html[data-hydro-admin="on"] .card-header {
+  border-bottom-color: var(--hydro-adm-line-soft) !important;
+}
+html[data-hydro-admin="on"] .card-header-title {
+  font-weight: 700 !important;
+  color: var(--hydro-adm-ink);
+}
+
+/* 列表项（文章/评论/插件/用户行） */
+html[data-hydro-admin="on"] .entity-wrapper {
+  transition: background-color 0.18s ease !important;
+}
+html[data-hydro-admin="on"] .entity-wrapper:hover {
+  background-color: rgb(var(--hydro-adm-teal-rgb) / 4.5%) !important;
+}
+html[data-hydro-admin="on"] .entity-wrapper.entity-selected {
+  background-color: rgb(var(--hydro-adm-teal-rgb) / 8.5%) !important;
+}
+html[data-hydro-admin="on"] .entity-wrapper .entity-selected-indicator {
+  background-color: var(--hydro-adm-teal) !important;
+}
+
+/* ===== 4. 按钮、胶囊页签、标签、表单与弹窗统一质感 ===== */
+html[data-hydro-admin="on"] :where(.btn-default, .btn-primary, .btn-secondary, .btn-danger, .btn-ghost) {
+  border-radius: 0.72rem !important;
+  font-weight: 600;
+  transition:
+    transform 0.18s cubic-bezier(0.22, 1, 0.36, 1),
+    box-shadow 0.22s ease,
+    background-color 0.2s ease,
+    border-color 0.2s ease !important;
+}
+html[data-hydro-admin="on"] :where(.btn-default, .btn-primary, .btn-secondary, .btn-danger, .btn-ghost):not(:disabled):active {
+  transform: scale(0.975);
+}
+html[data-hydro-admin="on"] .btn-default {
+  background-color: rgb(255 255 255 / 86%) !important;
+  border-color: rgb(24 27 31 / 12%) !important;
+  color: var(--hydro-adm-ink) !important;
+  box-shadow:
+    inset 0 1px 0 rgb(255 255 255 / 92%),
+    0 2px 6px rgb(15 23 42 / 3%);
+}
+html[data-hydro-admin="on"] .btn-default:hover:not(:disabled) {
+  background-color: #fff !important;
+  border-color: rgb(var(--hydro-adm-teal-rgb) / 40%) !important;
+  color: var(--hydro-adm-teal-deep) !important;
+  box-shadow: 0 5px 14px rgb(var(--hydro-adm-teal-rgb) / 10%);
+}
+html[data-hydro-admin="on"] .btn-primary {
+  box-shadow:
+    inset 0 1px 0 rgb(255 255 255 / 26%),
+    0 6px 16px rgb(var(--hydro-adm-teal-rgb) / 24%);
+}
+html[data-hydro-admin="on"] .btn-primary:hover:not(:disabled) {
+  filter: brightness(1.04);
+  transform: translateY(-1px);
+  box-shadow:
+    inset 0 1px 0 rgb(255 255 255 / 30%),
+    0 10px 22px rgb(var(--hydro-adm-teal-rgb) / 30%);
+}
+html[data-hydro-admin="on"] .btn-secondary {
+  box-shadow:
+    inset 0 1px 0 rgb(255 255 255 / 14%),
+    0 6px 16px rgb(15 23 42 / 14%);
+}
+html[data-hydro-admin="on"] .btn-secondary:hover:not(:disabled) {
+  transform: translateY(-1px);
+  box-shadow: 0 10px 22px rgb(15 23 42 / 20%);
+}
+
+/* Tabbar 流体胶囊轨道 */
+html[data-hydro-admin="on"] .tabbar-wrapper.tabbar-outline,
+html[data-hydro-admin="on"] .tabbar-wrapper.tabbar-pills {
+  border-radius: 0.85rem !important;
+  background: rgb(24 27 31 / 4.5%) !important;
+  border: 1px solid rgb(24 27 31 / 6%);
+  padding: 0.22rem !important;
+}
+html[data-hydro-admin="on"] .tabbar-wrapper .tabbar-item {
+  border-radius: 0.66rem !important;
+  font-weight: 500;
+  transition: background-color 0.2s ease, color 0.2s ease, box-shadow 0.2s ease, opacity 0.2s ease !important;
+}
+html[data-hydro-admin="on"] .tabbar-wrapper .tabbar-item:hover {
+  opacity: 0.95;
+}
+html[data-hydro-admin="on"] .tabbar-wrapper .tabbar-item.tabbar-item-active {
+  opacity: 1 !important;
+  background: #fff !important;
+  color: var(--hydro-adm-teal-deep) !important;
+  font-weight: 600 !important;
+  box-shadow:
+    inset 0 1px 0 #fff,
+    0 2px 10px rgb(15 23 42 / 7%) !important;
+}
+
+/* 弹窗磨砂玻璃升级 */
+html[data-hydro-admin="on"] .modal-layer {
+  background-color: rgb(15 23 42 / 34%) !important;
+  -webkit-backdrop-filter: blur(8px);
+  backdrop-filter: blur(8px);
+}
+html[data-hydro-admin="on"] .modal-wrapper .modal-content {
+  border-radius: 1.18rem !important;
+  border: 1px solid rgb(24 27 31 / 10%);
+  background: rgb(255 255 255 / 95%) !important;
+  box-shadow:
+    inset 0 1px 0 #fff,
+    0 28px 72px rgb(15 23 42 / 18%) !important;
+}
+html[data-hydro-admin="on"] .modal-header {
+  border-bottom-color: var(--hydro-adm-line-soft) !important;
+}
+html[data-hydro-admin="on"] .modal-footer {
+  border-top-color: var(--hydro-adm-line-soft) !important;
+}
+
+/* 表单输入框清透聚焦光环（避开富文本与代码编辑器内部） */
+html[data-hydro-admin="on"] .formkit-inner {
+  border-radius: 0.72rem !important;
+  border-color: rgb(24 27 31 / 13%) !important;
+  background-color: rgb(255 255 255 / 88%) !important;
+  transition: border-color 0.2s ease, box-shadow 0.2s ease, background-color 0.2s ease !important;
+}
+html[data-hydro-admin="on"] .formkit-inner:focus-within {
+  border-color: rgb(var(--hydro-adm-teal-rgb) / 68%) !important;
+  background-color: #fff !important;
+  box-shadow: 0 0 0 3px rgb(var(--hydro-adm-teal-rgb) / 14%) !important;
+}
+
+/* 标签胶囊 */
+html[data-hydro-admin="on"] .tag-wrapper {
+  border-radius: 999px !important;
+}
+html[data-hydro-admin="on"] .tag-wrapper.tag-default {
+  border-color: rgb(24 27 31 / 11%) !important;
+  background: rgb(255 255 255 / 78%);
+}
+
+/* 页脚签名克制呈现 */
+html[data-hydro-admin="on"] .main-content__footer {
+  font-size: 0.76rem !important;
+  color: rgb(24 27 31 / 42%);
+}
+
+/* ===== 5. 个人中心 (/uc/profile) 「荒溯数字通行证」专属精修 ===== */
+html[data-hydro-route="uc-profile"] .main-content {
+  padding: clamp(1rem, 2.2vw, 1.75rem) clamp(1rem, 2.8vw, 2.25rem) 2rem;
+  gap: 1.05rem;
+}
+html[data-hydro-route="uc-profile"] .main-content > header.bg-white {
+  position: relative;
+  border-radius: 1.25rem !important;
+  border: 1px solid var(--hydro-adm-line);
+  background:
+    radial-gradient(circle 22rem at 90% 14%, rgb(var(--hydro-adm-teal-rgb) / 11%), transparent 56%),
+    radial-gradient(circle 18rem at 8% 92%, rgb(var(--hydro-adm-coral-rgb) / 7%), transparent 54%),
+    var(--hydro-adm-surface-strong) !important;
+  box-shadow:
+    inset 0 1px 0 rgb(255 255 255 / 95%),
+    0 16px 44px rgb(15 23 42 / 5%);
+  overflow: hidden;
+}
+html[data-hydro-route="uc-profile"] .main-content > header.bg-white > div {
+  padding: clamp(1.15rem, 2.2vw, 1.6rem) clamp(1.25rem, 2.4vw, 1.8rem) !important;
+}
+html[data-hydro-route="uc-profile"] .main-content > header.bg-white .h-20.w-20 {
+  border-radius: 50%;
+  box-shadow:
+    0 0 0 3px rgb(255 255 255 / 95%),
+    0 0 0 6px rgb(var(--hydro-adm-teal-rgb) / 16%),
+    0 10px 24px rgb(15 23 42 / 10%);
+}
+html[data-hydro-route="uc-profile"] .main-content > header.bg-white h1 {
+  font-size: clamp(1.28rem, 2vw, 1.6rem) !important;
+  font-weight: 800 !important;
+  letter-spacing: -0.025em;
+  color: var(--hydro-adm-ink) !important;
+}
+html[data-hydro-route="uc-profile"] .main-content > header.bg-white h1 + span {
+  display: inline-block;
+  margin-top: 0.22rem;
+  padding: 0.1rem 0.52rem;
+  border-radius: 999px;
+  border: 1px solid rgb(var(--hydro-adm-teal-rgb) / 22%);
+  background: rgb(var(--hydro-adm-teal-rgb) / 8%);
+  font-family: var(--hydro-adm-font-mono);
+  font-size: 0.74rem !important;
+  font-weight: 600;
+  color: var(--hydro-adm-teal-deep) !important;
+}
+.hydro-adm-profile-ext {
+  display: inline-flex;
+  align-items: center;
+  gap: 0.3rem;
+  margin-right: 0.5rem;
+  padding: 0.42rem 0.82rem;
+  border-radius: 0.72rem;
+  border: 1px solid rgb(var(--hydro-adm-teal-rgb) / 28%);
+  background: rgb(var(--hydro-adm-teal-rgb) / 8%);
+  color: var(--hydro-adm-teal-deep);
+  font-size: 0.8rem;
+  font-weight: 600;
+  text-decoration: none;
+  user-select: none;
+  -webkit-user-select: none;
+  transition: background-color 0.2s ease, border-color 0.2s ease, transform 0.2s ease;
+}
+.hydro-adm-profile-ext:hover {
+  background: rgb(var(--hydro-adm-teal-rgb) / 15%);
+  border-color: rgb(var(--hydro-adm-teal-rgb) / 48%);
+  transform: translateY(-1px);
+}
+html[data-hydro-route="uc-profile"] .main-content > section.bg-white {
+  border-radius: 1.2rem !important;
+  border: 1px solid var(--hydro-adm-line);
+  background: var(--hydro-adm-surface) !important;
+  padding: clamp(1.1rem, 2.2vw, 1.55rem) !important;
+  box-shadow:
+    inset 0 1px 0 rgb(255 255 255 / 92%),
+    var(--hydro-adm-shadow);
+}
+
+/* 移动端底部栏与抽屉同步清透质感 */
+html[data-hydro-admin="on"] .mobile-nav {
+  background: rgb(24 27 31 / 92%) !important;
+  -webkit-backdrop-filter: blur(18px);
+  backdrop-filter: blur(18px);
+  border-top: 1px solid rgb(255 255 255 / 12%) !important;
+}
+html[data-hydro-admin="on"] .mobile-nav__item--active {
+  background-color: rgb(var(--hydro-adm-teal-rgb) / 88%) !important;
+}
+html[data-hydro-admin="on"] .drawer__content {
+  border-top-left-radius: 1.25rem !important;
+  border-top-right-radius: 1.25rem !important;
+  background: rgb(255 255 255 / 94%) !important;
+  -webkit-backdrop-filter: blur(20px);
+  backdrop-filter: blur(20px);
+}
+
+/* 编辑器路由保护：还原全宽纯净写作空间 */
+html[data-hydro-editor="true"] .page-header {
+  background: rgb(255 255 255 / 94%) !important;
+}
+html[data-hydro-editor="true"] .card-wrapper {
+  box-shadow: none !important;
+}
+
+/* 减少动态无障碍适配 */
+@media (prefers-reduced-motion: reduce) {
+  .hydro-adm-brand,
+  .hydro-adm-quickbar__link,
+  html[data-hydro-admin="on"] .menu-item-title,
+  html[data-hydro-admin="on"] :where(.btn-default, .btn-primary, .btn-secondary, .btn-danger, .btn-ghost) {
+    transition: none !important;
+    transform: none !important;
+  }
+}

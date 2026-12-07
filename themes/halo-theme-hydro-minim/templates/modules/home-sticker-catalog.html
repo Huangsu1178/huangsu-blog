@@ -1,0 +1,704 @@
+<th:block th:fragment="item(label, icon, url, category, duplicate)">
+  <a
+    class="hydro-home-sticker"
+    th:if="${not duplicate and #strings.contains(selection, '|' + label + '|')}"
+    th:href="${url}"
+    th:attr="aria-label=${label + ' · ' + category},data-hydro-sticker-category=${category},data-hydro-sticker-id=${label},data-hydro-sticker-icon=${icon}"
+    target="_blank"
+    rel="noopener noreferrer"
+  >
+    <th:block th:replace="~{modules/home-sticker-icon :: icon(label=${label}, icon=${icon}, image='')}" />
+    <small th:text="${label}">标签</small>
+  </a>
+  <div
+    class="hydro-home-sticker"
+    th:if="${duplicate and #strings.contains(selection, '|' + label + '|')}"
+    th:attr="data-hydro-sticker-category=${category},data-hydro-sticker-id=${label},data-hydro-sticker-icon=${icon}"
+    tabindex="-1"
+  >
+    <th:block th:replace="~{modules/home-sticker-icon :: icon(label=${label}, icon=${icon}, image='')}" />
+    <small th:text="${label}">标签</small>
+  </div>
+</th:block>
+
+<th:block th:fragment="column1(duplicate, selection)">
+  <th:block
+    th:replace="~{modules/home-sticker-catalog :: item(label='Halo', icon='halo', url='https://www.halo.run/', category='技术栈', duplicate=${duplicate})}"
+  />
+  <th:block
+    th:replace="~{modules/home-sticker-catalog :: item(label='React', icon='react', url='https://react.dev/', category='技术栈', duplicate=${duplicate})}"
+  />
+  <th:block
+    th:replace="~{modules/home-sticker-catalog :: item(label='Docker', icon='docker', url='https://www.docker.com/', category='技术栈', duplicate=${duplicate})}"
+  />
+  <th:block
+    th:replace="~{modules/home-sticker-catalog :: item(label='C#', icon='csharp', url='https://learn.microsoft.com/dotnet/csharp/', category='技术栈', duplicate=${duplicate})}"
+  />
+  <th:block
+    th:replace="~{modules/home-sticker-catalog :: item(label='PHP', icon='php', url='https://www.php.net/', category='技术栈', duplicate=${duplicate})}"
+  />
+  <th:block
+    th:replace="~{modules/home-sticker-catalog :: item(label='Svelte', icon='svelte', url='https://svelte.dev/', category='技术栈', duplicate=${duplicate})}"
+  />
+  <th:block
+    th:replace="~{modules/home-sticker-catalog :: item(label='VS Code', icon='visualstudiocode', url='https://code.visualstudio.com/', category='应用', duplicate=${duplicate})}"
+  />
+  <th:block
+    th:replace="~{modules/home-sticker-catalog :: item(label='Blender', icon='blender', url='https://www.blender.org/', category='应用', duplicate=${duplicate})}"
+  />
+  <th:block
+    th:replace="~{modules/home-sticker-catalog :: item(label='Spotify', icon='spotify', url='https://www.spotify.com/', category='应用', duplicate=${duplicate})}"
+  />
+  <th:block
+    th:replace="~{modules/home-sticker-catalog :: item(label='GitHub', icon='github', url='https://github.com/', category='网站', duplicate=${duplicate})}"
+  />
+  <th:block
+    th:replace="~{modules/home-sticker-catalog :: item(label='知乎', icon='zhihu', url='https://www.zhihu.com/', category='网站', duplicate=${duplicate})}"
+  />
+  <th:block
+    th:replace="~{modules/home-sticker-catalog :: item(label='LeetCode', icon='leetcode', url='https://leetcode.com/', category='网站', duplicate=${duplicate})}"
+  />
+  <th:block
+    th:replace="~{modules/home-sticker-catalog :: item(label='Steam', icon='steam', url='https://store.steampowered.com/', category='游戏', duplicate=${duplicate})}"
+  />
+  <th:block
+    th:replace="~{modules/home-sticker-catalog :: item(label='Nintendo', icon='nintendoswitch', url='https://www.nintendo.com/', category='游戏', duplicate=${duplicate})}"
+  />
+  <th:block
+    th:replace="~{modules/home-sticker-catalog :: item(label='EA', icon='ea', url='https://www.ea.com/', category='游戏', duplicate=${duplicate})}"
+  />
+  <th:block
+    th:replace="~{modules/home-sticker-catalog :: item(label='Cloudflare', icon='cloudflare', url='https://www.cloudflare.com/', category='工具', duplicate=${duplicate})}"
+  />
+  <th:block
+    th:replace="~{modules/home-sticker-catalog :: item(label='Chrome', icon='googlechrome', url='https://www.google.com/chrome/', category='工具', duplicate=${duplicate})}"
+  />
+  <th:block
+    th:replace="~{modules/home-sticker-catalog :: item(label='Gradle', icon='gradle', url='https://gradle.org/', category='工具', duplicate=${duplicate})}"
+  />
+  <th:block
+    th:replace="~{modules/home-sticker-catalog :: item(label='Python', icon='python', url='https://www.python.org/', category='技术栈', duplicate=${duplicate})}"
+  />
+  <th:block
+    th:replace="~{modules/home-sticker-catalog :: item(label='Rust', icon='rust', url='https://www.rust-lang.org/', category='技术栈', duplicate=${duplicate})}"
+  />
+  <th:block
+    th:replace="~{modules/home-sticker-catalog :: item(label='GSAP', icon='gsap', url='https://gsap.com/', category='技术栈', duplicate=${duplicate})}"
+  />
+  <th:block
+    th:replace="~{modules/home-sticker-catalog :: item(label='Angular', icon='angular', url='https://angular.dev/', category='技术栈', duplicate=${duplicate})}"
+  />
+  <th:block
+    th:replace="~{modules/home-sticker-catalog :: item(label='RabbitMQ', icon='rabbitmq', url='https://www.rabbitmq.com/', category='技术栈', duplicate=${duplicate})}"
+  />
+  <th:block
+    th:replace="~{modules/home-sticker-catalog :: item(label='FastAPI', icon='fastapi', url='https://fastapi.tiangolo.com/', category='技术栈', duplicate=${duplicate})}"
+  />
+  <th:block
+    th:replace="~{modules/home-sticker-catalog :: item(label='Obsidian', icon='obsidian', url='https://obsidian.md/', category='应用', duplicate=${duplicate})}"
+  />
+  <th:block
+    th:replace="~{modules/home-sticker-catalog :: item(label='Termius', icon='termius', url='https://termius.com/', category='应用', duplicate=${duplicate})}"
+  />
+  <th:block
+    th:replace="~{modules/home-sticker-catalog :: item(label='VLC', icon='vlcmediaplayer', url='https://www.videolan.org/vlc/', category='应用', duplicate=${duplicate})}"
+  />
+  <th:block
+    th:replace="~{modules/home-sticker-catalog :: item(label='哔哩哔哩', icon='bilibili', url='https://www.bilibili.com/', category='网站', duplicate=${duplicate})}"
+  />
+  <th:block
+    th:replace="~{modules/home-sticker-catalog :: item(label='ChatGPT', icon='openai', url='https://chatgpt.com/', category='网站', duplicate=${duplicate})}"
+  />
+  <th:block
+    th:replace="~{modules/home-sticker-catalog :: item(label='DEV Community', icon='devdotto', url='https://dev.to/', category='网站', duplicate=${duplicate})}"
+  />
+  <th:block
+    th:replace="~{modules/home-sticker-catalog :: item(label='VALORANT', icon='valorant', url='https://playvalorant.com/', category='游戏', duplicate=${duplicate})}"
+  />
+  <th:block
+    th:replace="~{modules/home-sticker-catalog :: item(label='Fortnite', icon='fortnite', url='https://www.fortnite.com/', category='游戏', duplicate=${duplicate})}"
+  />
+  <th:block
+    th:replace="~{modules/home-sticker-catalog :: item(label='Riot Games', icon='riotgames', url='https://www.riotgames.com/', category='游戏', duplicate=${duplicate})}"
+  />
+  <th:block
+    th:replace="~{modules/home-sticker-catalog :: item(label='Linux', icon='linux', url='https://www.kernel.org/', category='工具', duplicate=${duplicate})}"
+  />
+  <th:block
+    th:replace="~{modules/home-sticker-catalog :: item(label='pnpm', icon='pnpm', url='https://pnpm.io/', category='工具', duplicate=${duplicate})}"
+  />
+  <th:block
+    th:replace="~{modules/home-sticker-catalog :: item(label='Grafana', icon='grafana', url='https://grafana.com/', category='工具', duplicate=${duplicate})}"
+  />
+  <th:block
+    th:replace="~{modules/home-sticker-catalog :: item(label='DeepSeek', icon='deepseek', url='https://www.deepseek.com/', category='网站', duplicate=${duplicate})}"
+  />
+</th:block>
+
+<th:block th:fragment="column2(duplicate, selection)">
+  <th:block
+    th:replace="~{modules/home-sticker-catalog :: item(label='Spring Boot', icon='springboot', url='https://spring.io/projects/spring-boot', category='技术栈', duplicate=${duplicate})}"
+  />
+  <th:block
+    th:replace="~{modules/home-sticker-catalog :: item(label='Node.js', icon='nodedotjs', url='https://nodejs.org/', category='技术栈', duplicate=${duplicate})}"
+  />
+  <th:block
+    th:replace="~{modules/home-sticker-catalog :: item(label='Thymeleaf', icon='thymeleaf', url='https://www.thymeleaf.org/', category='技术栈', duplicate=${duplicate})}"
+  />
+  <th:block
+    th:replace="~{modules/home-sticker-catalog :: item(label='Kotlin', icon='kotlin', url='https://kotlinlang.org/', category='技术栈', duplicate=${duplicate})}"
+  />
+  <th:block
+    th:replace="~{modules/home-sticker-catalog :: item(label='Laravel', icon='laravel', url='https://laravel.com/', category='技术栈', duplicate=${duplicate})}"
+  />
+  <th:block
+    th:replace="~{modules/home-sticker-catalog :: item(label='Tailwind CSS', icon='tailwindcss', url='https://tailwindcss.com/', category='技术栈', duplicate=${duplicate})}"
+  />
+  <th:block
+    th:replace="~{modules/home-sticker-catalog :: item(label='Android Studio', icon='androidstudio', url='https://developer.android.com/studio', category='应用', duplicate=${duplicate})}"
+  />
+  <th:block
+    th:replace="~{modules/home-sticker-catalog :: item(label='Insomnia', icon='insomnia', url='https://insomnia.rest/', category='应用', duplicate=${duplicate})}"
+  />
+  <th:block
+    th:replace="~{modules/home-sticker-catalog :: item(label='PyCharm', icon='pycharm', url='https://www.jetbrains.com/pycharm/', category='应用', duplicate=${duplicate})}"
+  />
+  <th:block
+    th:replace="~{modules/home-sticker-catalog :: item(label='MDN', icon='mdnwebdocs', url='https://developer.mozilla.org/', category='网站', duplicate=${duplicate})}"
+  />
+  <th:block
+    th:replace="~{modules/home-sticker-catalog :: item(label='X', icon='x', url='https://x.com/', category='网站', duplicate=${duplicate})}"
+  />
+  <th:block
+    th:replace="~{modules/home-sticker-catalog :: item(label='Medium', icon='medium', url='https://medium.com/', category='网站', duplicate=${duplicate})}"
+  />
+  <th:block
+    th:replace="~{modules/home-sticker-catalog :: item(label='英雄联盟', icon='leagueoflegends', url='https://www.leagueoflegends.com/', category='游戏', duplicate=${duplicate})}"
+  />
+  <th:block
+    th:replace="~{modules/home-sticker-catalog :: item(label='Dota 2', icon='dota2', url='https://www.dota2.com/', category='游戏', duplicate=${duplicate})}"
+  />
+  <th:block
+    th:replace="~{modules/home-sticker-catalog :: item(label='Rockstar Games', icon='rockstargames', url='https://www.rockstargames.com/', category='游戏', duplicate=${duplicate})}"
+  />
+  <th:block
+    th:replace="~{modules/home-sticker-catalog :: item(label='Nginx', icon='nginx', url='https://nginx.org/', category='工具', duplicate=${duplicate})}"
+  />
+  <th:block
+    th:replace="~{modules/home-sticker-catalog :: item(label='npm', icon='npm', url='https://www.npmjs.com/', category='工具', duplicate=${duplicate})}"
+  />
+  <th:block
+    th:replace="~{modules/home-sticker-catalog :: item(label='Terraform', icon='terraform', url='https://developer.hashicorp.com/terraform', category='工具', duplicate=${duplicate})}"
+  />
+  <th:block
+    th:replace="~{modules/home-sticker-catalog :: item(label='TypeScript', icon='typescript', url='https://www.typescriptlang.org/', category='技术栈', duplicate=${duplicate})}"
+  />
+  <th:block
+    th:replace="~{modules/home-sticker-catalog :: item(label='PostgreSQL', icon='postgresql', url='https://www.postgresql.org/', category='技术栈', duplicate=${duplicate})}"
+  />
+  <th:block
+    th:replace="~{modules/home-sticker-catalog :: item(label='Vite', icon='vite', url='https://vite.dev/', category='技术栈', duplicate=${duplicate})}"
+  />
+  <th:block
+    th:replace="~{modules/home-sticker-catalog :: item(label='MongoDB', icon='mongodb', url='https://www.mongodb.com/', category='技术栈', duplicate=${duplicate})}"
+  />
+  <th:block
+    th:replace="~{modules/home-sticker-catalog :: item(label='Apache Kafka', icon='apachekafka', url='https://kafka.apache.org/', category='技术栈', duplicate=${duplicate})}"
+  />
+  <th:block
+    th:replace="~{modules/home-sticker-catalog :: item(label='Django', icon='django', url='https://www.djangoproject.com/', category='技术栈', duplicate=${duplicate})}"
+  />
+  <th:block
+    th:replace="~{modules/home-sticker-catalog :: item(label='Figma', icon='figma', url='https://www.figma.com/', category='应用', duplicate=${duplicate})}"
+  />
+  <th:block
+    th:replace="~{modules/home-sticker-catalog :: item(label='Telegram', icon='telegram', url='https://telegram.org/', category='应用', duplicate=${duplicate})}"
+  />
+  <th:block
+    th:replace="~{modules/home-sticker-catalog :: item(label='DaVinci Resolve', icon='davinciresolve', url='https://www.blackmagicdesign.com/products/davinciresolve', category='应用', duplicate=${duplicate})}"
+  />
+  <th:block
+    th:replace="~{modules/home-sticker-catalog :: item(label='Reddit', icon='reddit', url='https://www.reddit.com/', category='网站', duplicate=${duplicate})}"
+  />
+  <th:block
+    th:replace="~{modules/home-sticker-catalog :: item(label='Gitee', icon='gitee', url='https://gitee.com/', category='网站', duplicate=${duplicate})}"
+  />
+  <th:block
+    th:replace="~{modules/home-sticker-catalog :: item(label='Hugging Face', icon='huggingface', url='https://huggingface.co/', category='网站', duplicate=${duplicate})}"
+  />
+  <th:block
+    th:replace="~{modules/home-sticker-catalog :: item(label='Xbox', icon='xbox', url='https://www.xbox.com/', category='游戏', duplicate=${duplicate})}"
+  />
+  <th:block
+    th:replace="~{modules/home-sticker-catalog :: item(label='Roblox', icon='roblox', url='https://www.roblox.com/', category='游戏', duplicate=${duplicate})}"
+  />
+  <th:block
+    th:replace="~{modules/home-sticker-catalog :: item(label='Kubernetes', icon='kubernetes', url='https://kubernetes.io/', category='工具', duplicate=${duplicate})}"
+  />
+  <th:block
+    th:replace="~{modules/home-sticker-catalog :: item(label='PowerShell', icon='powershell', url='https://learn.microsoft.com/powershell/', category='工具', duplicate=${duplicate})}"
+  />
+  <th:block
+    th:replace="~{modules/home-sticker-catalog :: item(label='Apache Maven', icon='apachemaven', url='https://maven.apache.org/', category='工具', duplicate=${duplicate})}"
+  />
+  <th:block
+    th:replace="~{modules/home-sticker-catalog :: item(label='Claude', icon='claude', url='https://claude.ai/', category='网站', duplicate=${duplicate})}"
+  />
+  <th:block
+    th:replace="~{modules/home-sticker-catalog :: item(label='Cursor', icon='cursor', url='https://www.cursor.com/', category='应用', duplicate=${duplicate})}"
+  />
+</th:block>
+
+<th:block th:fragment="column3(duplicate, selection)">
+  <th:block
+    th:replace="~{modules/home-sticker-catalog :: item(label='JavaScript', icon='javascript', url='https://developer.mozilla.org/docs/Web/JavaScript', category='技术栈', duplicate=${duplicate})}"
+  />
+  <th:block
+    th:replace="~{modules/home-sticker-catalog :: item(label='Go', icon='go', url='https://go.dev/', category='技术栈', duplicate=${duplicate})}"
+  />
+  <th:block
+    th:replace="~{modules/home-sticker-catalog :: item(label='CSS', icon='css', url='https://developer.mozilla.org/docs/Web/CSS', category='技术栈', duplicate=${duplicate})}"
+  />
+  <th:block
+    th:replace="~{modules/home-sticker-catalog :: item(label='.NET', icon='dotnet', url='https://dotnet.microsoft.com/', category='技术栈', duplicate=${duplicate})}"
+  />
+  <th:block
+    th:replace="~{modules/home-sticker-catalog :: item(label='Next.js', icon='nextdotjs', url='https://nextjs.org/', category='技术栈', duplicate=${duplicate})}"
+  />
+  <th:block
+    th:replace="~{modules/home-sticker-catalog :: item(label='MySQL', icon='mysql', url='https://www.mysql.com/', category='技术栈', duplicate=${duplicate})}"
+  />
+  <th:block
+    th:replace="~{modules/home-sticker-catalog :: item(label='Notion', icon='notion', url='https://www.notion.so/', category='应用', duplicate=${duplicate})}"
+  />
+  <th:block
+    th:replace="~{modules/home-sticker-catalog :: item(label='Discord', icon='discord', url='https://discord.com/', category='应用', duplicate=${duplicate})}"
+  />
+  <th:block
+    th:replace="~{modules/home-sticker-catalog :: item(label='Unity', icon='unity', url='https://unity.com/', category='应用', duplicate=${duplicate})}"
+  />
+  <th:block
+    th:replace="~{modules/home-sticker-catalog :: item(label='YouTube', icon='youtube', url='https://www.youtube.com/', category='网站', duplicate=${duplicate})}"
+  />
+  <th:block
+    th:replace="~{modules/home-sticker-catalog :: item(label='GitLab', icon='gitlab', url='https://gitlab.com/', category='网站', duplicate=${duplicate})}"
+  />
+  <th:block
+    th:replace="~{modules/home-sticker-catalog :: item(label='Wikipedia', icon='wikipedia', url='https://www.wikipedia.org/', category='网站', duplicate=${duplicate})}"
+  />
+  <th:block
+    th:replace="~{modules/home-sticker-catalog :: item(label='PlayStation', icon='playstation', url='https://www.playstation.com/', category='游戏', duplicate=${duplicate})}"
+  />
+  <th:block
+    th:replace="~{modules/home-sticker-catalog :: item(label='PUBG', icon='pubg', url='https://pubg.com/', category='游戏', duplicate=${duplicate})}"
+  />
+  <th:block
+    th:replace="~{modules/home-sticker-catalog :: item(label='Git', icon='git', url='https://git-scm.com/', category='工具', duplicate=${duplicate})}"
+  />
+  <th:block
+    th:replace="~{modules/home-sticker-catalog :: item(label='Bash', icon='gnubash', url='https://www.gnu.org/software/bash/', category='工具', duplicate=${duplicate})}"
+  />
+  <th:block
+    th:replace="~{modules/home-sticker-catalog :: item(label='Yarn', icon='yarn', url='https://yarnpkg.com/', category='工具', duplicate=${duplicate})}"
+  />
+  <th:block
+    th:replace="~{modules/home-sticker-catalog :: item(label='Java', icon='openjdk', url='https://openjdk.org/', category='技术栈', duplicate=${duplicate})}"
+  />
+  <th:block
+    th:replace="~{modules/home-sticker-catalog :: item(label='Vue.js', icon='vuedotjs', url='https://vuejs.org/', category='技术栈', duplicate=${duplicate})}"
+  />
+  <th:block
+    th:replace="~{modules/home-sticker-catalog :: item(label='Redis', icon='redis', url='https://redis.io/', category='技术栈', duplicate=${duplicate})}"
+  />
+  <th:block
+    th:replace="~{modules/home-sticker-catalog :: item(label='Nuxt', icon='nuxt', url='https://nuxt.com/', category='技术栈', duplicate=${duplicate})}"
+  />
+  <th:block
+    th:replace="~{modules/home-sticker-catalog :: item(label='Elasticsearch', icon='elasticsearch', url='https://www.elastic.co/elasticsearch', category='技术栈', duplicate=${duplicate})}"
+  />
+  <th:block
+    th:replace="~{modules/home-sticker-catalog :: item(label='GraphQL', icon='graphql', url='https://graphql.org/', category='技术栈', duplicate=${duplicate})}"
+  />
+  <th:block
+    th:replace="~{modules/home-sticker-catalog :: item(label='IntelliJ IDEA', icon='intellijidea', url='https://www.jetbrains.com/idea/', category='应用', duplicate=${duplicate})}"
+  />
+  <th:block
+    th:replace="~{modules/home-sticker-catalog :: item(label='Postman', icon='postman', url='https://www.postman.com/', category='应用', duplicate=${duplicate})}"
+  />
+  <th:block
+    th:replace="~{modules/home-sticker-catalog :: item(label='WebStorm', icon='webstorm', url='https://www.jetbrains.com/webstorm/', category='应用', duplicate=${duplicate})}"
+  />
+  <th:block
+    th:replace="~{modules/home-sticker-catalog :: item(label='Stack Overflow', icon='stackoverflow', url='https://stackoverflow.com/', category='网站', duplicate=${duplicate})}"
+  />
+  <th:block
+    th:replace="~{modules/home-sticker-catalog :: item(label='掘金', icon='juejin', url='https://juejin.cn/', category='网站', duplicate=${duplicate})}"
+  />
+  <th:block
+    th:replace="~{modules/home-sticker-catalog :: item(label='Hacker News', icon='ycombinator', url='https://news.ycombinator.com/', category='网站', duplicate=${duplicate})}"
+  />
+  <th:block
+    th:replace="~{modules/home-sticker-catalog :: item(label='Epic Games', icon='epicgames', url='https://store.epicgames.com/', category='游戏', duplicate=${duplicate})}"
+  />
+  <th:block
+    th:replace="~{modules/home-sticker-catalog :: item(label='Minecraft', icon='minecraft', url='https://www.minecraft.net/', category='游戏', duplicate=${duplicate})}"
+  />
+  <th:block
+    th:replace="~{modules/home-sticker-catalog :: item(label='Ubisoft', icon='ubisoft', url='https://www.ubisoft.com/', category='游戏', duplicate=${duplicate})}"
+  />
+  <th:block
+    th:replace="~{modules/home-sticker-catalog :: item(label='Vercel', icon='vercel', url='https://vercel.com/', category='工具', duplicate=${duplicate})}"
+  />
+  <th:block
+    th:replace="~{modules/home-sticker-catalog :: item(label='Firefox', icon='firefoxbrowser', url='https://www.mozilla.org/firefox/', category='工具', duplicate=${duplicate})}"
+  />
+  <th:block
+    th:replace="~{modules/home-sticker-catalog :: item(label='Jenkins', icon='jenkins', url='https://www.jenkins.io/', category='工具', duplicate=${duplicate})}"
+  />
+  <th:block
+    th:replace="~{modules/home-sticker-catalog :: item(label='Gemini', icon='gemini', url='https://gemini.google.com/', category='网站', duplicate=${duplicate})}"
+  />
+  <th:block
+    th:replace="~{modules/home-sticker-catalog :: item(label='Ollama', icon='ollama', url='https://ollama.com/', category='工具', duplicate=${duplicate})}"
+  />
+</th:block>
+
+<th:block th:fragment="columnA(duplicate, selection)">
+  <th:block
+    th:replace="~{modules/home-sticker-catalog :: item(label='Halo', icon='halo', url='https://www.halo.run/', category='技术栈', duplicate=${duplicate})}"
+  />
+  <th:block
+    th:replace="~{modules/home-sticker-catalog :: item(label='JavaScript', icon='javascript', url='https://developer.mozilla.org/docs/Web/JavaScript', category='技术栈', duplicate=${duplicate})}"
+  />
+  <th:block
+    th:replace="~{modules/home-sticker-catalog :: item(label='Node.js', icon='nodedotjs', url='https://nodejs.org/', category='技术栈', duplicate=${duplicate})}"
+  />
+  <th:block
+    th:replace="~{modules/home-sticker-catalog :: item(label='Docker', icon='docker', url='https://www.docker.com/', category='技术栈', duplicate=${duplicate})}"
+  />
+  <th:block
+    th:replace="~{modules/home-sticker-catalog :: item(label='CSS', icon='css', url='https://developer.mozilla.org/docs/Web/CSS', category='技术栈', duplicate=${duplicate})}"
+  />
+  <th:block
+    th:replace="~{modules/home-sticker-catalog :: item(label='Kotlin', icon='kotlin', url='https://kotlinlang.org/', category='技术栈', duplicate=${duplicate})}"
+  />
+  <th:block
+    th:replace="~{modules/home-sticker-catalog :: item(label='PHP', icon='php', url='https://www.php.net/', category='技术栈', duplicate=${duplicate})}"
+  />
+  <th:block
+    th:replace="~{modules/home-sticker-catalog :: item(label='Next.js', icon='nextdotjs', url='https://nextjs.org/', category='技术栈', duplicate=${duplicate})}"
+  />
+  <th:block
+    th:replace="~{modules/home-sticker-catalog :: item(label='Tailwind CSS', icon='tailwindcss', url='https://tailwindcss.com/', category='技术栈', duplicate=${duplicate})}"
+  />
+  <th:block
+    th:replace="~{modules/home-sticker-catalog :: item(label='VS Code', icon='visualstudiocode', url='https://code.visualstudio.com/', category='应用', duplicate=${duplicate})}"
+  />
+  <th:block
+    th:replace="~{modules/home-sticker-catalog :: item(label='Notion', icon='notion', url='https://www.notion.so/', category='应用', duplicate=${duplicate})}"
+  />
+  <th:block
+    th:replace="~{modules/home-sticker-catalog :: item(label='Insomnia', icon='insomnia', url='https://insomnia.rest/', category='应用', duplicate=${duplicate})}"
+  />
+  <th:block
+    th:replace="~{modules/home-sticker-catalog :: item(label='Spotify', icon='spotify', url='https://www.spotify.com/', category='应用', duplicate=${duplicate})}"
+  />
+  <th:block
+    th:replace="~{modules/home-sticker-catalog :: item(label='Unity', icon='unity', url='https://unity.com/', category='应用', duplicate=${duplicate})}"
+  />
+  <th:block
+    th:replace="~{modules/home-sticker-catalog :: item(label='MDN', icon='mdnwebdocs', url='https://developer.mozilla.org/', category='网站', duplicate=${duplicate})}"
+  />
+  <th:block
+    th:replace="~{modules/home-sticker-catalog :: item(label='知乎', icon='zhihu', url='https://www.zhihu.com/', category='网站', duplicate=${duplicate})}"
+  />
+  <th:block
+    th:replace="~{modules/home-sticker-catalog :: item(label='GitLab', icon='gitlab', url='https://gitlab.com/', category='网站', duplicate=${duplicate})}"
+  />
+  <th:block
+    th:replace="~{modules/home-sticker-catalog :: item(label='Medium', icon='medium', url='https://medium.com/', category='网站', duplicate=${duplicate})}"
+  />
+  <th:block
+    th:replace="~{modules/home-sticker-catalog :: item(label='Steam', icon='steam', url='https://store.steampowered.com/', category='游戏', duplicate=${duplicate})}"
+  />
+  <th:block
+    th:replace="~{modules/home-sticker-catalog :: item(label='PlayStation', icon='playstation', url='https://www.playstation.com/', category='游戏', duplicate=${duplicate})}"
+  />
+  <th:block
+    th:replace="~{modules/home-sticker-catalog :: item(label='Dota 2', icon='dota2', url='https://www.dota2.com/', category='游戏', duplicate=${duplicate})}"
+  />
+  <th:block
+    th:replace="~{modules/home-sticker-catalog :: item(label='EA', icon='ea', url='https://www.ea.com/', category='游戏', duplicate=${duplicate})}"
+  />
+  <th:block
+    th:replace="~{modules/home-sticker-catalog :: item(label='Git', icon='git', url='https://git-scm.com/', category='工具', duplicate=${duplicate})}"
+  />
+  <th:block
+    th:replace="~{modules/home-sticker-catalog :: item(label='Nginx', icon='nginx', url='https://nginx.org/', category='工具', duplicate=${duplicate})}"
+  />
+  <th:block
+    th:replace="~{modules/home-sticker-catalog :: item(label='Chrome', icon='googlechrome', url='https://www.google.com/chrome/', category='工具', duplicate=${duplicate})}"
+  />
+  <th:block
+    th:replace="~{modules/home-sticker-catalog :: item(label='Yarn', icon='yarn', url='https://yarnpkg.com/', category='工具', duplicate=${duplicate})}"
+  />
+  <th:block
+    th:replace="~{modules/home-sticker-catalog :: item(label='Terraform', icon='terraform', url='https://developer.hashicorp.com/terraform', category='工具', duplicate=${duplicate})}"
+  />
+  <th:block
+    th:replace="~{modules/home-sticker-catalog :: item(label='Python', icon='python', url='https://www.python.org/', category='技术栈', duplicate=${duplicate})}"
+  />
+  <th:block
+    th:replace="~{modules/home-sticker-catalog :: item(label='Vue.js', icon='vuedotjs', url='https://vuejs.org/', category='技术栈', duplicate=${duplicate})}"
+  />
+  <th:block
+    th:replace="~{modules/home-sticker-catalog :: item(label='PostgreSQL', icon='postgresql', url='https://www.postgresql.org/', category='技术栈', duplicate=${duplicate})}"
+  />
+  <th:block
+    th:replace="~{modules/home-sticker-catalog :: item(label='GSAP', icon='gsap', url='https://gsap.com/', category='技术栈', duplicate=${duplicate})}"
+  />
+  <th:block
+    th:replace="~{modules/home-sticker-catalog :: item(label='Nuxt', icon='nuxt', url='https://nuxt.com/', category='技术栈', duplicate=${duplicate})}"
+  />
+  <th:block
+    th:replace="~{modules/home-sticker-catalog :: item(label='MongoDB', icon='mongodb', url='https://www.mongodb.com/', category='技术栈', duplicate=${duplicate})}"
+  />
+  <th:block
+    th:replace="~{modules/home-sticker-catalog :: item(label='RabbitMQ', icon='rabbitmq', url='https://www.rabbitmq.com/', category='技术栈', duplicate=${duplicate})}"
+  />
+  <th:block
+    th:replace="~{modules/home-sticker-catalog :: item(label='GraphQL', icon='graphql', url='https://graphql.org/', category='技术栈', duplicate=${duplicate})}"
+  />
+  <th:block
+    th:replace="~{modules/home-sticker-catalog :: item(label='Django', icon='django', url='https://www.djangoproject.com/', category='技术栈', duplicate=${duplicate})}"
+  />
+  <th:block
+    th:replace="~{modules/home-sticker-catalog :: item(label='Obsidian', icon='obsidian', url='https://obsidian.md/', category='应用', duplicate=${duplicate})}"
+  />
+  <th:block
+    th:replace="~{modules/home-sticker-catalog :: item(label='Postman', icon='postman', url='https://www.postman.com/', category='应用', duplicate=${duplicate})}"
+  />
+  <th:block
+    th:replace="~{modules/home-sticker-catalog :: item(label='Telegram', icon='telegram', url='https://telegram.org/', category='应用', duplicate=${duplicate})}"
+  />
+  <th:block
+    th:replace="~{modules/home-sticker-catalog :: item(label='VLC', icon='vlcmediaplayer', url='https://www.videolan.org/vlc/', category='应用', duplicate=${duplicate})}"
+  />
+  <th:block
+    th:replace="~{modules/home-sticker-catalog :: item(label='Stack Overflow', icon='stackoverflow', url='https://stackoverflow.com/', category='网站', duplicate=${duplicate})}"
+  />
+  <th:block
+    th:replace="~{modules/home-sticker-catalog :: item(label='Reddit', icon='reddit', url='https://www.reddit.com/', category='网站', duplicate=${duplicate})}"
+  />
+  <th:block
+    th:replace="~{modules/home-sticker-catalog :: item(label='ChatGPT', icon='openai', url='https://chatgpt.com/', category='网站', duplicate=${duplicate})}"
+  />
+  <th:block
+    th:replace="~{modules/home-sticker-catalog :: item(label='Hacker News', icon='ycombinator', url='https://news.ycombinator.com/', category='网站', duplicate=${duplicate})}"
+  />
+  <th:block
+    th:replace="~{modules/home-sticker-catalog :: item(label='Hugging Face', icon='huggingface', url='https://huggingface.co/', category='网站', duplicate=${duplicate})}"
+  />
+  <th:block
+    th:replace="~{modules/home-sticker-catalog :: item(label='VALORANT', icon='valorant', url='https://playvalorant.com/', category='游戏', duplicate=${duplicate})}"
+  />
+  <th:block
+    th:replace="~{modules/home-sticker-catalog :: item(label='Minecraft', icon='minecraft', url='https://www.minecraft.net/', category='游戏', duplicate=${duplicate})}"
+  />
+  <th:block
+    th:replace="~{modules/home-sticker-catalog :: item(label='Roblox', icon='roblox', url='https://www.roblox.com/', category='游戏', duplicate=${duplicate})}"
+  />
+  <th:block
+    th:replace="~{modules/home-sticker-catalog :: item(label='Riot Games', icon='riotgames', url='https://www.riotgames.com/', category='游戏', duplicate=${duplicate})}"
+  />
+  <th:block
+    th:replace="~{modules/home-sticker-catalog :: item(label='Vercel', icon='vercel', url='https://vercel.com/', category='工具', duplicate=${duplicate})}"
+  />
+  <th:block
+    th:replace="~{modules/home-sticker-catalog :: item(label='PowerShell', icon='powershell', url='https://learn.microsoft.com/powershell/', category='工具', duplicate=${duplicate})}"
+  />
+  <th:block
+    th:replace="~{modules/home-sticker-catalog :: item(label='pnpm', icon='pnpm', url='https://pnpm.io/', category='工具', duplicate=${duplicate})}"
+  />
+  <th:block
+    th:replace="~{modules/home-sticker-catalog :: item(label='Jenkins', icon='jenkins', url='https://www.jenkins.io/', category='工具', duplicate=${duplicate})}"
+  />
+  <th:block
+    th:replace="~{modules/home-sticker-catalog :: item(label='Claude', icon='claude', url='https://claude.ai/', category='网站', duplicate=${duplicate})}"
+  />
+  <th:block
+    th:replace="~{modules/home-sticker-catalog :: item(label='DeepSeek', icon='deepseek', url='https://www.deepseek.com/', category='网站', duplicate=${duplicate})}"
+  />
+  <th:block
+    th:replace="~{modules/home-sticker-catalog :: item(label='Ollama', icon='ollama', url='https://ollama.com/', category='工具', duplicate=${duplicate})}"
+  />
+</th:block>
+
+<th:block th:fragment="columnB(duplicate, selection)">
+  <th:block
+    th:replace="~{modules/home-sticker-catalog :: item(label='Spring Boot', icon='springboot', url='https://spring.io/projects/spring-boot', category='技术栈', duplicate=${duplicate})}"
+  />
+  <th:block
+    th:replace="~{modules/home-sticker-catalog :: item(label='React', icon='react', url='https://react.dev/', category='技术栈', duplicate=${duplicate})}"
+  />
+  <th:block
+    th:replace="~{modules/home-sticker-catalog :: item(label='Go', icon='go', url='https://go.dev/', category='技术栈', duplicate=${duplicate})}"
+  />
+  <th:block
+    th:replace="~{modules/home-sticker-catalog :: item(label='Thymeleaf', icon='thymeleaf', url='https://www.thymeleaf.org/', category='技术栈', duplicate=${duplicate})}"
+  />
+  <th:block
+    th:replace="~{modules/home-sticker-catalog :: item(label='C#', icon='csharp', url='https://learn.microsoft.com/dotnet/csharp/', category='技术栈', duplicate=${duplicate})}"
+  />
+  <th:block
+    th:replace="~{modules/home-sticker-catalog :: item(label='.NET', icon='dotnet', url='https://dotnet.microsoft.com/', category='技术栈', duplicate=${duplicate})}"
+  />
+  <th:block
+    th:replace="~{modules/home-sticker-catalog :: item(label='Laravel', icon='laravel', url='https://laravel.com/', category='技术栈', duplicate=${duplicate})}"
+  />
+  <th:block
+    th:replace="~{modules/home-sticker-catalog :: item(label='Svelte', icon='svelte', url='https://svelte.dev/', category='技术栈', duplicate=${duplicate})}"
+  />
+  <th:block
+    th:replace="~{modules/home-sticker-catalog :: item(label='MySQL', icon='mysql', url='https://www.mysql.com/', category='技术栈', duplicate=${duplicate})}"
+  />
+  <th:block
+    th:replace="~{modules/home-sticker-catalog :: item(label='Android Studio', icon='androidstudio', url='https://developer.android.com/studio', category='应用', duplicate=${duplicate})}"
+  />
+  <th:block
+    th:replace="~{modules/home-sticker-catalog :: item(label='Blender', icon='blender', url='https://www.blender.org/', category='应用', duplicate=${duplicate})}"
+  />
+  <th:block
+    th:replace="~{modules/home-sticker-catalog :: item(label='Discord', icon='discord', url='https://discord.com/', category='应用', duplicate=${duplicate})}"
+  />
+  <th:block
+    th:replace="~{modules/home-sticker-catalog :: item(label='PyCharm', icon='pycharm', url='https://www.jetbrains.com/pycharm/', category='应用', duplicate=${duplicate})}"
+  />
+  <th:block
+    th:replace="~{modules/home-sticker-catalog :: item(label='GitHub', icon='github', url='https://github.com/', category='网站', duplicate=${duplicate})}"
+  />
+  <th:block
+    th:replace="~{modules/home-sticker-catalog :: item(label='YouTube', icon='youtube', url='https://www.youtube.com/', category='网站', duplicate=${duplicate})}"
+  />
+  <th:block
+    th:replace="~{modules/home-sticker-catalog :: item(label='X', icon='x', url='https://x.com/', category='网站', duplicate=${duplicate})}"
+  />
+  <th:block
+    th:replace="~{modules/home-sticker-catalog :: item(label='LeetCode', icon='leetcode', url='https://leetcode.com/', category='网站', duplicate=${duplicate})}"
+  />
+  <th:block
+    th:replace="~{modules/home-sticker-catalog :: item(label='Wikipedia', icon='wikipedia', url='https://www.wikipedia.org/', category='网站', duplicate=${duplicate})}"
+  />
+  <th:block
+    th:replace="~{modules/home-sticker-catalog :: item(label='英雄联盟', icon='leagueoflegends', url='https://www.leagueoflegends.com/', category='游戏', duplicate=${duplicate})}"
+  />
+  <th:block
+    th:replace="~{modules/home-sticker-catalog :: item(label='Nintendo', icon='nintendoswitch', url='https://www.nintendo.com/', category='游戏', duplicate=${duplicate})}"
+  />
+  <th:block
+    th:replace="~{modules/home-sticker-catalog :: item(label='PUBG', icon='pubg', url='https://pubg.com/', category='游戏', duplicate=${duplicate})}"
+  />
+  <th:block
+    th:replace="~{modules/home-sticker-catalog :: item(label='Rockstar Games', icon='rockstargames', url='https://www.rockstargames.com/', category='游戏', duplicate=${duplicate})}"
+  />
+  <th:block
+    th:replace="~{modules/home-sticker-catalog :: item(label='Cloudflare', icon='cloudflare', url='https://www.cloudflare.com/', category='工具', duplicate=${duplicate})}"
+  />
+  <th:block
+    th:replace="~{modules/home-sticker-catalog :: item(label='Bash', icon='gnubash', url='https://www.gnu.org/software/bash/', category='工具', duplicate=${duplicate})}"
+  />
+  <th:block
+    th:replace="~{modules/home-sticker-catalog :: item(label='npm', icon='npm', url='https://www.npmjs.com/', category='工具', duplicate=${duplicate})}"
+  />
+  <th:block
+    th:replace="~{modules/home-sticker-catalog :: item(label='Gradle', icon='gradle', url='https://gradle.org/', category='工具', duplicate=${duplicate})}"
+  />
+  <th:block
+    th:replace="~{modules/home-sticker-catalog :: item(label='Java', icon='openjdk', url='https://openjdk.org/', category='技术栈', duplicate=${duplicate})}"
+  />
+  <th:block
+    th:replace="~{modules/home-sticker-catalog :: item(label='TypeScript', icon='typescript', url='https://www.typescriptlang.org/', category='技术栈', duplicate=${duplicate})}"
+  />
+  <th:block
+    th:replace="~{modules/home-sticker-catalog :: item(label='Rust', icon='rust', url='https://www.rust-lang.org/', category='技术栈', duplicate=${duplicate})}"
+  />
+  <th:block
+    th:replace="~{modules/home-sticker-catalog :: item(label='Redis', icon='redis', url='https://redis.io/', category='技术栈', duplicate=${duplicate})}"
+  />
+  <th:block
+    th:replace="~{modules/home-sticker-catalog :: item(label='Vite', icon='vite', url='https://vite.dev/', category='技术栈', duplicate=${duplicate})}"
+  />
+  <th:block
+    th:replace="~{modules/home-sticker-catalog :: item(label='Angular', icon='angular', url='https://angular.dev/', category='技术栈', duplicate=${duplicate})}"
+  />
+  <th:block
+    th:replace="~{modules/home-sticker-catalog :: item(label='Elasticsearch', icon='elasticsearch', url='https://www.elastic.co/elasticsearch', category='技术栈', duplicate=${duplicate})}"
+  />
+  <th:block
+    th:replace="~{modules/home-sticker-catalog :: item(label='Apache Kafka', icon='apachekafka', url='https://kafka.apache.org/', category='技术栈', duplicate=${duplicate})}"
+  />
+  <th:block
+    th:replace="~{modules/home-sticker-catalog :: item(label='FastAPI', icon='fastapi', url='https://fastapi.tiangolo.com/', category='技术栈', duplicate=${duplicate})}"
+  />
+  <th:block
+    th:replace="~{modules/home-sticker-catalog :: item(label='IntelliJ IDEA', icon='intellijidea', url='https://www.jetbrains.com/idea/', category='应用', duplicate=${duplicate})}"
+  />
+  <th:block
+    th:replace="~{modules/home-sticker-catalog :: item(label='Figma', icon='figma', url='https://www.figma.com/', category='应用', duplicate=${duplicate})}"
+  />
+  <th:block
+    th:replace="~{modules/home-sticker-catalog :: item(label='Termius', icon='termius', url='https://termius.com/', category='应用', duplicate=${duplicate})}"
+  />
+  <th:block
+    th:replace="~{modules/home-sticker-catalog :: item(label='WebStorm', icon='webstorm', url='https://www.jetbrains.com/webstorm/', category='应用', duplicate=${duplicate})}"
+  />
+  <th:block
+    th:replace="~{modules/home-sticker-catalog :: item(label='DaVinci Resolve', icon='davinciresolve', url='https://www.blackmagicdesign.com/products/davinciresolve', category='应用', duplicate=${duplicate})}"
+  />
+  <th:block
+    th:replace="~{modules/home-sticker-catalog :: item(label='哔哩哔哩', icon='bilibili', url='https://www.bilibili.com/', category='网站', duplicate=${duplicate})}"
+  />
+  <th:block
+    th:replace="~{modules/home-sticker-catalog :: item(label='掘金', icon='juejin', url='https://juejin.cn/', category='网站', duplicate=${duplicate})}"
+  />
+  <th:block
+    th:replace="~{modules/home-sticker-catalog :: item(label='Gitee', icon='gitee', url='https://gitee.com/', category='网站', duplicate=${duplicate})}"
+  />
+  <th:block
+    th:replace="~{modules/home-sticker-catalog :: item(label='DEV Community', icon='devdotto', url='https://dev.to/', category='网站', duplicate=${duplicate})}"
+  />
+  <th:block
+    th:replace="~{modules/home-sticker-catalog :: item(label='Epic Games', icon='epicgames', url='https://store.epicgames.com/', category='游戏', duplicate=${duplicate})}"
+  />
+  <th:block
+    th:replace="~{modules/home-sticker-catalog :: item(label='Xbox', icon='xbox', url='https://www.xbox.com/', category='游戏', duplicate=${duplicate})}"
+  />
+  <th:block
+    th:replace="~{modules/home-sticker-catalog :: item(label='Fortnite', icon='fortnite', url='https://www.fortnite.com/', category='游戏', duplicate=${duplicate})}"
+  />
+  <th:block
+    th:replace="~{modules/home-sticker-catalog :: item(label='Ubisoft', icon='ubisoft', url='https://www.ubisoft.com/', category='游戏', duplicate=${duplicate})}"
+  />
+  <th:block
+    th:replace="~{modules/home-sticker-catalog :: item(label='Kubernetes', icon='kubernetes', url='https://kubernetes.io/', category='工具', duplicate=${duplicate})}"
+  />
+  <th:block
+    th:replace="~{modules/home-sticker-catalog :: item(label='Linux', icon='linux', url='https://www.kernel.org/', category='工具', duplicate=${duplicate})}"
+  />
+  <th:block
+    th:replace="~{modules/home-sticker-catalog :: item(label='Firefox', icon='firefoxbrowser', url='https://www.mozilla.org/firefox/', category='工具', duplicate=${duplicate})}"
+  />
+  <th:block
+    th:replace="~{modules/home-sticker-catalog :: item(label='Apache Maven', icon='apachemaven', url='https://maven.apache.org/', category='工具', duplicate=${duplicate})}"
+  />
+  <th:block
+    th:replace="~{modules/home-sticker-catalog :: item(label='Grafana', icon='grafana', url='https://grafana.com/', category='工具', duplicate=${duplicate})}"
+  />
+  <th:block
+    th:replace="~{modules/home-sticker-catalog :: item(label='Gemini', icon='gemini', url='https://gemini.google.com/', category='网站', duplicate=${duplicate})}"
+  />
+  <th:block
+    th:replace="~{modules/home-sticker-catalog :: item(label='Cursor', icon='cursor', url='https://www.cursor.com/', category='应用', duplicate=${duplicate})}"
+  />
+</th:block>
+

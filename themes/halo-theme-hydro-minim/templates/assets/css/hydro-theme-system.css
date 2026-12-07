@@ -1,0 +1,327 @@
+/* ===== 1. 全局 View Transitions 圆形展开切肤 & 零闪烁降级过渡 ===== */
+::view-transition-old(root),
+::view-transition-new(root) {
+  animation: none;
+  mix-blend-mode: normal;
+}
+::view-transition-old(root) {
+  z-index: 1;
+}
+::view-transition-new(root) {
+  z-index: 9999;
+}
+html.is-hydro-vt,
+html.is-hydro-vt *,
+html.is-hydro-vt *::before,
+html.is-hydro-vt *::after {
+  transition: none !important;
+}
+html.is-theme-transitioning {
+  pointer-events: auto !important;
+  transition: background-color 0.24s cubic-bezier(0.22, 1, 0.36, 1) !important;
+}
+html.is-theme-transitioning * {
+  transition:
+    background-color 0.22s cubic-bezier(0.22, 1, 0.36, 1),
+    color 0.22s cubic-bezier(0.22, 1, 0.36, 1),
+    border-color 0.22s cubic-bezier(0.22, 1, 0.36, 1),
+    box-shadow 0.22s cubic-bezier(0.22, 1, 0.36, 1) !important;
+}
+.hydro-theme-wipe {
+  display: none !important;
+}
+
+/* ===== 2. 导航栏深浅色切换按钮（平滑日月旋转交叉过渡 + 跟随系统微指示点） ===== */
+body.hydro-page .hydro-nav__theme-toggle {
+  position: relative;
+  overflow: hidden;
+  transition:
+    border-color 0.24s ease,
+    background-color 0.24s ease,
+    color 0.24s ease,
+    transform 0.22s ease;
+}
+body.hydro-page .hydro-nav__theme-toggle svg.hydro-theme-sun,
+body.hydro-page .hydro-nav__theme-toggle svg.hydro-theme-moon {
+  display: block !important;
+  position: absolute;
+  inset: 0;
+  margin: auto;
+  transition:
+    transform 0.38s cubic-bezier(0.22, 1, 0.36, 1),
+    opacity 0.26s ease;
+}
+body.hydro-page .hydro-nav__theme-toggle svg.hydro-theme-sun {
+  opacity: 1;
+  transform: rotate(0deg) scale(1);
+}
+body.hydro-page .hydro-nav__theme-toggle svg.hydro-theme-moon {
+  opacity: 0;
+  transform: rotate(-75deg) scale(0.55);
+}
+:root[data-hydro-theme="dark"] body.hydro-page .hydro-nav__theme-toggle svg.hydro-theme-sun {
+  opacity: 0;
+  transform: rotate(75deg) scale(0.55);
+}
+:root[data-hydro-theme="dark"] body.hydro-page .hydro-nav__theme-toggle svg.hydro-theme-moon {
+  opacity: 1;
+  transform: rotate(0deg) scale(1);
+}
+body.hydro-page .hydro-nav__theme-toggle:hover {
+  color: #c96f00;
+  border-color: rgb(201 111 0 / 32%);
+  background: rgb(201 111 0 / 8%);
+}
+:root[data-hydro-theme="dark"] body.hydro-page .hydro-nav__theme-toggle:hover {
+  color: var(--hydro-teal);
+  border-color: rgb(var(--hydro-teal-rgb) / 42%);
+  background: rgb(var(--hydro-teal-rgb) / 11%);
+}
+body.hydro-page .hydro-nav__theme-toggle[data-hydro-color-mode="auto"]::after {
+  content: "";
+  position: absolute;
+  right: 0.34rem;
+  bottom: 0.34rem;
+  width: 0.26rem;
+  height: 0.26rem;
+  border-radius: 50%;
+  background: var(--hydro-teal);
+  opacity: 0.78;
+  pointer-events: none;
+}
+
+/* ===== 3. 浮层毛玻璃质感双模式升级（修复暗色下浮层过透导致文字穿透） ===== */
+:root:not([data-hydro-theme="dark"]) body.hydro-page :where(
+  .hydro-nav.is-scrolled,
+  .hydro-dropdown__menu,
+  .hydro-user-menu,
+  .hydro-fab-trigger,
+  .hydro-back-to-top,
+  .hydro-fab-item,
+  .hydro-notice,
+  .hydro-post-reward-dialog__panel,
+  .hydro-post-mobile-bar,
+  .hydro-post-mobile-drawer__sheet,
+  .hydro-social-popover__panel
+) {
+  background: rgb(255 255 255 / 84%);
+  border-color: rgb(0 0 0 / 9%);
+  box-shadow:
+    inset 0 1px 0 rgb(255 255 255 / 92%),
+    0 14px 36px rgb(0 0 0 / 9%);
+  -webkit-backdrop-filter: blur(22px) saturate(155%);
+  backdrop-filter: blur(22px) saturate(155%);
+}
+:root[data-hydro-theme="dark"] body.hydro-page :where(
+  .hydro-nav.is-scrolled,
+  .hydro-dropdown__menu,
+  .hydro-user-menu,
+  .hydro-fab-trigger,
+  .hydro-back-to-top,
+  .hydro-fab-item,
+  .hydro-notice,
+  .hydro-post-reward-dialog__panel,
+  .hydro-post-mobile-bar,
+  .hydro-post-mobile-drawer__sheet,
+  .hydro-social-popover__panel
+) {
+  background: rgb(20 22 26 / 86%);
+  border-color: rgb(255 255 255 / 12%);
+  box-shadow:
+    inset 0 1px 0 rgb(255 255 255 / 9%),
+    0 18px 44px rgb(0 0 0 / 50%);
+  -webkit-backdrop-filter: blur(22px) saturate(160%);
+  backdrop-filter: blur(22px) saturate(160%);
+}
+:root[data-hydro-theme="dark"] body.hydro-page .hydro-mobile-menu nav {
+  background: linear-gradient(180deg, rgb(22 24 28 / 96%), rgb(16 17 20 / 94%));
+  border-color: rgb(255 255 255 / 12%);
+  box-shadow:
+    inset 0 1px 0 rgb(255 255 255 / 8%),
+    0 -24px 64px rgb(0 0 0 / 58%);
+}
+:root[data-hydro-theme="dark"] body.hydro-page .hydro-mobile-menu__action {
+  background: rgb(255 255 255 / 5%);
+  border-color: rgb(255 255 255 / 10%);
+  box-shadow: inset 0 1px 0 rgb(255 255 255 / 7%);
+  color: rgb(var(--hydro-ink-rgb) / 84%);
+}
+:root[data-hydro-theme="dark"] body.hydro-page .hydro-dropdown__menu li a:hover,
+:root[data-hydro-theme="dark"] body.hydro-page .hydro-fab-trigger:hover,
+:root[data-hydro-theme="dark"] body.hydro-page .hydro-back-to-top:hover,
+:root[data-hydro-theme="dark"] body.hydro-page .hydro-fab-item:hover {
+  background: rgb(255 255 255 / 9%);
+}
+
+/* ===== 4. 暗色模式全站卡片通透层级与高光描边（对齐浅色瓷光质感） ===== */
+:root[data-hydro-theme="dark"] body.hydro-page :where(
+  .hydro-home-poster,
+  .hydro-hero-list,
+  .hydro-home .hydro-card,
+  .hydro-sidebar-card,
+  .hydro-page-panel,
+  .hydro-about-page__statement,
+  .hydro-about-page__stats,
+  .hydro-about-link,
+  .hydro-portfolio-overview > div,
+  .hydro-portfolio-featured-card,
+  .hydro-portfolio-filter,
+  .hydro-portfolio-card,
+  .hydro-portfolio-detail-panel,
+  .hydro-portfolio-detail-aside,
+  .hydro-hitokoto-quote,
+  .hydro-hitokoto-builder-fold,
+  .hydro-search-form,
+  .hydro-list-card a,
+  .hydro-category-row,
+  .hydro-post-panel,
+  .hydro-post-related-card a
+) {
+  border-color: rgb(255 255 255 / 11%);
+  box-shadow:
+    inset 0 1px 0 rgb(255 255 255 / 7%),
+    0 18px 46px rgb(0 0 0 / 32%);
+}
+:root[data-hydro-theme="dark"] body.hydro-page .hydro-sp2__social-btn {
+  background: rgb(255 255 255 / 6%);
+  border-color: rgb(255 255 255 / 12%);
+  color: rgb(var(--hydro-ink-rgb) / 86%);
+}
+:root[data-hydro-theme="dark"] body.hydro-page .hydro-sp2__social-btn:hover {
+  background: rgb(255 255 255 / 12%);
+  border-color: var(--hydro-highlight-line);
+  color: var(--hydro-solid);
+}
+:root[data-hydro-theme="dark"] body.hydro-page .hydro-sp2__tags span {
+  background: rgb(255 255 255 / 4.5%);
+  border-color: rgb(255 255 255 / 10%);
+  color: rgb(var(--hydro-ink-rgb) / 72%);
+}
+
+/* ===== 5. 全站插件深浅色精准统一（评论 / 搜索 / 超链接卡片 / 代码增强） ===== */
+/* 5.1 CommentWidget：修复暗色主按钮白底白字不可见问题 & 适配表情面板 */
+:where(.hydro-comments, .hydro-post-comments, .hydro-plugin-comments, .hydro-links-comments, .hydro-moment__comment) {
+  --halo-cw-primary-contrast-color: var(--hydro-solid-contrast);
+  --halo-cw-emoji-picker-rgb-color: 24, 26, 30;
+  --halo-cw-emoji-picker-rgb-accent: 255, 107, 107;
+  --halo-cw-emoji-picker-rgb-background: 255, 255, 255;
+  --halo-cw-emoji-picker-rgb-input: 245, 245, 246;
+  --halo-cw-emoji-picker-color-border: rgba(0, 0, 0, 0.08);
+  --halo-cw-emoji-picker-color-border-over: rgba(0, 0, 0, 0.16);
+}
+:root[data-hydro-theme="dark"] :where(.hydro-comments, .hydro-post-comments, .hydro-plugin-comments, .hydro-links-comments, .hydro-moment__comment) {
+  --halo-cw-primary-1-color: var(--hydro-solid);
+  --halo-cw-primary-2-color: var(--hydro-coral);
+  --halo-cw-primary-3-color: rgb(var(--hydro-coral-rgb) / 22%);
+  --halo-cw-primary-contrast-color: #101112;
+  --halo-cw-text-1-color: rgb(245 243 239 / 92%);
+  --halo-cw-text-2-color: rgb(245 243 239 / 72%);
+  --halo-cw-text-3-color: rgb(245 243 239 / 52%);
+  --halo-cw-muted-1-color: rgb(255 255 255 / 16%);
+  --halo-cw-muted-2-color: rgb(255 255 255 / 10%);
+  --halo-cw-muted-3-color: rgb(255 255 255 / 5%);
+  --halo-cw-emoji-picker-rgb-color: 245, 243, 239;
+  --halo-cw-emoji-picker-rgb-accent: 255, 138, 138;
+  --halo-cw-emoji-picker-rgb-background: 22, 24, 28;
+  --halo-cw-emoji-picker-rgb-input: 16, 17, 20;
+  --halo-cw-emoji-picker-color-border: rgba(255, 255, 255, 0.12);
+  --halo-cw-emoji-picker-color-border-over: rgba(255, 255, 255, 0.24);
+}
+
+/* 5.2 SearchWidget：覆盖插件默认蓝黑底色，与氢·简暖黑/浅瓷完全同源 */
+:root[data-hydro-theme="light"] {
+  --halo-search-widget-primary-color: var(--hydro-coral);
+  --halo-search-widget-muted-color: rgb(0 0 0 / 54%);
+  --halo-search-widget-content-color: rgb(0 0 0 / 88%);
+  --halo-search-widget-hit-bg-color: rgb(0 0 0 / 3.5%);
+  --halo-search-widget-modal-bg-color: rgb(255 255 255 / 96%);
+  --halo-search-widget-modal-layer-color: rgb(0 0 0 / 36%);
+  --halo-search-widget-base-bg-color: rgb(255 255 255 / 96%);
+  --halo-search-widget-divider-color: rgb(0 0 0 / 10%);
+  --halo-search-widget-kbd-border-color: rgb(0 0 0 / 14%);
+  --halo-search-widget-kbd-shadow: 0 1px 0 rgb(0 0 0 / 8%);
+}
+:root[data-hydro-theme="dark"] {
+  --halo-search-widget-primary-color: var(--hydro-coral);
+  --halo-search-widget-muted-color: rgb(245 243 239 / 60%);
+  --halo-search-widget-content-color: rgb(245 243 239 / 90%);
+  --halo-search-widget-hit-bg-color: rgb(255 255 255 / 5%);
+  --halo-search-widget-modal-bg-color: #16181c;
+  --halo-search-widget-modal-layer-color: rgb(0 0 0 / 68%);
+  --halo-search-widget-base-bg-color: #121417;
+  --halo-search-widget-divider-color: rgb(255 255 255 / 11%);
+  --halo-search-widget-kbd-border-color: rgb(255 255 255 / 16%);
+  --halo-search-widget-kbd-shadow: 0 1px 0 rgb(255 255 255 / 12%);
+}
+
+/* 5.3 Hyperlink Card：与全站卡片表面及描边统一 */
+:root[data-hydro-theme="light"] hyperlink-card,
+:root[data-hydro-theme="light"] hyperlink-inline-card {
+  --halo-hyperlink-card-bg-color: rgb(255 255 255 / 72%);
+  --halo-hyperlink-card-inline-bg-color: rgb(0 0 0 / 5%);
+  --halo-hyperlink-card-inline-hover-bg-color: rgb(0 0 0 / 9%);
+  --halo-hyperlink-card-title-color: #111;
+  --halo-hyperlink-card-description-color: rgb(0 0 0 / 60%);
+  --halo-hyperlink-card-link-color: rgb(0 0 0 / 52%);
+  --halo-hyperlink-card-border-color: rgb(0 0 0 / 11%);
+  --halo-hyperlink-card-border-hover-color: rgb(var(--hydro-coral-rgb) / 48%);
+}
+:root[data-hydro-theme="dark"] hyperlink-card,
+:root[data-hydro-theme="dark"] hyperlink-inline-card {
+  --halo-hyperlink-card-bg-color: rgb(255 255 255 / 4.5%);
+  --halo-hyperlink-card-inline-bg-color: rgb(255 255 255 / 8%);
+  --halo-hyperlink-card-inline-hover-bg-color: rgb(255 255 255 / 14%);
+  --halo-hyperlink-card-title-color: #f5f3ef;
+  --halo-hyperlink-card-inline-title-color: #f5f3ef;
+  --halo-hyperlink-card-description-color: rgb(245 243 239 / 64%);
+  --halo-hyperlink-card-link-color: rgb(245 243 239 / 54%);
+  --halo-hyperlink-card-border-color: rgb(255 255 255 / 12%);
+  --halo-hyperlink-card-border-hover-color: rgb(var(--hydro-coral-rgb) / 54%);
+  --halo-hyperlink-card-skeleton-color: rgb(255 255 255 / 10%);
+}
+
+/* 5.4 CodeEnhance：确保自动/手动暗色均生效 */
+:root[data-hydro-theme="light"] {
+  --ce-border: rgb(0 0 0 / 12%);
+  --ce-btn-bg: rgb(0 0 0 / 62%);
+  --ce-btn-bg-hover: rgb(0 0 0 / 82%);
+}
+:root[data-hydro-theme="dark"] {
+  --ce-border: rgb(255 255 255 / 14%);
+  --ce-btn-bg: rgb(255 255 255 / 14%);
+  --ce-btn-bg-hover: rgb(255 255 255 / 24%);
+}
+
+/* ===== 6. 正文排版、表单控件与滚动条双模式细化 ===== */
+:root[data-hydro-theme="dark"] :where(.hydro-prose, .hydro-post-prose) {
+  color: rgb(var(--hydro-ink-rgb) / 84%);
+}
+:root[data-hydro-theme="dark"] .hydro-post-prose blockquote {
+  background: linear-gradient(90deg, var(--hydro-highlight-soft), transparent 76%), rgb(255 255 255 / 3.5%);
+  color: rgb(var(--hydro-ink-rgb) / 78%);
+}
+:root[data-hydro-theme="dark"] :where(.hydro-prose, .hydro-post-prose) :not(pre) > code {
+  background: rgb(255 255 255 / 8.5%);
+  border: 1px solid rgb(255 255 255 / 10%);
+  color: var(--hydro-solid);
+}
+:root[data-hydro-theme="dark"] :where(.hydro-prose, .hydro-post-prose) table {
+  border-color: rgb(255 255 255 / 12%);
+}
+:root[data-hydro-theme="dark"] :where(.hydro-prose, .hydro-post-prose) thead th {
+  background: rgb(255 255 255 / 5.5%);
+  color: var(--hydro-solid);
+}
+:root[data-hydro-theme="dark"] :where(.hydro-prose, .hydro-post-prose) :is(th, td) {
+  border-color: rgb(255 255 255 / 10%);
+}
+:root[data-hydro-theme="dark"] select option {
+  background-color: #16181c;
+  color: #f5f3ef;
+}
+:root {
+  scrollbar-color: rgb(var(--hydro-ink-rgb) / 22%) transparent;
+}
+:root[data-hydro-theme="dark"] {
+  scrollbar-color: rgb(255 255 255 / 22%) transparent;
+}

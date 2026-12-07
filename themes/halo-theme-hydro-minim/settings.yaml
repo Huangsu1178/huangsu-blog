@@ -1,0 +1,3298 @@
+apiVersion: v1alpha1
+kind: Setting
+metadata:
+  name: halo-theme-hydro-minim-setting
+spec:
+  forms:
+  - group: identity
+    label: 品牌与站点
+    formSchema:
+    - $formkit: group
+      name: brand
+      label: 品牌标识
+      children:
+      - $formkit: radio
+        id: identity_brand_logo_display
+        key: identity_brand_logo_display
+        name: logo_display
+        label: 顶部品牌展示
+        help: 控制 Header 左侧显示上传的 Logo，还是直接显示 Halo 站点名称。
+        value: logo
+        options:
+        - label: 展示 Logo
+          value: logo
+        - label: 展示站点名称
+          value: name
+      - $formkit: attachment
+        if: $get(identity_brand_logo_display).value === 'logo'
+        key: identity_brand_logo
+        name: logo
+        label: 方形标识（胶囊菜单）
+        help: 用于滚动后的胶囊菜单和移动端菜单，建议使用 1:1 透明背景 SVG 或 PNG。
+        accepts:
+        - image/*
+        width: 160px
+        aspectRatio: 1/1
+        value: /themes/halo-theme-hydro-minim/assets/brand/huangsu-station-mark.svg
+      - $formkit: attachment
+        if: $get(identity_brand_logo_display).value === 'logo'
+        key: identity_brand_dark_logo
+        name: dark_logo
+        label: 深色方形标识（胶囊菜单）
+        help: 深色模式下的方形标识，留空时前台会回退使用浅色方形标识。
+        accepts:
+        - image/*
+        width: 160px
+        aspectRatio: 1/1
+        value: /themes/halo-theme-hydro-minim/assets/brand/huangsu-station-mark-dark.svg
+      - $formkit: attachment
+        if: $get(identity_brand_logo_display).value === 'logo'
+        key: identity_brand_nav_logo
+        name: nav_logo
+        label: 长方形 Logo（顶部菜单）
+        help: 用于顶部菜单未收缩时的品牌区域，建议使用横向 3:1 Logo。
+        accepts:
+        - image/*
+        width: 260px
+        aspectRatio: 3/1
+        value: /themes/halo-theme-hydro-minim/assets/brand/huangsu-station-lockup.svg
+      - $formkit: attachment
+        if: $get(identity_brand_logo_display).value === 'logo'
+        key: identity_brand_dark_nav_logo
+        name: dark_nav_logo
+        label: 深色长方形 Logo（顶部菜单）
+        help: 深色模式下顶部菜单使用，留空时使用主题内置深色长方形 Logo。
+        accepts:
+        - image/*
+        width: 260px
+        aspectRatio: 3/1
+        value: /themes/halo-theme-hydro-minim/assets/brand/huangsu-station-lockup-dark.svg
+      - $formkit: text
+        if: $get(identity_brand_logo_display).value === 'logo'
+        key: identity_brand_logo_alt
+        name: logo_alt
+        label: Logo 替代文本
+        help: 用于无障碍标签和图片替代文本，留空时前台使用站点名称。
+        value: 荒溯小站
+    - $formkit: group
+      name: defaults
+      label: 默认素材
+      children:
+      - $formkit: attachment
+        name: article_cover_1
+        key: identity_defaults_article_cover_1
+        label: 默认文章封面 1
+        help: 文章没有封面时作为详情页顶部封面；在文章列表中也会作为兜底封面之一轮换使用。
+        accepts:
+        - image/*
+        value: /themes/halo-theme-hydro-minim/assets/images/article-1.jpg
+      - $formkit: attachment
+        name: article_cover_2
+        key: identity_defaults_article_cover_2
+        label: 默认文章封面 2
+        help: 文章没有封面时作为兜底封面之一，会在文章列表中按顺序轮换使用。
+        accepts:
+        - image/*
+        value: /themes/halo-theme-hydro-minim/assets/images/article-2.jpg
+      - $formkit: attachment
+        name: article_cover_3
+        key: identity_defaults_article_cover_3
+        label: 默认文章封面 3
+        help: 文章没有封面时作为兜底封面之一，会在文章列表中按顺序轮换使用。
+        accepts:
+        - image/*
+        value: /themes/halo-theme-hydro-minim/assets/images/article-3.jpg
+    - $formkit: group
+      name: social
+      label: 社交链接
+      children:
+      - $formkit: array
+        name: links
+        key: identity_social_links
+        label: 站点社交链接
+        help: 用于页脚、首页关于模块和独立关于页；可填写跳转链接，也可在链接为空时填写气泡内容，二者都为空时作为静态身份标签展示。
+        value:
+        - label: Twitter
+          url: '#'
+          new_tab: true
+          icon: ''
+        - label: GitHub
+          url: '#'
+          new_tab: true
+          icon: ''
+        - label: Dribbble
+          url: '#'
+          new_tab: true
+          icon: ''
+        - label: Email
+          url: 'mailto:'
+          new_tab: false
+          icon: ''
+        min: 0
+        addLabel: 添加社交链接
+        itemLabels:
+        - type: text
+          label: $value.label
+        children:
+        - $formkit: text
+          name: label
+          key: identity_social_links_label
+          label: 名称
+          help: 社交平台或联系方式名称，会作为前台展示文字使用。
+          value: ''
+        - $formkit: url
+          name: url
+          key: identity_social_links_url
+          label: 跳转链接（可选）
+          help: 支持 https、mailto 等地址；留空或填写
+          value: ''
+        - $formkit: textarea
+          name: popup_content
+          key: identity_social_links_popup_content
+          label: 气泡内容（可选）
+          help: 链接为空时，点击社交项会展开这里的内容；支持站长可信 HTML，例如 <strong>QQ：</strong>123456。链接和气泡都为空时仅展示名称与图标。
+          value: ''
+        - $formkit: iconify
+          name: icon
+          key: identity_social_links_icon
+          label: 图标（可选）
+          help: 可选的 Iconify 图标，建议选择线性 SVG 图标以匹配主题细线风格。
+          format: svg
+          value-only: true
+        - $formkit: switch
+          name: new_tab
+          key: identity_social_links_new_tab
+          label: 新标签打开
+          help: 仅在填写了有效跳转链接时生效。
+          value: true
+    - $formkit: group
+      name: footer
+      label: 页脚信息
+      children:
+      - $formkit: switch
+        name: show_marquee
+        id: identity_footer_show_marquee
+        key: identity_footer_show_marquee
+        label: 显示页脚滚动字
+        help: 控制页脚顶部的大号横向滚动文字，适合放单字或短词。
+        value: true
+      - $formkit: text
+        if: $get(identity_footer_show_marquee).value === true
+        key: identity_footer_marquee_text
+        name: marquee_text
+        label: 滚动字
+        help: 页脚滚动区域重复显示的文字，建议使用单字或短词，避免过长影响节奏。
+        value: 溯
+      - $formkit: text
+        name: brand_text
+        key: identity_footer_brand_text
+        label: 页脚品牌短字
+        help: 页脚左侧品牌入口文字，通常使用站点简称、单字标识或短 Logo 文案。
+        value: 溯
+      - $formkit: textarea
+        name: description
+        key: identity_footer_description
+        label: 页脚描述
+        help: 页脚品牌下方的一段简介，留空时使用站点副标题；支持站长可信 HTML 和 data-hydro-hitokoto 声明式嵌入。
+        value: 写代码，玩游戏，顺便观察世界。
+      - $formkit: switch
+        name: show_nav
+        id: identity_footer_show_nav
+        key: identity_footer_show_nav
+        label: 显示页脚导航
+        help: 开启后页脚展示指定菜单；留空时会回退到 Halo 主菜单，没有主菜单时再展示默认导航配置。
+        value: true
+      - $formkit: menuSelect
+        if: $get(identity_footer_show_nav).value === true
+        name: menu
+        key: identity_footer_menu
+        label: 页脚导航菜单
+        help: 选择页脚使用的菜单；留空时页脚继续使用 Halo 主菜单。
+        value: ''
+      - $formkit: switch
+        name: show_social
+        key: identity_footer_show_social
+        label: 显示页脚社交链接
+        help: 开启后页脚展示上方配置的有效社交链接。
+        value: true
+      - $formkit: text
+        name: copyright
+        key: identity_footer_copyright
+        label: 版权文案
+        help: 支持 {year} 和 {site} 占位符，前台会自动替换为当前年份和站点名称。
+        value: © {year} {site}. 保留所有权利.
+      - $formkit: text
+        name: build_text
+        key: identity_footer_build_text
+        label: 构建署名
+        help: 显示在页脚版权下方的简短署名文案，可用于品牌口号或构建说明。
+        value: 用 ♥ 与氢气构建
+      - $formkit: text
+        name: icp_text
+        key: identity_footer_icp_text
+        label: ICP 备案号
+        help: 填写后页脚展示 ICP 备案信息；留空则不显示该项。
+        value: ''
+      - $formkit: url
+        name: icp_link
+        key: identity_footer_icp_link
+        label: ICP 备案链接
+        help: ICP 备案号的跳转地址，国内站点通常使用工信部备案查询地址。
+        value: https://beian.miit.gov.cn/
+      - $formkit: text
+        name: gongan_text
+        key: identity_footer_gongan_text
+        label: 公安联网备案号
+        help: 填写后页脚展示公安联网备案信息；留空则不显示该项。
+        value: ''
+      - $formkit: url
+        name: gongan_link
+        key: identity_footer_gongan_link
+        label: 公安联网备案链接
+        help: 公安联网备案号的跳转地址，通常填写备案详情页链接。
+        value: ''
+  - group: presentation
+    label: 视觉、字体与动效
+    formSchema:
+    - $formkit: group
+      name: color
+      label: 配色与深浅色
+      children:
+      - $formkit: radio
+        name: color_scheme
+        key: presentation_color_color_scheme
+        label: 默认配色模式
+        help: 访客未手动切换前使用的默认模式；点击顶部切换按钮可实时切换，按住 Shift 点击可恢复跟随系统。
+        value: auto
+        options:
+        - label: 跟随系统
+          value: auto
+        - label: 浅色
+          value: light
+        - label: 深色
+          value: dark
+      - $formkit: color
+        name: background_color
+        key: presentation_color_background_color
+        label: 浅色背景
+        help: 浅色模式的全局页面底色，会同步影响浏览器主题色。
+        value: '#F3F3F3'
+      - $formkit: color
+        name: dark_background_color
+        key: presentation_color_dark_background_color
+        label: 深色背景
+        help: 深色模式的全局页面底色，建议保持低饱和并避免过高对比。
+        value: '#101112'
+      - $formkit: color
+        name: accent_color
+        key: presentation_color_accent_color
+        label: 浅色强调色
+        help: 用于文字选中、正文链接、输入焦点、光标、搜索命中和轻量高亮。
+        value: '#FF6B6B'
+      - $formkit: color
+        name: dark_accent_color
+        key: presentation_color_dark_accent_color
+        label: 深色强调色
+        help: 深色模式下的链接、焦点、搜索命中和轻量高亮颜色。
+        value: '#FF8A8A'
+    - $formkit: group
+      name: typography
+      label: 字体与排版
+      children:
+      - $el: div
+        key: presentation_typography_notice
+        attrs:
+          class: text-sm
+          style: 'display: inline-flex; flex-wrap: wrap; align-items: center; gap: 0.15rem; margin: 0.25rem 0 0.5rem; padding: 0.42rem 0.72rem;
+            background: #f0fdfa; border: 1px solid #99f6e4; border-radius: 0.45rem; font-size: 0.82rem; line-height: 1.45;'
+        children:
+        - $el: span
+          attrs:
+            style: 'color: #115e59; font-weight: 500;'
+          children: 内置 3 套同源自托管字体（HarmonyOS Sans Variable + JetBrains Mono Variable + 霞鹜文楷 Screen），零外部 CDN、按需分片加载
+      - $formkit: switch
+        id: presentation_typography_enable_custom_fonts
+        key: presentation_typography_enable_custom_fonts
+        name: enable_custom_fonts
+        label: 启用自托管字体体系
+        help: 关闭后全站回退系统默认无衬线与等宽字体，不加载任何 Web 字体文件。
+        value: true
+      - $formkit: radio
+        if: $get(presentation_typography_enable_custom_fonts).value === true
+        key: presentation_typography_weight_style
+        name: weight_style
+        label: 中文标题与粗体字重
+        help: 利用 HarmonyOS Sans 可变字重微调标题、导航和加粗文字的厚重感。
+        value: soft
+        options:
+        - label: 柔和（推荐 · 510 / 560 / 600）
+          value: soft
+        - label: 轻盈（480 / 520 / 560）
+          value: light
+        - label: 标准（560 / 610 / 660）
+          value: standard
+      - $formkit: switch
+        if: $get(presentation_typography_enable_custom_fonts).value === true
+        key: presentation_typography_enable_literary_font
+        name: enable_literary_font
+        label: 轻言与引用启用「霞鹜文楷」
+        help: 仅在轻言页、首页轻言及正文引用块按需加载手写楷体，其它页面零下载。
+        value: true
+      - $formkit: switch
+        key: presentation_typography_enable_mono_metrics
+        name: enable_mono_metrics
+        label: 统计数字、日期与眉标启用等宽对齐
+        help: 使用 JetBrains Mono 等宽数字展示统计数值、日期、序号与眉标（代码块始终保持等宽）。
+        value: true
+    - $formkit: group
+      name: motion
+      label: 动效与质感
+      children:
+      - $formkit: switch
+        name: show_grain
+        key: presentation_motion_show_grain
+        label: 显示轻微颗粒质感
+        help: 独立于全局动效，用可见但克制的噪声层增加页面纸感。
+        value: true
+      - $formkit: switch
+        name: enable_motion
+        id: presentation_motion_enable_motion
+        key: presentation_motion_enable_motion
+        label: 启用全局动效
+        help: 关闭后停用大部分 JS 动效、CSS 动画和过渡。
+        value: true
+      - $el: div
+        if: $get(presentation_motion_enable_motion).value === true
+        key: presentation_motion_v2_notice
+        attrs:
+          class: text-sm
+          style: 'display: inline-flex; flex-wrap: wrap; align-items: center; gap: 0.15rem; margin: 0.25rem 0 0.5rem; padding: 0.42rem 0.72rem;
+            background: #f0fdfa; border: 1px solid #99f6e4; border-radius: 0.45rem; font-size: 0.82rem; line-height: 1.45;'
+        children:
+        - $el: span
+          attrs:
+            style: 'color: #115e59; font-weight: 500;'
+          children: 独立动效引擎（hydro-motion）：支持双色氛围光场、水脉流场粒子、全站微光边界、阻尼 3D 镜面光、流体导航胶囊与跨页过渡；触控端与减少动态模式自动降级
+      - $formkit: radio
+        if: $get(presentation_motion_enable_motion).value === true
+        id: presentation_motion_preset
+        name: motion_preset
+        key: presentation_motion_preset
+        label: 交互与动效风格预设
+        help: 一键切换全站动效调性；选择「原版克制」可完全停用扩展引擎并退回主题原生动效。
+        value: quiet-flow
+        options:
+        - label: 静水流光（推荐默认：水脉粒子、点击轻涟漪、全站边框流光、保留原生指针）
+          value: quiet-flow
+        - label: 溯流涟漪（水脉物理：强化双圈水波、疾滑水痕尾迹、非侵入式双态阻尼水环光标）
+          value: hydro-ripple
+        - label: 氢核星图（精密极客：鼠标探照点阵、粒子星图连线、全站语义胶囊光标与眉标解码）
+          value: star-chart
+        - label: 原版克制（关闭扩展引擎，仅保留主题基础动效）
+          value: minimal
+      - $formkit: switch
+        if: $get(presentation_motion_enable_motion).value === true && $get(presentation_motion_preset).value !== 'minimal'
+        name: enable_ambient_aura
+        key: presentation_motion_enable_ambient_aura
+        label: 背景双色呼吸氛围光场
+        help: 底层叠加极低饱和度的青 / 珊瑚双色柔光并随页面滚动轻视差偏移（纯径向渐变 GPU 合成）。
+        value: true
+      - $formkit: switch
+        if: $get(presentation_motion_enable_motion).value === true && $get(presentation_motion_preset).value !== 'minimal'
+        name: enable_click_ripple
+        key: presentation_motion_enable_click_ripple
+        label: 点击水波涟漪与按钮波纹
+        help: 点击页面任意处激起同心水波并短暂点亮周边氢轨道，同时为主要按钮增加轻水波点击反馈。
+        value: true
+      - $formkit: switch
+        if: $get(presentation_motion_enable_motion).value === true && $get(presentation_motion_preset).value !== 'minimal'
+        name: enable_card_spotlight
+        key: presentation_motion_enable_card_spotlight
+        label: 全站卡片微光边界与 3D 镜面光
+        help: 鼠标靠近全站卡片（首页、Steam、项目、归档、轻言）时点亮 1px 边界流光，并升级 3D 卡片为阻尼弹簧倾斜与斜向水光反射。
+        value: true
+      - $formkit: switch
+        if: $get(presentation_motion_enable_motion).value === true && $get(presentation_motion_preset).value !== 'minimal'
+        name: enable_magnetic_nav
+        key: presentation_motion_enable_magnetic_nav
+        label: 流体导航胶囊与轻磁吸交互
+        help: 顶部导航增加丝滑跟手的高光胶囊底槽，并为功能图标与按钮提供克制的轻磁吸与按压回弹。
+        value: true
+      - $formkit: switch
+        if: $get(presentation_motion_enable_motion).value === true && $get(presentation_motion_preset).value !== 'minimal'
+        name: enable_page_transitions
+        key: presentation_motion_enable_page_transitions
+        label: 跨页柔和过渡、滚动渐显与阅读进度条
+        help: 启用原生跨文档 MPA 平滑切换（不干扰圆形切肤）、全站卡片阶梯浮现、核心统计数字递增及文章顶部阅读进度丝带。
+        value: true
+      - $formkit: switch
+        if: $get(presentation_motion_enable_motion).value === true && $get(presentation_motion_preset).value !== 'minimal'
+        name: enable_blueprint_grid
+        key: presentation_motion_enable_blueprint_grid
+        label: 隐形坐标点阵鼠标探照灯
+        help: 平时完全隐形，仅在桌面鼠标 250px 半径内显现 48px 精密点阵（选择「氢核星图」预设时会自动开启，也可在任意预设下单独叠加）。
+        value: false
+      - $formkit: switch
+        if: $get(presentation_motion_enable_motion).value === true
+        id: presentation_motion_enable_background_particles
+        name: enable_background_particles
+        key: presentation_motion_enable_background_particles
+        label: 启用背景氢粒子
+        help: 在深浅色模式中显示三层景深点粒、水脉流场与氢轨道，桌面鼠标靠近时产生交互响应；减少动态、省流量或页面隐藏时会自动停用。
+        value: true
+      - $formkit: number
+        if: $get(presentation_motion_enable_motion).value === true && $get(presentation_motion_enable_background_particles).value === true
+        name: background_particle_desktop_count
+        key: presentation_motion_background_particle_desktop_count
+        label: 桌面粒子数量
+        help: 桌面与平板宽度下同时存在的粒子数量，建议 40–90。
+        value: 65
+        min: 12
+        max: 120
+        step: 1
+      - $formkit: number
+        if: $get(presentation_motion_enable_motion).value === true && $get(presentation_motion_enable_background_particles).value === true
+        name: background_particle_mobile_count
+        key: presentation_motion_background_particle_mobile_count
+        label: 移动端粒子数量
+        help: 720px 及以下宽度使用，建议 16–32。
+        value: 24
+        min: 8
+        max: 48
+        step: 1
+      - $formkit: number
+        if: $get(presentation_motion_enable_motion).value === true && $get(presentation_motion_enable_background_particles).value === true
+        name: background_particle_size
+        key: presentation_motion_background_particle_size
+        label: 粒子尺寸（%）
+        help: 100 为当前默认尺寸。
+        value: 100
+        min: 50
+        max: 200
+        step: 5
+      - $formkit: number
+        if: $get(presentation_motion_enable_motion).value === true && $get(presentation_motion_enable_background_particles).value === true
+        name: background_particle_opacity
+        key: presentation_motion_background_particle_opacity
+        label: 粒子可见度（%）
+        help: 同时影响点粒、轨道和鼠标牵引线透明度；100 为默认值。
+        value: 100
+        min: 30
+        max: 180
+        step: 5
+      - $formkit: switch
+        if: $get(presentation_motion_enable_motion).value === true && $get(presentation_motion_enable_background_particles).value === true
+        name: background_particle_orbits
+        key: presentation_motion_background_particle_orbits
+        label: 显示氢轨道
+        help: 关闭后只保留漂移点粒。
+        value: true
+      - $formkit: switch
+        if: $get(presentation_motion_enable_motion).value === true && $get(presentation_motion_enable_background_particles).value === true
+        id: presentation_motion_background_particle_pointer
+        name: background_particle_pointer
+        key: presentation_motion_background_particle_pointer
+        label: 启用鼠标交互
+        help: 仅在桌面精细指针设备启用氢轨道光标、推散和牵引线。
+        value: true
+      - $formkit: number
+        if: $get(presentation_motion_enable_motion).value === true && $get(presentation_motion_enable_background_particles).value === true &&
+          $get(presentation_motion_background_particle_pointer).value === true
+        name: background_particle_pointer_radius
+        key: presentation_motion_background_particle_pointer_radius
+        label: 鼠标作用半径（px）
+        value: 180
+        min: 80
+        max: 320
+        step: 10
+      - $formkit: number
+        if: $get(presentation_motion_enable_motion).value === true && $get(presentation_motion_enable_background_particles).value === true &&
+          $get(presentation_motion_background_particle_pointer).value === true
+        name: background_particle_pointer_strength
+        key: presentation_motion_background_particle_pointer_strength
+        label: 鼠标推散强度（px）
+        help: 设为 0 时保留光标环和牵引线，但不推散粒子。
+        value: 24
+        min: 0
+        max: 60
+        step: 2
+      - $formkit: switch
+        if: $get(presentation_motion_enable_motion).value === true
+        key: presentation_motion_smooth_scroll
+        name: smooth_scroll
+        label: 启用 Lenis 平滑滚动
+        help: 用于页面滚动、锚点跳转和目录定位。
+        value: true
+      - $formkit: switch
+        if: $get(presentation_motion_enable_motion).value === true
+        key: presentation_motion_enable_theme_transition
+        name: enable_theme_transition
+        label: 启用深浅色圆形扩散过渡
+        help: 点击切换深浅色时启用 View Transitions 圆形扩散动效；不支持该特性的浏览器自动降级为柔和过渡。
+        value: true
+      - $formkit: switch
+        if: $get(presentation_motion_enable_motion).value === true
+        key: presentation_motion_enable_hero_motion
+        name: enable_hero_motion
+        label: 启用 Hero 图片跟随
+        help: 控制 Hero 图片的鼠标跟随位移；入场 reveal 由全局动效控制。
+        value: true
+      - $formkit: switch
+        if: $get(presentation_motion_enable_motion).value === true
+        key: presentation_motion_enable_card_hover
+        name: enable_card_hover
+        label: 启用文章卡片 3D Hover
+        help: 作用于桌面端首页和文章列表卡片的倾斜、图片缩放等空间动画；关闭后仍保留封面信息层、遮罩、箭头和浮层质感。
+        value: true
+      - $formkit: switch
+        name: enable_lightbox
+        key: presentation_motion_enable_lightbox
+        label: 启用图片灯箱交互
+        help: 作用于文章正文、瞬间和图库图片；不依赖全局动效。
+        value: true
+    - $formkit: group
+      name: theme_toggle
+      label: 深浅色切换
+      children:
+      - $formkit: text
+        name: to_light_label
+        key: presentation_theme_toggle_to_light_label
+        label: 切换到浅色提示
+        help: 用于深浅色切换按钮的无障碍提示和移动端按钮文案。
+        value: 切换为浅色模式
+      - $formkit: text
+        name: to_dark_label
+        key: presentation_theme_toggle_to_dark_label
+        label: 切换到深色提示
+        help: 用于深浅色切换按钮的无障碍提示和移动端按钮文案。
+        value: 切换为深色模式
+  - group: navigation
+    label: 导航与交互
+    formSchema:
+    - $formkit: group
+      name: header
+      label: Header 与搜索
+      children:
+      - $formkit: radio
+        name: desktop_scroll_mode
+        key: navigation_header_desktop_scroll_mode
+        label: 桌面顶部栏滚动形态
+        help: 仅影响宽度大于 720px 的桌面端；移动端仍使用右上角胶囊菜单。
+        value: right
+        options:
+        - label: 靠右收缩（当前默认）
+          value: right
+        - label: 居中收缩
+          value: center
+        - label: 不收缩
+          value: static
+      - $formkit: switch
+        name: show_search
+        id: navigation_header_show_search
+        key: navigation_header_show_search
+        label: 显示搜索入口
+        help: 开启后 Header 显示搜索按钮；仍需安装并启用 PluginSearchWidget 才会实际出现。
+        value: true
+      - $formkit: radio
+        if: $get(navigation_header_show_search).value === true
+        key: navigation_header_search_entry_mode
+        name: search_entry_mode
+        label: 搜索入口方式
+        value: modal
+        help: 需要安装并启用 PluginSearchWidget。
+        options:
+        - label: 弹窗搜索
+          value: modal
+        - label: 页面搜索
+          value: page
+      - $formkit: switch
+        name: allow_color_switch
+        key: navigation_header_allow_color_switch
+        label: 允许访客切换深浅色
+        help: 关闭后隐藏 Header 和移动菜单中的深浅色切换入口，只使用默认配色模式。
+        value: true
+      - $formkit: text
+        name: mobile_menu_label
+        key: navigation_header_mobile_menu_label
+        label: 移动端菜单按钮提示
+        help: 用于移动端菜单按钮的 aria-label、title 和菜单内动作文案。
+        value: 菜单
+    - $formkit: group
+      name: fallback_menu
+      label: 默认导航
+      children:
+      - $formkit: array
+        name: links
+        key: navigation_fallback_menu_links
+        label: 无主菜单时的默认导航
+        help: 当 Halo 没有配置主菜单时使用；Header 和页脚都会读取这一组链接。
+        value:
+        - label: 文章
+          url: '#articles'
+        - label: 分类
+          url: '#categories'
+        - label: 关于
+          url: '#about'
+        min: 0
+        addLabel: 添加默认导航
+        itemLabels:
+        - type: text
+          label: $value.label
+        children:
+        - $formkit: text
+          name: label
+          key: navigation_fallback_menu_links_label
+          label: 名称
+          help: 默认导航项显示的文字。
+          value: ''
+        - $formkit: url
+          name: url
+          key: navigation_fallback_menu_links_url
+          label: 链接
+          help: 支持站内路径、锚点和完整 URL。
+          value: ''
+    - $formkit: group
+      name: pagination
+      label: 分页
+      children:
+      - $formkit: text
+        name: previous_label
+        key: navigation_pagination_previous_label
+        label: 上一页文案
+        help: 用于列表页、插件页等分页组件的上一页按钮。
+        value: 上一页
+      - $formkit: text
+        name: next_label
+        key: navigation_pagination_next_label
+        label: 下一页文案
+        help: 用于列表页、插件页等分页组件的下一页按钮。
+        value: 下一页
+    - $formkit: group
+      name: floating
+      label: 浮动操作
+      children:
+      - $formkit: switch
+        id: navigation_floating_show_back_to_top
+        key: navigation_floating_show_back_to_top
+        name: show_back_to_top
+        label: 显示返回顶部按钮
+        help: 开启后页面右下角显示返回顶部按钮，滚动超过阈值后出现。
+        value: true
+      - $formkit: number
+        if: $get(navigation_floating_show_back_to_top).value === true
+        key: navigation_floating_back_to_top_threshold
+        name: back_to_top_threshold
+        label: 返回顶部显示阈值
+        help: 页面向下滚动超过该像素值后显示返回顶部按钮。
+        value: 100
+        min: 0
+        max: 800
+        step: 10
+      - $formkit: switch
+        id: navigation_floating_fab_enabled
+        key: navigation_floating_fab_enabled
+        name: fab_enabled
+        label: 启用快捷操作按钮
+        help: 开启后可在右下角展示一组自定义快捷操作；没有配置快捷项时不会显示展开按钮。
+        value: true
+      - $formkit: text
+        if: $get(navigation_floating_fab_enabled).value === true
+        key: navigation_floating_fab_label
+        name: fab_label
+        label: 快捷操作提示
+        help: 用于快捷操作展开按钮的无障碍提示和悬停标题。
+        value: 快捷操作
+      - $formkit: array
+        if: $get(navigation_floating_fab_enabled).value === true
+        key: navigation_floating_fab_items
+        name: fab_items
+        label: 全局默认快捷项
+        help: 所有页面默认使用的快捷项；页面快捷配置命中时会优先使用页面配置。
+        value: []
+        min: 0
+        max: 5
+        addLabel: 添加快捷项
+        itemLabels:
+        - type: text
+          label: $value.label
+        - type: text
+          label: $value.type
+        children:
+        - $formkit: iconify
+          name: icon
+          key: navigation_floating_fab_items_icon
+          label: 图标
+          help: 快捷按钮内显示的 Iconify SVG 图标，必填。
+          format: svg
+          value-only: true
+          validation: required
+        - $formkit: text
+          name: label
+          key: navigation_floating_fab_items_label
+          label: 提示文字
+          help: 用于按钮 aria-label 和悬停标题，建议写清动作结果。
+          value: ''
+        - $formkit: select
+          name: type
+          key: navigation_floating_fab_items_type
+          label: 动作类型
+          help: 选择点击后的行为：跳转链接、主题内置动作，或调用全局自定义函数。
+          value: link
+          options:
+          - label: 跳转链接
+            value: link
+          - label: 主题内置动作
+            value: builtin
+          - label: 自定义函数
+            value: custom
+        - $formkit: url
+          if: $value.type === undefined || $value.type === '' || $value.type === 'link'
+          name: url
+          key: navigation_floating_fab_items_url
+          label: 链接地址
+          help: 动作类型为跳转链接时必填，支持站内路径和完整 URL。
+          value: ''
+          validation: required
+        - $formkit: switch
+          if: $value.type === undefined || $value.type === '' || $value.type === 'link'
+          name: new_tab
+          key: navigation_floating_fab_items_new_tab
+          label: 新标签打开
+          help: 仅跳转链接生效，开启后在新浏览器标签页打开。
+          value: true
+        - $formkit: select
+          if: $value.type === 'builtin'
+          name: builtin_action
+          key: navigation_floating_fab_items_builtin_action
+          label: 内置动作
+          help: 选择主题已经实现的动作，部分会员相关动作需要对应插件或登录状态支持。
+          value: search
+          options:
+          - label: 打开搜索
+            value: search
+          - label: 切换深浅色
+            value: theme-toggle
+          - label: 返回顶部
+            value: back-to-top
+          - label: 复制当前链接
+            value: copy-current-url
+          - label: 会员签到
+            value: member-sign-in
+          - label: 文章收藏
+            value: member-favorite
+          - label: 打印页面
+            value: print
+          - label: 打开移动菜单
+            value: open-menu
+          - label: 滚动到评论区
+            value: scroll-comment
+        - $el: div
+          if: $value.builtin_action === 'member-sign-in' || $value.builtin_action === 'member-favorite'
+          attrs:
+            class: text-sm
+            style: |
+              display: inline-block;
+              margin-top: 0.5rem;
+              padding: 0.5rem 0.75rem;
+              background: #fffbeb;
+              border-radius: 0.375rem;
+              border: 1px solid #fcd34d;
+          children:
+          - $el: span
+            attrs:
+              style: 'color: #92400e;'
+            children: '⚠️ 需要安装 '
+          - $el: a
+            attrs:
+              href: https://www.halo.run/store/apps/app-o4dfebmk
+              target: _blank
+              style: |
+                color: #00a8ff;
+            children: 【会员插件】
+        - $formkit: text
+          if: $value.type === 'custom'
+          name: custom_handler
+          key: navigation_floating_fab_items_custom_handler
+          label: 自定义函数名
+          help: 动作类型为自定义函数时必填，前台会从 window 上查找同名函数并调用。
+          value: ''
+          validation: required
+        - $formkit: code
+          if: $value.type === 'custom'
+          name: payload
+          key: navigation_floating_fab_items_custom_payload
+          label: 自定义函数参数
+          help: 传给自定义函数的 JSON 字符串，必须是合法 JSON。
+          language: json
+          value: ''
+          validation: required
+      - $formkit: array
+        if: $get(navigation_floating_fab_enabled).value === true
+        key: navigation_floating_fab_profiles
+        name: fab_profiles
+        label: 页面快捷配置
+        help: 为特定模板或链接单独指定快捷项；命中后会覆盖全局默认快捷项。
+        value: []
+        min: 0
+        max: 10
+        addLabel: 添加页面配置
+        itemLabels:
+        - type: text
+          label: $value.label
+        children:
+        - $formkit: text
+          name: label
+          key: navigation_floating_fab_profiles_label
+          label: 配置名称
+          help: 仅用于后台识别这组页面快捷配置，不会在前台展示。
+          value: ''
+        - $formkit: select
+          name: match_type
+          key: navigation_floating_fab_profiles_match_type
+          label: 匹配方式
+          help: 选择这组快捷项应用到所有页面、某个模板 ID，还是某个永久链接。
+          value: template
+          options:
+          - label: 所有页面
+            value: all
+          - label: 模板 ID
+            value: template
+          - label: 永久链接
+            value: permalink
+        - $formkit: text
+          if: $value.match_type !== 'all'
+          name: match_value
+          key: navigation_floating_fab_profiles_match_value
+          label: 匹配值
+          help: 模板 ID 可填 post、page、archives 等；永久链接可填 /photos 或完整链接。
+          value: ''
+          validation: required
+        - $formkit: array
+          name: items
+          key: navigation_floating_fab_profiles_items
+          label: 快捷项
+          help: 当前页面配置命中时展示的快捷项，最多 5 个。
+          value: []
+          min: 0
+          max: 5
+          addLabel: 添加快捷项
+          itemLabels:
+          - type: text
+            label: $value.label
+          - type: text
+            label: $value.type
+          children:
+          - $formkit: iconify
+            name: icon
+            key: navigation_floating_fab_profiles_items_icon
+            label: 图标
+            help: 快捷按钮内显示的 Iconify SVG 图标，必填。
+            format: svg
+            value-only: true
+            validation: required
+          - $formkit: text
+            name: label
+            key: navigation_floating_fab_profiles_items_label
+            label: 提示文字
+            help: 用于按钮 aria-label 和悬停标题，建议写清动作结果。
+            value: ''
+          - $formkit: select
+            name: type
+            key: navigation_floating_fab_profiles_items_type
+            label: 动作类型
+            help: 选择点击后的行为：跳转链接、主题内置动作，或调用全局自定义函数。
+            value: link
+            options:
+            - label: 跳转链接
+              value: link
+            - label: 主题内置动作
+              value: builtin
+            - label: 自定义函数
+              value: custom
+          - $formkit: url
+            if: $value.type === undefined || $value.type === '' || $value.type === 'link'
+            name: url
+            key: navigation_floating_fab_profiles_items_url
+            label: 链接地址
+            help: 动作类型为跳转链接时必填，支持站内路径和完整 URL。
+            value: ''
+            validation: required
+          - $formkit: switch
+            if: $value.type === undefined || $value.type === '' || $value.type === 'link'
+            name: new_tab
+            key: navigation_floating_fab_profiles_items_new_tab
+            label: 新标签打开
+            help: 仅跳转链接生效，开启后在新浏览器标签页打开。
+            value: true
+          - $formkit: select
+            if: $value.type === 'builtin'
+            name: builtin_action
+            key: navigation_floating_fab_profiles_items_builtin_action
+            label: 内置动作
+            help: 选择主题已经实现的动作，部分会员相关动作需要对应插件或登录状态支持。
+            value: search
+            options:
+            - label: 打开搜索
+              value: search
+            - label: 切换深浅色
+              value: theme-toggle
+            - label: 返回顶部
+              value: back-to-top
+            - label: 复制当前链接
+              value: copy-current-url
+            - label: 会员签到
+              value: member-sign-in
+            - label: 文章收藏
+              value: member-favorite
+            - label: 打印页面
+              value: print
+            - label: 打开移动菜单
+              value: open-menu
+            - label: 滚动到评论区
+              value: scroll-comment
+          - $el: div
+            if: $value.builtin_action === 'member-sign-in' || $value.builtin_action === 'member-favorite'
+            attrs:
+              class: text-sm
+              style: |
+                display: inline-block;
+                margin-top: 0.5rem;
+                padding: 0.5rem 0.75rem;
+                background: #fffbeb;
+                border-radius: 0.375rem;
+                border: 1px solid #fcd34d;
+            children:
+            - $el: span
+              attrs:
+                style: 'color: #92400e;'
+              children: '⚠️ 需要安装 '
+            - $el: a
+              attrs:
+                href: https://www.halo.run/store/apps/app-o4dfebmk
+                target: _blank
+                style: |
+                  color: #00a8ff;
+              children: 【会员插件】
+          - $formkit: text
+            if: $value.type === 'custom'
+            name: custom_handler
+            key: navigation_floating_fab_profiles_items_custom_handler
+            label: 自定义函数名
+            help: 动作类型为自定义函数时必填，前台会从 window 上查找同名函数并调用。
+            value: ''
+            validation: required
+          - $formkit: code
+            if: $value.type === 'custom'
+            name: payload
+            key: navigation_floating_fab_profiles_items_custom_payload
+            label: 自定义函数参数
+            help: 传给自定义函数的 JSON 字符串，必须是合法 JSON。
+            language: json
+            value: ''
+            validation: required
+  - group: home
+    label: 首页编排
+    formSchema:
+    - $formkit: group
+      name: poster
+      label: 首页顶部贴纸与技术栈墙
+      children:
+      - $formkit: switch
+        id: home_poster_enabled
+        key: home_poster_enabled
+        name: enabled
+        label: 显示首页顶部贴纸
+        help: 开启后贴纸位于氢视窗左侧；关闭后氢视窗恢复占满首屏媒体区域。
+        value: true
+      - $formkit: text
+        if: $get(home_poster_enabled).value === true
+        key: home_poster_eyebrow
+        name: eyebrow
+        label: 顶部眉标
+        help: 显示在贴纸卡片标题上方的小号眉标，留空则隐藏。
+        value: Hydro / Index
+      - $formkit: text
+        if: $get(home_poster_enabled).value === true
+        name: title
+        key: home_poster_title
+        label: 贴纸标题
+        help: 留空时使用站点标题。
+        value: ''
+      - $formkit: textarea
+        if: $get(home_poster_enabled).value === true
+        name: description
+        key: home_poster_description
+        label: 贴纸描述
+        help: 留空时使用站点副标题；支持站长可信 HTML 和 data-hydro-hitokoto 声明式嵌入，建议控制在两行以内。
+        value: ''
+      - $formkit: text
+        if: $get(home_poster_enabled).value === true
+        name: primary_label
+        key: home_poster_primary_label
+        label: 主入口文字
+        value: 必看
+      - $formkit: url
+        if: $get(home_poster_enabled).value === true
+        name: primary_url
+        key: home_poster_primary_url
+        label: 主入口链接
+        value: '#articles'
+      - $formkit: text
+        if: $get(home_poster_enabled).value === true
+        name: secondary_label
+        key: home_poster_secondary_label
+        label: 次入口文字
+        value: 分类
+      - $formkit: url
+        if: $get(home_poster_enabled).value === true
+        name: secondary_url
+        key: home_poster_secondary_url
+        label: 次入口链接
+        value: '#categories'
+      - $formkit: radio
+        if: $get(home_poster_enabled).value === true
+        key: home_poster_marquee_speed
+        name: marquee_speed
+        label: 技术栈墙滚动节奏
+        help: 控制右侧三列交错滚动玻璃图标墙的滚动速度（鼠标悬停单列自动暂停）。
+        value: normal
+        options:
+        - label: 舒缓
+          value: slow
+        - label: 适中（推荐）
+          value: normal
+        - label: 轻快
+          value: fast
+      - $formkit: toggle
+        if: $get(home_poster_enabled).value === true
+        id: home_poster_catalog_mode
+        name: catalog_mode
+        key: home_poster_catalog_mode
+        label: 标签来源
+        help: 内置标签库提供 106 个带本地图标和官网链接的常见标签；选择自定义后可组合自己的个人标签。
+        render-type: text
+        gap: 8
+        value: builtin
+        options:
+        - label: 内置广覆盖标签库
+          value: builtin
+          render: 内置标签库
+        - label: 自定义个人标签
+          value: custom
+          render: 自定义标签
+      - $formkit: select
+        if: $get(home_poster_enabled).value === true && $get(home_poster_catalog_mode).value === 'builtin'
+        name: catalog_items
+        key: home_poster_catalog_items
+        label: 内置标签
+        help: 使用 Halo 原生平铺选项；可搜索“技术栈、应用、网站、游戏、工具”筛选类别，也可直接搜索名称。选中后仅显示简短名称。
+        placeholder: 搜索类别或名称并添加
+        multiple: true
+        searchable: true
+        clearable: true
+        maxCount: 111
+        value:
+        - Halo
+        - Spring Boot
+        - React
+        - VS Code
+        - GitHub
+        - Steam
+        - Git
+        - Java
+        - Python
+        - TypeScript
+        - IntelliJ IDEA
+        - 哔哩哔哩
+        - VALORANT
+        - Kubernetes
+        options:
+        - label: Halo
+          value: Halo
+          icon: /themes/halo-theme-hydro-minim/assets/icons/tech/halo.svg
+          description: 技术栈 · 博客与内容管理
+        - label: Spring Boot
+          value: Spring Boot
+          icon: /themes/halo-theme-hydro-minim/assets/icons/tech/springboot.svg
+          description: 技术栈 · Java 应用框架
+        - label: JavaScript
+          value: JavaScript
+          icon: /themes/halo-theme-hydro-minim/assets/icons/tech/javascript.svg
+          description: 技术栈 · Web 语言
+        - label: React
+          value: React
+          icon: /themes/halo-theme-hydro-minim/assets/icons/tech/react.svg
+          description: 技术栈 · 前端框架
+        - label: Node.js
+          value: Node.js
+          icon: /themes/halo-theme-hydro-minim/assets/icons/tech/nodedotjs.svg
+          description: 技术栈 · JavaScript 运行时
+        - label: Go
+          value: Go
+          icon: /themes/halo-theme-hydro-minim/assets/icons/tech/go.svg
+          description: 技术栈 · 编程语言
+        - label: Docker
+          value: Docker
+          icon: /themes/halo-theme-hydro-minim/assets/icons/tech/docker.svg
+          description: 技术栈 · 容器
+        - label: Thymeleaf
+          value: Thymeleaf
+          icon: /themes/halo-theme-hydro-minim/assets/icons/tech/thymeleaf.svg
+          description: 技术栈 · Java 模板引擎
+        - label: CSS
+          value: CSS
+          icon: /themes/halo-theme-hydro-minim/assets/icons/tech/css.svg
+          description: 技术栈 · Web 样式语言
+        - label: Java
+          value: Java
+          icon: /themes/halo-theme-hydro-minim/assets/icons/tech/openjdk.svg
+          description: 技术栈 · OpenJDK
+        - label: Python
+          value: Python
+          icon: /themes/halo-theme-hydro-minim/assets/icons/tech/python.svg
+          description: 技术栈 · 编程语言
+        - label: TypeScript
+          value: TypeScript
+          icon: /themes/halo-theme-hydro-minim/assets/icons/tech/typescript.svg
+          description: 技术栈 · Web 语言
+        - label: Vue.js
+          value: Vue.js
+          icon: /themes/halo-theme-hydro-minim/assets/icons/tech/vuedotjs.svg
+          description: 技术栈 · 前端框架
+        - label: Rust
+          value: Rust
+          icon: /themes/halo-theme-hydro-minim/assets/icons/tech/rust.svg
+          description: 技术栈 · 编程语言
+        - label: PostgreSQL
+          value: PostgreSQL
+          icon: /themes/halo-theme-hydro-minim/assets/icons/tech/postgresql.svg
+          description: 技术栈 · 数据库
+        - label: Redis
+          value: Redis
+          icon: /themes/halo-theme-hydro-minim/assets/icons/tech/redis.svg
+          description: 技术栈 · 数据库与缓存
+        - label: GSAP
+          value: GSAP
+          icon: /themes/halo-theme-hydro-minim/assets/icons/tech/gsap.svg
+          description: 技术栈 · Web 动画
+        - label: Vite
+          value: Vite
+          icon: /themes/halo-theme-hydro-minim/assets/icons/tech/vite.svg
+          description: 技术栈 · 前端构建工具
+        - label: C#
+          value: C#
+          icon: /themes/halo-theme-hydro-minim/assets/icons/tech/csharp.svg
+          description: 技术栈 · 编程语言
+        - label: Kotlin
+          value: Kotlin
+          icon: /themes/halo-theme-hydro-minim/assets/icons/tech/kotlin.svg
+          description: 技术栈 · JVM 编程语言
+        - label: .NET
+          value: .NET
+          icon: /themes/halo-theme-hydro-minim/assets/icons/tech/dotnet.svg
+          description: 技术栈 · 应用平台
+        - label: PHP
+          value: PHP
+          icon: /themes/halo-theme-hydro-minim/assets/icons/tech/php.svg
+          description: 技术栈 · Web 语言
+        - label: Laravel
+          value: Laravel
+          icon: /themes/halo-theme-hydro-minim/assets/icons/tech/laravel.svg
+          description: 技术栈 · PHP 应用框架
+        - label: Next.js
+          value: Next.js
+          icon: /themes/halo-theme-hydro-minim/assets/icons/tech/nextdotjs.svg
+          description: 技术栈 · React 全栈框架
+        - label: Nuxt
+          value: Nuxt
+          icon: /themes/halo-theme-hydro-minim/assets/icons/tech/nuxt.svg
+          description: 技术栈 · Vue 全栈框架
+        - label: Svelte
+          value: Svelte
+          icon: /themes/halo-theme-hydro-minim/assets/icons/tech/svelte.svg
+          description: 技术栈 · 前端框架
+        - label: Angular
+          value: Angular
+          icon: /themes/halo-theme-hydro-minim/assets/icons/tech/angular.svg
+          description: 技术栈 · 前端框架
+        - label: Tailwind CSS
+          value: Tailwind CSS
+          icon: /themes/halo-theme-hydro-minim/assets/icons/tech/tailwindcss.svg
+          description: 技术栈 · 原子化 CSS
+        - label: MySQL
+          value: MySQL
+          icon: /themes/halo-theme-hydro-minim/assets/icons/tech/mysql.svg
+          description: 技术栈 · 关系型数据库
+        - label: MongoDB
+          value: MongoDB
+          icon: /themes/halo-theme-hydro-minim/assets/icons/tech/mongodb.svg
+          description: 技术栈 · 文档数据库
+        - label: Elasticsearch
+          value: Elasticsearch
+          icon: /themes/halo-theme-hydro-minim/assets/icons/tech/elasticsearch.svg
+          description: 技术栈 · 搜索与分析
+        - label: RabbitMQ
+          value: RabbitMQ
+          icon: /themes/halo-theme-hydro-minim/assets/icons/tech/rabbitmq.svg
+          description: 技术栈 · 消息队列
+        - label: Apache Kafka
+          value: Apache Kafka
+          icon: /themes/halo-theme-hydro-minim/assets/icons/tech/apachekafka.svg
+          description: 技术栈 · 事件流平台
+        - label: GraphQL
+          value: GraphQL
+          icon: /themes/halo-theme-hydro-minim/assets/icons/tech/graphql.svg
+          description: 技术栈 · API 查询语言
+        - label: FastAPI
+          value: FastAPI
+          icon: /themes/halo-theme-hydro-minim/assets/icons/tech/fastapi.svg
+          description: 技术栈 · Python API 框架
+        - label: Django
+          value: Django
+          icon: /themes/halo-theme-hydro-minim/assets/icons/tech/django.svg
+          description: 技术栈 · Python Web 框架
+        - label: VS Code
+          value: VS Code
+          icon: /themes/halo-theme-hydro-minim/assets/icons/tech/visualstudiocode.svg
+          description: 应用 · 代码编辑器
+        - label: Android Studio
+          value: Android Studio
+          icon: /themes/halo-theme-hydro-minim/assets/icons/tech/androidstudio.svg
+          description: 应用 · Android 开发
+        - label: Notion
+          value: Notion
+          icon: /themes/halo-theme-hydro-minim/assets/icons/tech/notion.svg
+          description: 应用 · 笔记与协作
+        - label: Blender
+          value: Blender
+          icon: /themes/halo-theme-hydro-minim/assets/icons/tech/blender.svg
+          description: 应用 · 三维创作
+        - label: Insomnia
+          value: Insomnia
+          icon: /themes/halo-theme-hydro-minim/assets/icons/tech/insomnia.svg
+          description: 应用 · API 调试
+        - label: IntelliJ IDEA
+          value: IntelliJ IDEA
+          icon: /themes/halo-theme-hydro-minim/assets/icons/tech/intellijidea.svg
+          description: 应用 · Java IDE
+        - label: Obsidian
+          value: Obsidian
+          icon: /themes/halo-theme-hydro-minim/assets/icons/tech/obsidian.svg
+          description: 应用 · 本地知识库
+        - label: Figma
+          value: Figma
+          icon: /themes/halo-theme-hydro-minim/assets/icons/tech/figma.svg
+          description: 应用 · 界面设计
+        - label: Postman
+          value: Postman
+          icon: /themes/halo-theme-hydro-minim/assets/icons/tech/postman.svg
+          description: 应用 · API 调试
+        - label: Termius
+          value: Termius
+          icon: /themes/halo-theme-hydro-minim/assets/icons/tech/termius.svg
+          description: 应用 · SSH 客户端
+        - label: Discord
+          value: Discord
+          icon: /themes/halo-theme-hydro-minim/assets/icons/tech/discord.svg
+          description: 应用 · 社区与语音
+        - label: Spotify
+          value: Spotify
+          icon: /themes/halo-theme-hydro-minim/assets/icons/tech/spotify.svg
+          description: 应用 · 音乐与播客
+        - label: Telegram
+          value: Telegram
+          icon: /themes/halo-theme-hydro-minim/assets/icons/tech/telegram.svg
+          description: 应用 · 即时通讯
+        - label: PyCharm
+          value: PyCharm
+          icon: /themes/halo-theme-hydro-minim/assets/icons/tech/pycharm.svg
+          description: 应用 · Python IDE
+        - label: WebStorm
+          value: WebStorm
+          icon: /themes/halo-theme-hydro-minim/assets/icons/tech/webstorm.svg
+          description: 应用 · JavaScript IDE
+        - label: Unity
+          value: Unity
+          icon: /themes/halo-theme-hydro-minim/assets/icons/tech/unity.svg
+          description: 应用 · 实时内容创作
+        - label: VLC
+          value: VLC
+          icon: /themes/halo-theme-hydro-minim/assets/icons/tech/vlcmediaplayer.svg
+          description: 应用 · 媒体播放器
+        - label: DaVinci Resolve
+          value: DaVinci Resolve
+          icon: /themes/halo-theme-hydro-minim/assets/icons/tech/davinciresolve.svg
+          description: 应用 · 视频与调色
+        - label: GitHub
+          value: GitHub
+          icon: /themes/halo-theme-hydro-minim/assets/icons/tech/github.svg
+          description: 网站 · 代码托管
+        - label: MDN
+          value: MDN
+          icon: /themes/halo-theme-hydro-minim/assets/icons/tech/mdnwebdocs.svg
+          description: 网站 · Web 开发文档
+        - label: YouTube
+          value: YouTube
+          icon: /themes/halo-theme-hydro-minim/assets/icons/tech/youtube.svg
+          description: 网站 · 视频与学习
+        - label: 知乎
+          value: 知乎
+          icon: /themes/halo-theme-hydro-minim/assets/icons/tech/zhihu.svg
+          description: 网站 · 中文问答社区
+        - label: X
+          value: X
+          icon: /themes/halo-theme-hydro-minim/assets/icons/tech/x.svg
+          description: 网站 · 社交网络
+        - label: Stack Overflow
+          value: Stack Overflow
+          icon: /themes/halo-theme-hydro-minim/assets/icons/tech/stackoverflow.svg
+          description: 网站 · 开发者问答
+        - label: 哔哩哔哩
+          value: 哔哩哔哩
+          icon: /themes/halo-theme-hydro-minim/assets/icons/tech/bilibili.svg
+          description: 网站 · 视频与创作
+        - label: Reddit
+          value: Reddit
+          icon: /themes/halo-theme-hydro-minim/assets/icons/tech/reddit.svg
+          description: 网站 · 社区讨论
+        - label: 掘金
+          value: 掘金
+          icon: /themes/halo-theme-hydro-minim/assets/icons/tech/juejin.svg
+          description: 网站 · 中文开发者社区
+        - label: ChatGPT
+          value: ChatGPT
+          icon: /themes/halo-theme-hydro-minim/assets/icons/tech/openai.svg
+          description: 网站 · AI 助手
+        - label: Claude
+          value: Claude
+          icon: /themes/halo-theme-hydro-minim/assets/icons/tech/claude.svg
+          description: 网站 · AI 编程与写作助手
+        - label: Gemini
+          value: Gemini
+          icon: /themes/halo-theme-hydro-minim/assets/icons/tech/gemini.svg
+          description: 网站 · Google AI 模型
+        - label: DeepSeek
+          value: DeepSeek
+          icon: /themes/halo-theme-hydro-minim/assets/icons/tech/deepseek.svg
+          description: 网站 · 开源大模型
+        - label: Cursor
+          value: Cursor
+          icon: /themes/halo-theme-hydro-minim/assets/icons/tech/cursor.svg
+          description: 应用 · AI 代码编辑器
+        - label: Ollama
+          value: Ollama
+          icon: /themes/halo-theme-hydro-minim/assets/icons/tech/ollama.svg
+          description: 工具 · 本地大模型运行
+        - label: GitLab
+          value: GitLab
+          icon: /themes/halo-theme-hydro-minim/assets/icons/tech/gitlab.svg
+          description: 网站 · 代码托管与协作
+        - label: Gitee
+          value: Gitee
+          icon: /themes/halo-theme-hydro-minim/assets/icons/tech/gitee.svg
+          description: 网站 · 中文代码托管
+        - label: LeetCode
+          value: LeetCode
+          icon: /themes/halo-theme-hydro-minim/assets/icons/tech/leetcode.svg
+          description: 网站 · 算法练习
+        - label: Hacker News
+          value: Hacker News
+          icon: /themes/halo-theme-hydro-minim/assets/icons/tech/ycombinator.svg
+          description: 网站 · 科技资讯社区
+        - label: Medium
+          value: Medium
+          icon: /themes/halo-theme-hydro-minim/assets/icons/tech/medium.svg
+          description: 网站 · 长文与出版
+        - label: DEV Community
+          value: DEV Community
+          icon: /themes/halo-theme-hydro-minim/assets/icons/tech/devdotto.svg
+          description: 网站 · 开发者社区
+        - label: Wikipedia
+          value: Wikipedia
+          icon: /themes/halo-theme-hydro-minim/assets/icons/tech/wikipedia.svg
+          description: 网站 · 自由百科
+        - label: Hugging Face
+          value: Hugging Face
+          icon: /themes/halo-theme-hydro-minim/assets/icons/tech/huggingface.svg
+          description: 网站 · AI 模型与数据集
+        - label: Steam
+          value: Steam
+          icon: /themes/halo-theme-hydro-minim/assets/icons/tech/steam.svg
+          description: 游戏 · PC 游戏平台
+        - label: 英雄联盟
+          value: 英雄联盟
+          icon: /themes/halo-theme-hydro-minim/assets/icons/tech/leagueoflegends.svg
+          description: 游戏 · MOBA
+        - label: PlayStation
+          value: PlayStation
+          icon: /themes/halo-theme-hydro-minim/assets/icons/tech/playstation.svg
+          description: 游戏 · 主机平台
+        - label: Nintendo
+          value: Nintendo
+          icon: /themes/halo-theme-hydro-minim/assets/icons/tech/nintendoswitch.svg
+          description: 游戏 · 主机平台
+        - label: Epic Games
+          value: Epic Games
+          icon: /themes/halo-theme-hydro-minim/assets/icons/tech/epicgames.svg
+          description: 游戏 · PC 游戏平台
+        - label: VALORANT
+          value: VALORANT
+          icon: /themes/halo-theme-hydro-minim/assets/icons/tech/valorant.svg
+          description: 游戏 · 战术射击
+        - label: Xbox
+          value: Xbox
+          icon: /themes/halo-theme-hydro-minim/assets/icons/tech/xbox.svg
+          description: 游戏 · 主机平台
+        - label: Minecraft
+          value: Minecraft
+          icon: /themes/halo-theme-hydro-minim/assets/icons/tech/minecraft.svg
+          description: 游戏 · 沙盒游戏
+        - label: Dota 2
+          value: Dota 2
+          icon: /themes/halo-theme-hydro-minim/assets/icons/tech/dota2.svg
+          description: 游戏 · MOBA
+        - label: Fortnite
+          value: Fortnite
+          icon: /themes/halo-theme-hydro-minim/assets/icons/tech/fortnite.svg
+          description: 游戏 · 生存射击
+        - label: PUBG
+          value: PUBG
+          icon: /themes/halo-theme-hydro-minim/assets/icons/tech/pubg.svg
+          description: 游戏 · 战术竞技
+        - label: Roblox
+          value: Roblox
+          icon: /themes/halo-theme-hydro-minim/assets/icons/tech/roblox.svg
+          description: 游戏 · 创作平台
+        - label: EA
+          value: EA
+          icon: /themes/halo-theme-hydro-minim/assets/icons/tech/ea.svg
+          description: 游戏 · 发行与平台
+        - label: Ubisoft
+          value: Ubisoft
+          icon: /themes/halo-theme-hydro-minim/assets/icons/tech/ubisoft.svg
+          description: 游戏 · 发行与平台
+        - label: Rockstar Games
+          value: Rockstar Games
+          icon: /themes/halo-theme-hydro-minim/assets/icons/tech/rockstargames.svg
+          description: 游戏 · 发行与平台
+        - label: Riot Games
+          value: Riot Games
+          icon: /themes/halo-theme-hydro-minim/assets/icons/tech/riotgames.svg
+          description: 游戏 · 发行与竞技
+        - label: Git
+          value: Git
+          icon: /themes/halo-theme-hydro-minim/assets/icons/tech/git.svg
+          description: 工具 · 版本控制
+        - label: Cloudflare
+          value: Cloudflare
+          icon: /themes/halo-theme-hydro-minim/assets/icons/tech/cloudflare.svg
+          description: 工具 · 网络与安全
+        - label: Nginx
+          value: Nginx
+          icon: /themes/halo-theme-hydro-minim/assets/icons/tech/nginx.svg
+          description: 工具 · Web 服务器
+        - label: Bash
+          value: Bash
+          icon: /themes/halo-theme-hydro-minim/assets/icons/tech/gnubash.svg
+          description: 工具 · 命令行
+        - label: Chrome
+          value: Chrome
+          icon: /themes/halo-theme-hydro-minim/assets/icons/tech/googlechrome.svg
+          description: 工具 · 浏览器
+        - label: Kubernetes
+          value: Kubernetes
+          icon: /themes/halo-theme-hydro-minim/assets/icons/tech/kubernetes.svg
+          description: 工具 · 容器编排
+        - label: Vercel
+          value: Vercel
+          icon: /themes/halo-theme-hydro-minim/assets/icons/tech/vercel.svg
+          description: 工具 · 前端部署
+        - label: Linux
+          value: Linux
+          icon: /themes/halo-theme-hydro-minim/assets/icons/tech/linux.svg
+          description: 工具 · 操作系统
+        - label: PowerShell
+          value: PowerShell
+          icon: /themes/halo-theme-hydro-minim/assets/icons/tech/powershell.svg
+          description: 工具 · 命令行
+        - label: Firefox
+          value: Firefox
+          icon: /themes/halo-theme-hydro-minim/assets/icons/tech/firefoxbrowser.svg
+          description: 工具 · 浏览器
+        - label: npm
+          value: npm
+          icon: /themes/halo-theme-hydro-minim/assets/icons/tech/npm.svg
+          description: 工具 · JavaScript 包管理
+        - label: pnpm
+          value: pnpm
+          icon: /themes/halo-theme-hydro-minim/assets/icons/tech/pnpm.svg
+          description: 工具 · JavaScript 包管理
+        - label: Yarn
+          value: Yarn
+          icon: /themes/halo-theme-hydro-minim/assets/icons/tech/yarn.svg
+          description: 工具 · JavaScript 包管理
+        - label: Apache Maven
+          value: Apache Maven
+          icon: /themes/halo-theme-hydro-minim/assets/icons/tech/apachemaven.svg
+          description: 工具 · Java 构建
+        - label: Gradle
+          value: Gradle
+          icon: /themes/halo-theme-hydro-minim/assets/icons/tech/gradle.svg
+          description: 工具 · 自动化构建
+        - label: Jenkins
+          value: Jenkins
+          icon: /themes/halo-theme-hydro-minim/assets/icons/tech/jenkins.svg
+          description: 工具 · 持续集成
+        - label: Terraform
+          value: Terraform
+          icon: /themes/halo-theme-hydro-minim/assets/icons/tech/terraform.svg
+          description: 工具 · 基础设施即代码
+        - label: Grafana
+          value: Grafana
+          icon: /themes/halo-theme-hydro-minim/assets/icons/tech/grafana.svg
+          description: 工具 · 可观测性
+      - $formkit: switch
+        if: $get(home_poster_enabled).value === true && $get(home_poster_catalog_mode).value === 'builtin'
+        id: home_poster_catalog_random
+        name: catalog_random
+        key: home_poster_catalog_random
+        label: 随机展示标签
+        help: 每次载入从已选标签中无重复抽取并重新打乱两列顺序；关闭后严格按上方排序展示。
+        value: false
+      - $formkit: number
+        if: $get(home_poster_enabled).value === true && $get(home_poster_catalog_mode).value === 'builtin' && $get(home_poster_catalog_random).value
+          === true
+        name: catalog_random_size
+        key: home_poster_catalog_random_size
+        label: 每次随机展示数量
+        help: 仅当已选标签多于该数量时抽取；三列会尽量保持均衡。
+        value: 21
+        min: 6
+        max: 36
+        step: 1
+      - $formkit: array
+        if: $get(home_poster_enabled).value === true && $get(home_poster_catalog_mode).value === 'custom'
+        name: items
+        key: home_poster_items
+        label: 自定义个人标签
+        help: 可选择类别、名称和 Iconify 图标，也可上传图片覆盖图标；链接为空时贴纸保持为不可点击的装饰卡片。
+        min: 0
+        max: 60
+        addLabel: 添加个人标签
+        itemLabels:
+        - type: text
+          label: $value.label
+        - type: text
+          label: $value.category
+        value: []
+        children:
+        - $formkit: toggle
+          name: category
+          key: home_poster_items_category
+          label: 类别
+          render-type: text
+          gap: 8
+          value: 技术栈
+          options:
+          - label: 技术栈
+            value: 技术栈
+            render: 技术栈
+          - label: 应用
+            value: 应用
+            render: 应用
+          - label: 网站
+            value: 网站
+            render: 网站
+          - label: 游戏
+            value: 游戏
+            render: 游戏
+          - label: 工具
+            value: 工具
+            render: 工具
+          - label: 自定义
+            value: 自定义
+            render: 自定义
+        - $formkit: text
+          name: label
+          key: home_poster_items_label
+          label: 名称
+          value: ''
+          validation: required
+        - $formkit: iconify
+          name: icon
+          key: home_poster_items_icon
+          label: 图标（可选）
+          help: 从 Iconify 图标库搜索并选择 SVG；升级前保存的主题内置图标值仍会继续显示。
+          format: svg
+          value-only: true
+          value: ''
+        - $formkit: attachment
+          name: image
+          key: home_poster_items_image
+          label: 贴纸图片
+          accepts:
+          - image/*
+          width: 160px
+          aspectRatio: 1/1
+          value: ''
+        - $formkit: url
+          name: url
+          key: home_poster_items_url
+          label: 跳转链接
+          value: ''
+        - $formkit: switch
+          name: new_tab
+          key: home_poster_items_new_tab
+          label: 新标签页打开
+          help: 仅填写跳转链接时生效。
+          value: true
+    - $formkit: group
+      name: greeting
+      label: 首页问候语
+      children:
+      - $formkit: switch
+        id: home_greeting_enabled
+        key: home_greeting_enabled
+        name: enabled
+        label: 显示首页问候语
+        help: 每个浏览器标签页会话只显示一次，复用主题顶部胶囊提示。
+        value: true
+      - $formkit: text
+        if: $get(home_greeting_enabled).value === true
+        name: fallback_message
+        key: home_greeting_fallback_message
+        label: 无匹配时问候语
+        value: 欢迎回来
+      - $formkit: array
+        if: $get(home_greeting_enabled).value === true
+        name: items
+        key: home_greeting_items
+        label: 分时问候
+        help: 时间采用访客本地时间和左闭右开区间；重叠时使用列表中第一条。
+        min: 0
+        max: 12
+        addLabel: 添加时间段
+        itemLabels:
+        - type: text
+          label: $value.message
+        value:
+        - message: 夜深了，欢迎回来。
+          start_hour: 0
+          end_hour: 6
+        - message: 早上好，今天也轻一点。
+          start_hour: 6
+          end_hour: 12
+        - message: 中午好，记得好好休息。
+          start_hour: 12
+          end_hour: 14
+        - message: 下午好，欢迎来逛逛。
+          start_hour: 14
+          end_hour: 18
+        - message: 晚上好，愿你读得从容。
+          start_hour: 18
+          end_hour: 24
+        children:
+        - $formkit: text
+          name: message
+          key: home_greeting_items_message
+          label: 问候语
+          value: ''
+          validation: required
+        - $formkit: number
+          name: start_hour
+          key: home_greeting_items_start_hour
+          label: 开始小时
+          value: 0
+          min: 0
+          max: 23
+          step: 1
+          validation: required
+        - $formkit: number
+          name: end_hour
+          key: home_greeting_items_end_hour
+          label: 结束小时
+          value: 24
+          min: 1
+          max: 24
+          step: 1
+          validation: required
+    - $formkit: group
+      name: hero
+      label: 首屏 Hero
+      children:
+      - $formkit: switch
+        id: home_hero_enabled
+        key: home_hero_enabled
+        name: enabled
+        label: 显示首屏 Hero
+        help: 控制首页顶部大图 Hero 区域是否显示。
+        value: true
+      - $formkit: text
+        if: $get(home_hero_enabled).value === true
+        key: home_hero_label
+        name: label
+        label: Hero 标签
+        help: 显示在 Hero 媒体图上的短标签，也会作为媒体替代说明使用。
+        value: 氢视窗
+      - $formkit: text
+        if: $get(home_hero_enabled).value === true
+        key: home_hero_title
+        name: title
+        label: Hero 标题
+        help: 首页首屏主标题，建议保持短词或短句，避免过长影响视觉节奏。
+        value: 探索
+      - $formkit: textarea
+        if: $get(home_hero_enabled).value === true
+        key: home_hero_description
+        name: description
+        label: Hero 描述
+        help: 首页首屏标题下方的简介文案；支持站长可信 HTML 和 data-hydro-hitokoto 声明式嵌入。
+        value: 精选的想法、故事和创意，全部汇集于此。如氢气般轻快、简洁、流畅的体验。
+      - $formkit: radio
+        if: $get(home_hero_enabled).value === true
+        id: home_hero_media_type
+        key: home_hero_media_type
+        name: media_type
+        label: Hero 媒体类型
+        help: 视频加载时，会先显示图片，加载成功后显示视频。
+        value: image
+        options:
+        - label: 图片
+          value: image
+        - label: 视频
+          value: video
+      - $formkit: attachment
+        if: $get(home_hero_enabled).value === true
+        name: cover
+        key: home_hero_media_image
+        label: Hero 封面
+        help: Hero 图片模式直接展示；视频模式下作为 poster 和视频加载前的占位图。
+        accepts:
+        - image/*
+        value: /themes/halo-theme-hydro-minim/assets/images/hero-featured.jpg
+        validation: required
+      - $formkit: attachment
+        if: $get(home_hero_enabled).value === true && $get(home_hero_media_type).value === 'video'
+        key: home_hero_media_video
+        name: video
+        label: Hero 视频
+        help: 仅媒体类型选择视频时生效，建议使用体积较小、可循环播放的短视频。
+        accepts:
+        - video/*
+        value: ''
+        validation: required
+      - $formkit: number
+        if: $get(home_hero_enabled).value === true
+        key: home_hero_featured_size
+        name: featured_size
+        label: Hero 文章索引数量
+        help: 控制 Hero 文章索引展示数量；桌面端开启侧栏时右列改为个人卡，文章索引仍会在 1180px 及以下显示。
+        value: 4
+        min: 1
+        max: 8
+        step: 1
+      - $formkit: postSelect
+        if: $get(home_hero_enabled).value === true
+        key: home_hero_featured_posts
+        name: featured_posts
+        label: Hero 文章索引指定内容
+        help: 可手动指定 Hero 文章索引及顺序；留空时自动使用首页最新文章，桌面端开启侧栏时由个人卡占用右列。
+        multiple: true
+        value: []
+    - $formkit: group
+      name: sidebar
+      label: 首页右侧边栏
+      children:
+      - $formkit: switch
+        id: home_sidebar_enabled
+        key: home_sidebar_enabled
+        name: enabled
+        label: 显示首页侧栏
+        help: 桌面端位于最新文章和分类右侧，移动端排列在最新文章之后。
+        value: true
+      - $formkit: text
+        if: $get(home_sidebar_enabled).value === true
+        name: profile_eyebrow
+        key: home_sidebar_profile_eyebrow
+        label: 个人卡短句
+        value: 你好，我是
+      - $formkit: text
+        if: $get(home_sidebar_enabled).value === true
+        name: profile_title
+        key: home_sidebar_profile_title
+        label: 个人卡标题
+        help: 留空时使用站点标题。
+        value: ''
+      - $formkit: textarea
+        if: $get(home_sidebar_enabled).value === true
+        name: profile_description
+        key: home_sidebar_profile_description
+        label: 个人卡简介
+        help: 支持站长可信 HTML 和 data-hydro-hitokoto 声明式嵌入，建议使用简短段落。
+        value: ''
+      - $formkit: text
+        if: $get(home_sidebar_enabled).value === true
+        key: home_sidebar_profile_tags
+        name: profile_tags
+        label: 个人卡身份标签
+        help: 用逗号分隔多个简短身份标签，例如：独立开发, AI 工作流, 开源折腾, 游戏玩家；留空则隐藏。
+        value: 独立开发, AI 工作流, 开源折腾, 游戏玩家
+      - $formkit: switch
+        if: $get(home_sidebar_enabled).value === true
+        name: show_stats
+        key: home_sidebar_show_stats
+        label: 显示站点统计
+        help: 显示访问、文章、评论和点赞数量。
+        value: true
+      - $formkit: switch
+        if: $get(home_sidebar_enabled).value === true
+        key: home_sidebar_show_profile_socials
+        name: show_profile_socials
+        label: 个人卡显示社交图标
+        help: 在个人卡底部展示「品牌与站点 -> 社交链接」中配置的有效链接。
+        value: true
+      - $formkit: text
+        if: $get(home_sidebar_enabled).value === true
+        key: home_sidebar_profile_extra_label
+        name: profile_extra_label
+        label: 个人卡快捷入口文字
+        help: 显示在社交图标旁的文字胶囊入口，留空则隐藏。
+        value: 项目
+      - $formkit: url
+        if: $get(home_sidebar_enabled).value === true
+        key: home_sidebar_profile_extra_url
+        name: profile_extra_url
+        label: 个人卡快捷入口链接
+        help: 支持站内路径（如 /portfolio）或完整 URL。
+        value: /portfolio
+      - $formkit: text
+        if: $get(home_sidebar_enabled).value === true
+        name: profile_button_label
+        key: home_sidebar_profile_button_label
+        label: 个人卡按钮文字
+        value: 了解更多
+      - $formkit: url
+        if: $get(home_sidebar_enabled).value === true
+        name: profile_button_url
+        key: home_sidebar_profile_button_url
+        label: 个人卡按钮链接
+        value: '#about'
+      - $formkit: switch
+        if: $get(home_sidebar_enabled).value === true
+        id: home_sidebar_show_steam
+        key: home_sidebar_show_steam
+        name: show_steam
+        label: 显示 Steam 卡片
+        help: 需启用 Steam 插件；展示实时在线状态、入库概览与近期游玩记录。
+        value: true
+      - $formkit: text
+        if: $get(home_sidebar_enabled).value === true && $get(home_sidebar_show_steam).value === true
+        key: home_sidebar_steam_title
+        name: steam_title
+        label: Steam 卡片标题
+        help: 显示在侧栏 Steam 卡片顶部的标题文字。
+        value: Steam
+      - $formkit: number
+        if: $get(home_sidebar_enabled).value === true && $get(home_sidebar_show_steam).value === true
+        key: home_sidebar_steam_recent_size
+        name: steam_recent_size
+        label: Steam 近期游玩条数
+        help: 侧栏 Steam 卡片最多展示的近期游玩条数，建议 2–3 条。
+        value: 2
+        min: 1
+        max: 5
+        step: 1
+      - $formkit: switch
+        if: $get(home_sidebar_enabled).value === true
+        id: home_sidebar_show_hitokoto
+        name: show_hitokoto
+        key: home_sidebar_show_hitokoto
+        label: 显示轻言卡片
+        help: 仅在轻言（Hitokoto Hub）插件可用且存在已发布句子时显示。
+        value: true
+      - $formkit: text
+        if: $get(home_sidebar_enabled).value === true && $get(home_sidebar_show_hitokoto).value === true
+        name: hitokoto_title
+        key: home_sidebar_hitokoto_title
+        label: 轻言卡标题
+        value: 此刻轻言
+      - $formkit: text
+        if: $get(home_sidebar_enabled).value === true && $get(home_sidebar_show_hitokoto).value === true
+        name: hitokoto_category
+        key: home_sidebar_hitokoto_category
+        label: 侧栏轻言分类
+        help: 填写插件中的分类元数据名称；留空时使用插件设置的默认分类。
+        value: ''
+      - $formkit: select
+        if: $get(home_sidebar_enabled).value === true && $get(home_sidebar_show_hitokoto).value === true
+        name: hitokoto_effect
+        key: home_sidebar_hitokoto_effect
+        label: 侧栏轻言展示效果
+        value: typewriter
+        options:
+        - label: 逐字书写
+          value: typewriter
+        - label: 居中书写
+          value: typewriter-center
+        - label: 中心展开
+          value: center
+        - label: 纸面浮现
+          value: fade
+        - label: 即时显示
+          value: none
+      - $formkit: number
+        if: $get(home_sidebar_enabled).value === true && $get(home_sidebar_show_hitokoto).value === true
+        name: hitokoto_auto_refresh_seconds
+        key: home_sidebar_hitokoto_auto_refresh_seconds
+        label: 侧栏自动换句（秒）
+        help: 0 表示关闭；正整数表示自动换句间隔，手动换句会重新计时。建议不少于 30 秒。
+        value: 0
+        min: 0
+        max: 86400
+        step: 1
+      - $formkit: switch
+        if: $get(home_sidebar_enabled).value === true
+        name: show_moments
+        key: home_sidebar_show_moments
+        label: 显示最近瞬间
+        help: 仅在 PluginMoments 可用且存在瞬间数据时显示。
+        value: true
+        id: home_sidebar_show_moments
+      - $formkit: text
+        if: $get(home_sidebar_enabled).value === true && $get(home_sidebar_show_moments).value === true
+        name: moments_title
+        key: home_sidebar_moments_title
+        label: 瞬间卡标题
+        value: 最近瞬间
+      - $formkit: switch
+        if: $get(home_sidebar_enabled).value === true
+        name: show_recent
+        id: home_sidebar_show_recent
+        key: home_sidebar_show_recent
+        label: 显示最近发布
+        value: true
+      - $formkit: text
+        if: $get(home_sidebar_enabled).value === true && $get(home_sidebar_show_recent).value === true
+        name: recent_title
+        key: home_sidebar_recent_title
+        label: 最近发布标题
+        value: 最近发布
+      - $formkit: number
+        if: $get(home_sidebar_enabled).value === true && $get(home_sidebar_show_recent).value === true
+        name: recent_size
+        key: home_sidebar_recent_size
+        label: 最近文章数量
+        value: 3
+        min: 1
+        max: 6
+        step: 1
+      - $formkit: switch
+        if: $get(home_sidebar_enabled).value === true
+        id: home_sidebar_show_wechat
+        name: show_wechat
+        key: home_sidebar_show_wechat
+        label: 显示微信卡片
+        value: false
+      - $formkit: attachment
+        if: $get(home_sidebar_enabled).value === true && $get(home_sidebar_show_wechat).value === true
+        name: wechat_qr
+        key: home_sidebar_wechat_qr
+        label: 微信二维码
+        accepts:
+        - image/*
+        width: 180px
+        aspectRatio: 1/1
+        value: ''
+        validation: required
+      - $formkit: text
+        if: $get(home_sidebar_enabled).value === true && $get(home_sidebar_show_wechat).value === true
+        name: wechat_label
+        key: home_sidebar_wechat_label
+        label: 微信卡提示
+        value: 微信搜一搜
+      - $formkit: text
+        if: $get(home_sidebar_enabled).value === true && $get(home_sidebar_show_wechat).value === true
+        name: wechat_keyword
+        key: home_sidebar_wechat_keyword
+        label: 微信搜索词
+        help: 留空时使用站点标题。
+        value: ''
+    - $formkit: group
+      name: latest
+      label: 最新文章
+      children:
+      - $formkit: switch
+        id: home_latest_enabled
+        key: home_latest_enabled
+        name: enabled
+        label: 显示最新文章
+        help: 控制首页 Hero 下方的最新文章模块是否显示。
+        value: true
+      - $formkit: text
+        if: $get(home_latest_enabled).value === true
+        key: home_latest_title
+        name: title
+        label: 最新文章标题
+        help: 首页最新文章模块的标题。
+        value: 最新文章
+      - $formkit: number
+        if: $get(home_latest_enabled).value === true
+        key: home_latest_size
+        name: size
+        label: 首页文章展示数量
+        help: 控制首页最新文章模块展示的文章数量。
+        value: 3
+        min: 1
+        max: 6
+        step: 1
+    - $formkit: group
+      name: categories
+      label: 分类模块
+      children:
+      - $formkit: switch
+        id: home_categories_enabled
+        key: home_categories_enabled
+        name: enabled
+        label: 显示分类模块
+        help: 控制首页分类折叠/展示模块是否显示。
+        value: true
+      - $formkit: text
+        if: $get(home_categories_enabled).value === true
+        key: home_categories_title
+        name: title
+        label: 分类模块标题
+        help: 首页分类模块的标题。
+        value: 分类
+      - $formkit: number
+        if: $get(home_categories_enabled).value === true
+        key: home_categories_size
+        name: size
+        label: 首页分类展示数量
+        help: 控制首页分类模块最多展示多少个分类。
+        value: 4
+        min: 1
+        max: 8
+        step: 1
+    - $formkit: group
+      name: about
+      label: 关于模块
+      children:
+      - $formkit: switch
+        id: home_about_enabled
+        key: home_about_enabled
+        name: enabled
+        label: 显示首页关于模块
+        help: 控制首页底部关于模块是否显示。
+        value: true
+      - $formkit: text
+        if: $get(home_about_enabled).value === true
+        key: home_about_eyebrow
+        name: eyebrow
+        label: 关于模块标签
+        help: 关于模块标题上方的小标签。
+        value: About
+      - $formkit: text
+        if: $get(home_about_enabled).value === true
+        key: home_about_title
+        name: title
+        label: 关于标题
+        help: 首页关于模块的主标题。
+        value: 关于
+      - $formkit: text
+        if: $get(home_about_enabled).value === true
+        key: home_about_subtitle
+        name: subtitle
+        label: 关于副标题
+        help: 首页关于模块标题旁的副标题或身份短句。
+        value: 艺术的生活家
+      - $formkit: textarea
+        if: $get(home_about_enabled).value === true
+        key: home_about_paragraph_1
+        name: paragraph_1
+        label: 关于段落一
+        help: 首页关于模块的第一段正文；支持站长可信 HTML 和 data-hydro-hitokoto 声明式嵌入。
+        value: 氢风格博客诞生于对简约美学的追求。我们相信，好的设计应该像氢气一样——轻快、简洁、流畅，却蕴含着无限的可能。
+      - $formkit: textarea
+        if: $get(home_about_enabled).value === true
+        key: home_about_paragraph_2
+        name: paragraph_2
+        label: 关于段落二
+        help: 首页关于模块的第二段正文；支持站长可信 HTML 和 data-hydro-hitokoto 声明式嵌入。
+        value: 在这里，我们分享关于设计、科技与生活方式的思考。每一篇文章都是精心策划的创意表达，旨在为读者带来启发与美的享受。
+      - $formkit: textarea
+        if: $get(home_about_enabled).value === true
+        key: home_about_paragraph_3
+        name: paragraph_3
+        label: 关于段落三
+        help: 首页关于模块的第三段正文；支持站长可信 HTML 和 data-hydro-hitokoto 声明式嵌入。
+        value: 33% 的自由，66% 的内容。这是氢视窗的哲学，也是我们对内容创作的坚持——在结构化的框架中，保留艺术的呼吸空间。
+      - $formkit: switch
+        if: $get(home_about_enabled).value === true
+        key: home_about_show_socials
+        name: show_socials
+        label: 显示社交链接
+        help: 开启后首页关于模块展示品牌与站点中的有效社交链接。
+        value: true
+  - group: content
+    label: 内容页面
+    formSchema:
+    - $formkit: group
+      name: post
+      label: 文章详情
+      children:
+      - $formkit: switch
+        name: show_cover
+        key: content_post_show_cover
+        label: 显示文章封面 Hero
+        help: 控制文章详情页顶部是否显示封面 Hero 区域。
+        value: true
+      - $formkit: switch
+        name: show_author
+        id: content_post_show_author
+        key: content_post_show_author
+        label: 显示作者信息
+        help: 开启后文章详情页展示作者信息，并可继续配置赞赏区。
+        value: true
+      - $formkit: switch
+        if: $get(content_post_show_author).value === true
+        name: enable_reward
+        id: content_post_enable_reward
+        key: content_post_enable_reward
+        label: 启用赞赏区
+        help: 开启后文章作者区域显示赞赏入口，需要上传赞赏二维码。
+        value: false
+      - $formkit: attachment
+        if: $get(content_post_show_author).value === true && $get(content_post_enable_reward).value === true
+        key: content_post_reward_qr
+        name: reward_qr
+        label: 赞赏二维码
+        help: 赞赏弹窗中展示的二维码图片，建议上传 1:1 清晰图片。
+        accepts:
+        - image/*
+        width: 180px
+        aspectRatio: 1/1
+        value: ''
+      - $formkit: switch
+        name: show_neighbors
+        key: content_post_show_neighbors
+        label: 显示上一篇/下一篇
+        help: 开启后文章底部展示上一篇和下一篇文章入口。
+        value: true
+      - $formkit: switch
+        name: enable_comment
+        key: content_post_enable_comment
+        label: 启用评论区
+        help: 开启后文章详情页渲染 Halo 评论组件；仍需站点或评论插件支持。
+        value: true
+      - $formkit: switch
+        name: enable_toc
+        key: content_post_enable_toc
+        label: 启用文章目录
+        help: 开启后根据文章正文标题生成目录，适合长文阅读。
+        value: true
+      - $formkit: switch
+        name: enable_reading_progress
+        key: content_post_enable_reading_progress
+        label: 启用阅读进度
+        help: 开启后文章页显示阅读进度反馈。
+        value: true
+      - $formkit: switch
+        name: enable_action_rail
+        key: content_post_enable_action_rail
+        label: 启用阅读操作栏
+        help: 开启后文章页显示点赞、分享、目录等侧向阅读操作入口。
+        value: true
+      - $formkit: switch
+        name: enable_upvote
+        key: content_post_enable_upvote
+        label: 启用点赞动作
+        help: 开启后文章页显示点赞按钮，依赖 Halo 内容统计接口。
+        value: true
+      - $formkit: switch
+        name: enable_share
+        key: content_post_enable_share
+        label: 启用分享动作
+        help: 开启后文章页显示复制链接和分享海报等分享入口。
+        value: true
+      - $formkit: switch
+        name: enable_related_posts
+        id: content_post_enable_related_posts
+        key: content_post_enable_related_posts
+        label: 启用相关文章
+        help: 开启后文章底部展示同分类或相近内容的相关文章。
+        value: true
+      - $formkit: number
+        if: $get(content_post_enable_related_posts).value === true
+        key: content_post_related_posts_size
+        name: related_posts_size
+        label: 相关文章数量
+        help: 控制文章底部相关文章展示数量。
+        value: 3
+        min: 1
+        max: 6
+        step: 1
+    - $formkit: group
+      name: page
+      label: 独立页面
+      children:
+      - $formkit: switch
+        name: show_cover
+        key: content_page_show_cover
+        label: 显示页面封面
+        help: 控制独立页面详情顶部是否显示页面封面。
+        value: true
+      - $formkit: switch
+        name: show_publish_time
+        key: content_page_show_publish_time
+        label: 显示发布时间
+        help: 开启后独立页面标题区域显示发布时间。
+        value: true
+      - $formkit: switch
+        name: enable_comment
+        key: content_page_enable_comment
+        label: 启用评论区
+        help: 开启后独立页面渲染 Halo 评论组件；仍需站点或评论插件支持。
+        value: true
+      - $formkit: switch
+        name: about_show_stats
+        key: content_page_about_show_stats
+        label: 关于页显示统计
+        help: 控制自定义关于页模板中的统计信息是否显示。
+        value: true
+      - $formkit: switch
+        name: about_enable_comment
+        key: content_page_about_enable_comment
+        label: 关于页启用评论
+        help: 控制自定义关于页模板是否显示评论区。
+        value: true
+    - $formkit: group
+      name: archive
+      label: 归档
+      children:
+      - $formkit: text
+        name: title
+        key: content_archive_title
+        label: 归档标题
+        help: 归档列表页的主标题。
+        value: 归档
+      - $formkit: textarea
+        name: description
+        key: content_archive_description
+        label: 归档描述
+        help: 归档列表页标题下方的介绍文案。
+        value: 按时间折叠所有文章，像翻阅一组轻薄的创作年表。
+      - $formkit: switch
+        name: show_meta
+        key: content_archive_show_meta
+        label: 显示归档统计
+        help: 开启后归档页顶部显示文章数量等统计信息。
+        value: true
+      - $formkit: switch
+        name: show_post_cover
+        key: content_archive_show_post_cover
+        label: 显示文章封面
+        help: 开启后归档条目中显示文章封面缩略图。
+        value: true
+    - $formkit: group
+      name: taxonomy
+      label: 分类与标签
+      children:
+      - $formkit: text
+        name: category_title
+        key: content_taxonomy_category_title
+        label: 分类页标题
+        help: 分类索引页的主标题。
+        value: 分类
+      - $formkit: textarea
+        name: category_description
+        key: content_taxonomy_category_description
+        label: 分类页描述
+        help: 分类索引页标题下方的介绍文案。
+        value: 按主题收束文章，从一个分类进入一组连续的阅读线索。
+      - $formkit: switch
+        name: category_show_meta
+        key: content_taxonomy_category_show_meta
+        label: 分类页显示统计
+        help: 开启后分类页展示分类数量和索引模式等统计信息。
+        value: true
+      - $formkit: text
+        name: tag_title
+        key: content_taxonomy_tag_title
+        label: 标签页标题
+        help: 标签索引页的主标题。
+        value: 标签
+      - $formkit: textarea
+        name: tag_description
+        key: content_taxonomy_tag_description
+        label: 标签页描述
+        help: 标签索引页标题下方的介绍文案。
+        value: 把散落的文章压缩成一组轻量关键词，从一个符号进入另一条阅读路径。
+      - $formkit: switch
+        name: tag_show_meta
+        key: content_taxonomy_tag_show_meta
+        label: 标签页显示统计
+        help: 开启后标签页展示标签数量和索引模式等统计信息。
+        value: true
+    - $formkit: group
+      name: search
+      label: 搜索
+      children:
+      - $formkit: text
+        name: title
+        key: content_search_title
+        label: 搜索页标题
+        help: 搜索页的主标题，也会作为 Header 搜索入口的提示文案。
+        value: 搜索
+      - $formkit: textarea
+        name: description
+        key: content_search_description
+        label: 搜索页描述
+        help: 搜索页标题下方的说明文案。
+        value: 输入关键词，在轻量索引里找到想读的内容。
+      - $formkit: text
+        name: placeholder
+        key: content_search_placeholder
+        label: 搜索框占位
+        help: 搜索输入框未输入内容时显示的提示文字。
+        value: 输入关键词
+      - $formkit: number
+        name: limit
+        key: content_search_limit
+        label: 搜索结果数量
+        help: 每次搜索最多展示的结果数量。
+        value: 10
+        min: 1
+        max: 50
+        step: 1
+      - $formkit: switch
+        name: show_recommendations
+        id: content_search_show_recommendations
+        key: content_search_show_recommendations
+        label: 显示推荐文章
+        help: 搜索页初始状态或无关键词时展示推荐文章。
+        value: true
+      - $formkit: number
+        if: $get(content_search_show_recommendations).value === true
+        key: content_search_recommendation_size
+        name: recommendation_size
+        label: 推荐文章数量
+        help: 控制搜索页推荐文章展示数量。
+        value: 3
+        min: 1
+        max: 8
+        step: 1
+    - $formkit: group
+      name: share
+      label: 分享海报
+      children:
+      - $formkit: switch
+        name: enable_post_poster
+        id: content_share_enable_post_poster
+        key: content_share_enable_post_poster
+        label: 启用文章分享海报
+        help: 开启后文章分享操作中提供生成海报入口。
+        value: true
+      - $formkit: switch
+        name: enable_moment_poster
+        id: content_share_enable_moment_poster
+        key: content_share_enable_moment_poster
+        label: 启用瞬间分享海报
+        help: 开启后瞬间页面提供生成分享海报入口。
+        value: true
+      - $formkit: text
+        if: $get(content_share_enable_post_poster).value === true || $get(content_share_enable_moment_poster).value === true
+        key: content_share_title
+        name: title
+        label: 弹窗标题
+        help: 分享海报弹窗顶部显示的标题。
+        value: 分享海报
+  - group: plugins
+    label: 插件页面
+    formSchema:
+    - $formkit: group
+      name: steam
+      label: Steam 游戏库
+      children:
+      - $el: div
+        key: plugins_steam_status
+        attrs:
+          class: text-sm
+          style: 'display: inline-flex; flex-wrap: wrap; align-items: center; gap: 0.15rem; margin: 0.25rem 0 0.5rem; padding: 0.42rem 0.72rem;
+            background: #f0fdfa; border: 1px solid #99f6e4; border-radius: 0.45rem; font-size: 0.82rem; line-height: 1.45;'
+        children:
+        - $el: span
+          attrs:
+            style: 'color: #115e59; font-weight: 500;'
+          children: ✓ 已启用
+        - $el: span
+          attrs:
+            style: 'color: #94a3b8; margin: 0 0.4rem;'
+          children: ·
+        - $el: span
+          attrs:
+            style: 'color: #115e59;'
+          children: '前台页面 '
+        - $el: a
+          attrs:
+            href: /steam
+            target: _blank
+            style: 'color: #0284c7; text-decoration: underline;'
+          children: /steam
+      - $formkit: text
+        key: plugins_steam_title
+        name: title
+        label: 页面标题
+        help: Steam 独立页面的标题与浏览器标签页名称。
+        value: Steam 游戏库
+      - $formkit: textarea
+        key: plugins_steam_description
+        name: description
+        label: 页面副标题
+        help: 显示在 Steam 个人资料卡片标题下方的简短说明。
+        value: 用一张轻盈的游戏清单，记录最近的游玩状态与收藏。
+      - $formkit: switch
+        id: plugins_steam_show_heatmap
+        key: plugins_steam_show_heatmap
+        name: show_heatmap
+        label: 显示游玩活跃热力图
+        help: 在首屏下方展示原生每日游玩热力图与单日游玩明细。
+        value: true
+      - $formkit: radio
+        if: $get(plugins_steam_show_heatmap).value === true
+        key: plugins_steam_heatmap_default_days
+        name: heatmap_default_days
+        label: 热力图默认周期
+        help: 页面初次打开时默认展示的时间跨度，访客仍可在前台手动切换。
+        value: '180'
+        options:
+        - label: 近 180 天（推荐）
+          value: '180'
+        - label: 全年 365 天
+          value: '365'
+      - $formkit: number
+        name: recent_limit
+        key: plugins_steam_recent_limit
+        label: 最近游玩数量
+        help: Steam 页面最近游玩区域展示的游戏数量。
+        value: 8
+        min: 1
+        max: 20
+        step: 1
+      - $formkit: number
+        name: game_page_size
+        key: plugins_steam_game_page_size
+        label: 游戏库每页数量
+        help: 游戏库采用 4 列网格布局，建议设为 4 的倍数（例如 16 / 20 / 24）。
+        value: 20
+        min: 8
+        max: 48
+        step: 4
+      - $formkit: number
+        name: cache_ttl_minutes
+        key: plugins_steam_cache_ttl_minutes
+        label: 前端缓存分钟数
+        help: 控制 Steam 前端数据缓存时间；设为 0 可关闭前端缓存，调试时才建议这么干。
+        value: 3
+        min: 0
+        max: 60
+        step: 1
+      - $formkit: switch
+        name: enable_game_link
+        key: plugins_steam_enable_game_link
+        label: 启用游戏外链
+        help: 开启后游戏卡片可跳转到对应 Steam 商店或外部详情页。
+        value: true
+      - $formkit: switch
+        name: enable_comment
+        key: plugins_steam_enable_comment
+        label: 启用评论区
+        help: 开启后 Steam 页面底部渲染评论区；仍需站点或评论插件支持。
+        value: true
+    - $formkit: group
+      name: hitokoto
+      label: 轻言（Hitokoto）
+      children:
+      - $el: div
+        key: plugins_hitokoto_status
+        attrs:
+          class: text-sm
+          style: 'display: inline-flex; flex-wrap: wrap; align-items: center; gap: 0.15rem; margin: 0.25rem 0 0.5rem; padding: 0.42rem 0.72rem;
+            background: #f0fdfa; border: 1px solid #99f6e4; border-radius: 0.45rem; font-size: 0.82rem; line-height: 1.45;'
+        children:
+        - $el: span
+          attrs:
+            style: 'color: #115e59; font-weight: 500;'
+          children: ✓ 已启用
+        - $el: span
+          attrs:
+            style: 'color: #94a3b8; margin: 0 0.4rem;'
+          children: ·
+        - $el: span
+          attrs:
+            style: 'color: #115e59;'
+          children: '前台页面 '
+        - $el: a
+          attrs:
+            href: /hitokoto
+            target: _blank
+            style: 'color: #0284c7; text-decoration: underline;'
+          children: /hitokoto
+      - $formkit: text
+        name: title
+        key: plugins_hitokoto_title
+        label: 页面标题
+        value: 轻言
+      - $formkit: textarea
+        name: description
+        key: plugins_hitokoto_description
+        label: 页面描述
+        value: 轻拾人间辞藻，让一句话在此刻与你相遇。
+      - $formkit: switch
+        name: show_categories
+        key: plugins_hitokoto_show_categories
+        label: 显示分类轨
+        help: 开启后可在轻言页按插件分类切换随机内容。
+        value: true
+      - $formkit: switch
+        name: enable_like
+        key: plugins_hitokoto_enable_like
+        label: 启用点赞
+        help: 开启后轻言页显示点赞按钮，并调用插件公开点赞接口。
+        value: true
+      - $formkit: switch
+        key: plugins_hitokoto_enable_submit
+        name: enable_submit
+        label: 允许访客投递轻言
+        help: 开启后在右侧分类卡片显示「+ 投递」入口与提交弹窗（提交内容仍需后台审核）。
+        value: true
+      - $formkit: switch
+        key: plugins_hitokoto_show_gallery
+        name: show_gallery
+        label: 显示「此刻偶遇」卡片区
+        help: 在主舞台下方展示 6 张可一键复制与切换的随机句子卡片。
+        value: true
+      - $formkit: select
+        name: display_effect
+        key: plugins_hitokoto_display_effect
+        label: 轻言页展示效果
+        help: 控制轻言页主卡每次载入新句子时的文字动效；减少动态时自动改为即时显示。
+        value: typewriter-center
+        options:
+        - label: 居中书写
+          value: typewriter-center
+        - label: 逐字书写
+          value: typewriter
+        - label: 中心展开
+          value: center
+        - label: 纸面浮现
+          value: fade
+        - label: 即时显示
+          value: none
+      - $formkit: number
+        name: auto_refresh_seconds
+        key: plugins_hitokoto_auto_refresh_seconds
+        label: 轻言页自动换句（秒）
+        help: 设为 0 时不自动启动轮播（点击「自动」默认按 15 秒轮播）；大于 0 时进入页面即按该秒数自动换句。
+        value: 0
+        min: 0
+        max: 86400
+        step: 1
+      - $formkit: switch
+        id: plugins_hitokoto_enable_embed
+        name: enable_embed
+        key: plugins_hitokoto_enable_embed
+        label: 启用声明式嵌入
+        help: 允许文章、自定义页面和 HTML 注入中的 data-hydro-hitokoto 标记读取随机轻言。
+        value: true
+      - $formkit: switch
+        if: $get(plugins_hitokoto_enable_embed).value === true
+        name: show_embed_guide
+        key: plugins_hitokoto_show_embed_guide
+        label: 页面显示嵌入生成器
+        help: 在轻言页底部提供分类多选、效果预览和一键复制 HTML。
+        value: true
+      - $el: div
+        if: $get(plugins_hitokoto_enable_embed).value === true
+        key: plugins_hitokoto_embed_guide
+        attrs:
+          class: text-sm
+          style: |
+            display: grid;
+            gap: 0.5rem;
+            margin-top: 0.5rem;
+            padding: 0.75rem;
+            background: #f8fafc;
+            border-radius: 0.375rem;
+            border: 1px solid #cbd5e1;
+            color: #334155;
+        children:
+        - $el: strong
+          children: HTML 嵌入方法（可在 /hitokoto 可视化生成）
+        - $el: code
+          children: <span data-hydro-hitokoto></span>
+        - $el: code
+          children: <blockquote data-hydro-hitokoto data-hydro-hitokoto-categories="分类-a,分类-c,分类-e" data-hydro-hitokoto-effect="typewriter-center"
+            data-hydro-hitokoto-lazy="true" data-hydro-hitokoto-show-meta="true"></blockquote>
+    - $formkit: group
+      name: portfolio
+      label: 项目集（Portfolio）
+      children:
+      - $el: div
+        key: plugins_portfolio_status
+        attrs:
+          class: text-sm
+          style: 'display: inline-flex; flex-wrap: wrap; align-items: center; gap: 0.15rem; margin: 0.25rem 0 0.5rem; padding: 0.42rem 0.72rem;
+            background: #f0fdfa; border: 1px solid #99f6e4; border-radius: 0.45rem; font-size: 0.82rem; line-height: 1.45;'
+        children:
+        - $el: span
+          attrs:
+            style: 'color: #115e59; font-weight: 500;'
+          children: ✓ 已启用
+        - $el: span
+          attrs:
+            style: 'color: #94a3b8; margin: 0 0.4rem;'
+          children: ·
+        - $el: span
+          attrs:
+            style: 'color: #115e59;'
+          children: '前台页面 '
+        - $el: a
+          attrs:
+            href: /portfolio
+            target: _blank
+            style: 'color: #0284c7; text-decoration: underline;'
+          children: /portfolio
+      - $formkit: number
+        name: page_size
+        key: plugins_portfolio_page_size
+        label: 每页数量
+        help: 项目集独立页面通过 Finder 读取项目时，每页展示的项目数量。
+        value: 12
+        min: 1
+        max: 60
+        step: 1
+      - $formkit: switch
+        name: enable_comment
+        key: plugins_portfolio_enable_comment
+        label: 启用评论区
+        help: 开启后项目集独立页和项目详情页底部渲染评论区；仍需站点或评论插件支持。
+        value: true
+    - $el: details
+      key: plugins_inactive_details
+      attrs:
+        style: 'margin-top: 1.5rem; padding: 0.85rem 1rem; border: 1px dashed #cbd5e1; border-radius: 0.65rem; background: rgba(148, 163, 184,
+          0.05);'
+      children:
+      - $el: summary
+        attrs:
+          style: 'cursor: pointer; font-weight: 600; font-size: 0.9rem; color: #475569; list-style-position: inside; user-select: none;'
+        children: 更多扩展插件页面配置（当前未启用，按需展开：友链 / 瞬间 / 图库 / 装备 / 朋友圈 / 追番 / 文档 / 商城 / 保险箱）
+      - $el: div
+        attrs:
+          style: 'margin-top: 1rem;'
+        children:
+        - $formkit: group
+          name: links
+          label: 友链
+          children:
+          - $el: div
+            key: plugins_links_status
+            attrs:
+              class: text-sm
+              style: 'display: inline-flex; flex-wrap: wrap; align-items: center; gap: 0.15rem; margin: 0.25rem 0 0.5rem; padding: 0.42rem 0.72rem;
+                background: #f8fafc; border: 1px solid #e2e8f0; border-radius: 0.45rem; font-size: 0.82rem; line-height: 1.45;'
+            children:
+            - $el: span
+              attrs:
+                style: 'color: #475569; font-weight: 500;'
+              children: 未启用 · 需安装/开启链接管理插件
+            - $el: span
+              attrs:
+                style: 'color: #94a3b8; margin: 0 0.4rem;'
+              children: ·
+            - $el: span
+              attrs:
+                style: 'color: #475569;'
+              children: '前台页面 '
+            - $el: a
+              attrs:
+                href: /links
+                target: _blank
+                style: 'color: #0284c7; text-decoration: underline;'
+              children: /links
+            - $el: span
+              attrs:
+                style: 'color: #94a3b8; margin: 0 0.4rem;'
+              children: ·
+            - $el: a
+              attrs:
+                href: https://www.halo.run/store/apps/app-hfbQg
+                target: _blank
+                style: 'color: #0284c7;'
+              children: 应用市场
+          - $formkit: text
+            name: site_name
+            key: plugins_links_site_name
+            label: 我的站点名称
+            help: 友链申请页展示的本站名称，留空时使用系统设置中的站点名称。
+          - $formkit: url
+            name: site_url
+            key: plugins_links_site_url
+            label: 我的站点链接
+            help: 友链申请页展示的本站链接，留空时使用系统设置中的站点链接。
+          - $formkit: attachment
+            name: site_logo
+            key: plugins_links_site_logo
+            label: 我的站点 Logo
+            help: 友链申请页展示的本站 Logo，留空时使用系统设置或主题品牌 Logo。
+            accepts:
+            - image/*
+          - $formkit: textarea
+            name: site_description
+            key: plugins_links_site_description
+            label: 我的站点描述
+            help: 友链申请页展示的本站描述，留空时使用系统 SEO 描述或站点副标题。
+          - $formkit: switch
+            name: enable_submit
+            id: plugins_links_enable_submit
+            key: plugins_links_enable_submit
+            label: 启用在线提交
+            help: 开启后友链页显示在线申请入口，需要安装并启用 LinksSubmit 相关能力。
+            value: true
+          - $formkit: switch
+            if: $get(plugins_links_enable_submit).value === true
+            name: enable_update
+            id: plugins_links_enable_update
+            key: plugins_links_enable_update
+            label: 启用友链修改
+            help: 开启后已提交的友链可通过验证流程申请修改。
+            value: true
+          - $formkit: select
+            if: $get(plugins_links_enable_submit).value === true
+            name: verify_type
+            key: plugins_links_verify_type
+            label: 验证方式
+            help: 选择友链提交或修改时的验证方式，请确保对应验证能力已配置。
+            value: email
+            options:
+            - label: 邮箱验证码
+              value: email
+            - label: 图形验证码
+              value: captcha
+          - $formkit: switch
+            name: enable_comment
+            id: plugins_links_enable_comment
+            key: plugins_links_enable_comment
+            label: 启用评论区
+            help: 开启后友链页底部渲染评论区；仍需站点或评论插件支持。
+            value: true
+        - $formkit: group
+          name: moments
+          label: 瞬间
+          children:
+          - $el: div
+            key: plugins_moments_status
+            attrs:
+              class: text-sm
+              style: 'display: inline-flex; flex-wrap: wrap; align-items: center; gap: 0.15rem; margin: 0.25rem 0 0.5rem; padding: 0.42rem 0.72rem;
+                background: #f8fafc; border: 1px solid #e2e8f0; border-radius: 0.45rem; font-size: 0.82rem; line-height: 1.45;'
+            children:
+            - $el: span
+              attrs:
+                style: 'color: #475569; font-weight: 500;'
+              children: 未启用 · 需安装/开启瞬间插件
+            - $el: span
+              attrs:
+                style: 'color: #94a3b8; margin: 0 0.4rem;'
+              children: ·
+            - $el: span
+              attrs:
+                style: 'color: #475569;'
+              children: '前台页面 '
+            - $el: a
+              attrs:
+                href: /moments
+                target: _blank
+                style: 'color: #0284c7; text-decoration: underline;'
+              children: /moments
+            - $el: span
+              attrs:
+                style: 'color: #94a3b8; margin: 0 0.4rem;'
+              children: ·
+            - $el: a
+              attrs:
+                href: https://www.halo.run/store/apps/app-SnwWD
+                target: _blank
+                style: 'color: #0284c7;'
+              children: 应用市场
+          - $formkit: number
+            name: page_size
+            key: plugins_moments_page_size
+            label: 每页数量
+            help: 瞬间列表每页加载的条目数量。
+            value: 10
+            min: 1
+            max: 50
+            step: 1
+          - $formkit: switch
+            name: enable_upvote
+            key: plugins_moments_enable_upvote
+            label: 启用点赞
+            help: 开启后瞬间卡片显示点赞入口，依赖瞬间插件和统计接口支持。
+            value: true
+          - $formkit: switch
+            name: enable_comment
+            key: plugins_moments_enable_comment
+            label: 启用评论
+            help: 开启后瞬间列表和详情显示评论入口；仍需评论能力支持。
+            value: true
+          - $formkit: switch
+            name: show_detail_link
+            key: plugins_moments_show_detail_link
+            label: 显示详情入口
+            help: 开启后瞬间卡片显示进入详情页的链接。
+            value: true
+        - $formkit: group
+          name: photos
+          label: 图库
+          children:
+          - $el: div
+            key: plugins_photos_status
+            attrs:
+              class: text-sm
+              style: 'display: inline-flex; flex-wrap: wrap; align-items: center; gap: 0.15rem; margin: 0.25rem 0 0.5rem; padding: 0.42rem 0.72rem;
+                background: #f8fafc; border: 1px solid #e2e8f0; border-radius: 0.45rem; font-size: 0.82rem; line-height: 1.45;'
+            children:
+            - $el: span
+              attrs:
+                style: 'color: #475569; font-weight: 500;'
+              children: 未启用 · 需安装/开启图库插件
+            - $el: span
+              attrs:
+                style: 'color: #94a3b8; margin: 0 0.4rem;'
+              children: ·
+            - $el: span
+              attrs:
+                style: 'color: #475569;'
+              children: '前台页面 '
+            - $el: a
+              attrs:
+                href: /photos
+                target: _blank
+                style: 'color: #0284c7; text-decoration: underline;'
+              children: /photos
+            - $el: span
+              attrs:
+                style: 'color: #94a3b8; margin: 0 0.4rem;'
+              children: ·
+            - $el: a
+              attrs:
+                href: https://www.halo.run/store/apps/app-BmQJW
+                target: _blank
+                style: 'color: #0284c7;'
+              children: 应用市场
+          - $formkit: number
+            name: page_size
+            key: plugins_photos_page_size
+            label: 每页数量
+            help: 图库页每页加载的图片数量。
+            value: 12
+            min: 1
+            max: 60
+            step: 1
+          - $formkit: switch
+            name: enable_comment
+            key: plugins_photos_enable_comment
+            label: 启用评论区
+            help: 开启后图库页底部渲染评论区；仍需站点或评论插件支持。
+            value: true
+        - $formkit: group
+          name: equipment
+          label: 装备
+          children:
+          - $el: div
+            key: plugins_equipment_status
+            attrs:
+              class: text-sm
+              style: 'display: inline-flex; flex-wrap: wrap; align-items: center; gap: 0.15rem; margin: 0.25rem 0 0.5rem; padding: 0.42rem 0.72rem;
+                background: #f8fafc; border: 1px solid #e2e8f0; border-radius: 0.45rem; font-size: 0.82rem; line-height: 1.45;'
+            children:
+            - $el: span
+              attrs:
+                style: 'color: #475569; font-weight: 500;'
+              children: 未启用 · 需安装/开启装备插件
+            - $el: span
+              attrs:
+                style: 'color: #94a3b8; margin: 0 0.4rem;'
+              children: ·
+            - $el: span
+              attrs:
+                style: 'color: #475569;'
+              children: '前台页面 '
+            - $el: a
+              attrs:
+                href: /equipments
+                target: _blank
+                style: 'color: #0284c7; text-decoration: underline;'
+              children: /equipments
+            - $el: span
+              attrs:
+                style: 'color: #94a3b8; margin: 0 0.4rem;'
+              children: ·
+            - $el: a
+              attrs:
+                href: https://www.halo.run/store/apps/app-j534r63s
+                target: _blank
+                style: 'color: #0284c7;'
+              children: 应用市场
+          - $formkit: switch
+            name: enable_comment
+            key: plugins_equipment_enable_comment
+            label: 启用评论区
+            help: 开启后装备页底部渲染评论区；仍需站点或评论插件支持。
+            value: true
+        - $formkit: group
+          name: friends
+          label: 朋友圈
+          children:
+          - $el: div
+            key: plugins_friends_status
+            attrs:
+              class: text-sm
+              style: 'display: inline-flex; flex-wrap: wrap; align-items: center; gap: 0.15rem; margin: 0.25rem 0 0.5rem; padding: 0.42rem 0.72rem;
+                background: #f8fafc; border: 1px solid #e2e8f0; border-radius: 0.45rem; font-size: 0.82rem; line-height: 1.45;'
+            children:
+            - $el: span
+              attrs:
+                style: 'color: #475569; font-weight: 500;'
+              children: 未启用 · 需安装/开启朋友圈插件
+            - $el: span
+              attrs:
+                style: 'color: #94a3b8; margin: 0 0.4rem;'
+              children: ·
+            - $el: span
+              attrs:
+                style: 'color: #475569;'
+              children: '前台页面 '
+            - $el: a
+              attrs:
+                href: /friends
+                target: _blank
+                style: 'color: #0284c7; text-decoration: underline;'
+              children: /friends
+            - $el: span
+              attrs:
+                style: 'color: #94a3b8; margin: 0 0.4rem;'
+              children: ·
+            - $el: a
+              attrs:
+                href: https://www.halo.run/store/apps/app-e48s6555
+                target: _blank
+                style: 'color: #0284c7;'
+              children: 应用市场
+          - $formkit: number
+            name: page_size
+            key: plugins_friends_page_size
+            label: 每页数量
+            help: 朋友圈页每页加载的动态数量。
+            value: 12
+            min: 1
+            max: 60
+            step: 1
+          - $formkit: switch
+            name: enable_comment
+            key: plugins_friends_enable_comment
+            label: 启用评论区
+            help: 开启后朋友圈页底部渲染评论区；仍需站点或评论插件支持。
+            value: true
+        - $formkit: group
+          name: bangumi
+          label: 追番
+          children:
+          - $el: div
+            key: plugins_bangumi_status
+            attrs:
+              class: text-sm
+              style: 'display: inline-flex; flex-wrap: wrap; align-items: center; gap: 0.15rem; margin: 0.25rem 0 0.5rem; padding: 0.42rem 0.72rem;
+                background: #f8fafc; border: 1px solid #e2e8f0; border-radius: 0.45rem; font-size: 0.82rem; line-height: 1.45;'
+            children:
+            - $el: span
+              attrs:
+                style: 'color: #475569; font-weight: 500;'
+              children: 未启用 · 需安装/开启追番插件
+            - $el: span
+              attrs:
+                style: 'color: #94a3b8; margin: 0 0.4rem;'
+              children: ·
+            - $el: span
+              attrs:
+                style: 'color: #475569;'
+              children: '前台页面 '
+            - $el: a
+              attrs:
+                href: /bangumis
+                target: _blank
+                style: 'color: #0284c7; text-decoration: underline;'
+              children: /bangumis
+            - $el: span
+              attrs:
+                style: 'color: #94a3b8; margin: 0 0.4rem;'
+              children: ·
+            - $el: a
+              attrs:
+                href: https://www.halo.run/store/apps/app-i4a5389g
+                target: _blank
+                style: 'color: #0284c7;'
+              children: 应用市场
+          - $formkit: number
+            name: item_limit
+            key: plugins_bangumi_item_limit
+            label: 展示数量
+            help: 追番页最多展示的条目数量。
+            value: 24
+            min: 1
+            max: 100
+            step: 1
+          - $formkit: switch
+            name: enable_comment
+            key: plugins_bangumi_enable_comment
+            label: 启用评论区
+            help: 开启后追番页底部渲染评论区；仍需站点或评论插件支持。
+            value: true
+        - $formkit: group
+          name: docs
+          label: Docsme 文档
+          children:
+          - $el: div
+            key: plugins_docs_status
+            attrs:
+              class: text-sm
+              style: 'display: inline-flex; flex-wrap: wrap; align-items: center; gap: 0.15rem; margin: 0.25rem 0 0.5rem; padding: 0.42rem 0.72rem;
+                background: #f8fafc; border: 1px solid #e2e8f0; border-radius: 0.45rem; font-size: 0.82rem; line-height: 1.45;'
+            children:
+            - $el: span
+              attrs:
+                style: 'color: #475569; font-weight: 500;'
+              children: 未启用 · 需安装/开启Docsme 文档插件
+            - $el: span
+              attrs:
+                style: 'color: #94a3b8; margin: 0 0.4rem;'
+              children: ·
+            - $el: span
+              attrs:
+                style: 'color: #475569;'
+              children: '前台页面 '
+            - $el: a
+              attrs:
+                href: /docs
+                target: _blank
+                style: 'color: #0284c7; text-decoration: underline;'
+              children: /docs
+            - $el: span
+              attrs:
+                style: 'color: #94a3b8; margin: 0 0.4rem;'
+              children: ·
+            - $el: a
+              attrs:
+                href: https://www.halo.run/store/apps/app-f6223828
+                target: _blank
+                style: 'color: #0284c7;'
+              children: 应用市场
+          - $formkit: switch
+            name: enable_toc
+            id: plugins_docs_enable_toc
+            key: plugins_docs_enable_toc
+            label: 启用文档目录
+            help: 开启后 Docsme 文档详情页根据标题生成侧边目录。
+            value: true
+          - $formkit: switch
+            name: enable_comment
+            key: plugins_docs_enable_comment
+            label: 启用评论区
+            help: 开启后 Docsme 文档页渲染评论区；仍需站点或评论插件支持。
+            value: true
+        - $formkit: group
+          name: product
+          label: 产品商城
+          children:
+          - $el: div
+            key: plugins_product_status
+            attrs:
+              class: text-sm
+              style: 'display: inline-flex; flex-wrap: wrap; align-items: center; gap: 0.15rem; margin: 0.25rem 0 0.5rem; padding: 0.42rem 0.72rem;
+                background: #f8fafc; border: 1px solid #e2e8f0; border-radius: 0.45rem; font-size: 0.82rem; line-height: 1.45;'
+            children:
+            - $el: span
+              attrs:
+                style: 'color: #475569; font-weight: 500;'
+              children: 未启用 · 需安装/开启产品商城插件
+            - $el: span
+              attrs:
+                style: 'color: #94a3b8; margin: 0 0.4rem;'
+              children: ·
+            - $el: span
+              attrs:
+                style: 'color: #475569;'
+              children: '前台页面 '
+            - $el: a
+              attrs:
+                href: /products
+                target: _blank
+                style: 'color: #0284c7; text-decoration: underline;'
+              children: /products
+            - $el: span
+              attrs:
+                style: 'color: #94a3b8; margin: 0 0.4rem;'
+              children: ·
+            - $el: a
+              attrs:
+                href: https://www.halo.run/store/apps/app-q709480b
+                target: _blank
+                style: 'color: #0284c7;'
+              children: 应用市场
+          - $formkit: text
+            name: eyebrow
+            key: plugins_product_eyebrow
+            label: 页面标签
+            help: 产品商城首屏标题上方的小标签。
+            value: Hydro-Minim / Store
+          - $formkit: text
+            name: title
+            key: plugins_product_title
+            label: 页面标题
+            help: 产品商城列表页标题和浏览器标题。
+            value: 产品商城
+          - $formkit: textarea
+            name: description
+            key: plugins_product_description
+            label: 页面描述
+            help: 产品商城首屏标题下方的说明文案。
+            value: 浏览授权产品、实物商品和卡密商品，查看价格、库存和购买入口。
+          - $formkit: number
+            name: page_size
+            key: plugins_product_page_size
+            label: 每页数量
+            help: 产品商城列表每页展示的产品数量。
+            value: 12
+            min: 1
+            max: 60
+            step: 1
+          - $formkit: switch
+            name: show_category_filter
+            key: plugins_product_show_category_filter
+            label: 显示分类筛选
+            help: 开启后产品商城筛选栏展示产品分类选择器，依赖产品管理插件公开分类接口。
+            value: true
+          - $formkit: switch
+            name: show_versions
+            key: plugins_product_show_versions
+            label: 显示授权版本
+            help: 开启后授权产品详情页展示版本列表，依赖产品管理插件公开版本接口。
+            value: true
+          - $formkit: textarea
+            name: license_delivery_text
+            key: plugins_product_license_delivery_text
+            label: 授权产品交付说明
+            help: 授权产品详情页侧边交付说明。
+            value: 授权产品购买后在用户中心开通授权。
+          - $formkit: textarea
+            name: physical_delivery_text
+            key: plugins_product_physical_delivery_text
+            label: 实物商品交付说明
+            help: 实物商品详情页侧边交付说明。
+            value: 实物商品购买后进入用户中心完成收货信息和发货流程。
+          - $formkit: textarea
+            name: card_delivery_text
+            key: plugins_product_card_delivery_text
+            label: 卡密商品交付说明
+            help: 卡密商品详情页侧边交付说明。
+            value: 卡密商品购买后在用户中心查看交付结果。
+        - $formkit: group
+          name: safebox
+          label: 保险箱
+          children:
+          - $el: div
+            key: plugins_safebox_status
+            attrs:
+              class: text-sm
+              style: 'display: inline-flex; flex-wrap: wrap; align-items: center; gap: 0.15rem; margin: 0.25rem 0 0.5rem; padding: 0.42rem 0.72rem;
+                background: #f8fafc; border: 1px solid #e2e8f0; border-radius: 0.45rem; font-size: 0.82rem; line-height: 1.45;'
+            children:
+            - $el: span
+              attrs:
+                style: 'color: #475569; font-weight: 500;'
+              children: 未启用 · 需安装/开启保险箱插件
+            - $el: span
+              attrs:
+                style: 'color: #94a3b8; margin: 0 0.4rem;'
+              children: ·
+            - $el: a
+              attrs:
+                href: https://www.halo.run/store/apps/app-k3249623
+                target: _blank
+                style: 'color: #0284c7;'
+              children: 应用市场
+          - $formkit: switch
+            name: show_target_path
+            key: plugins_safebox_show_target_path
+            label: 显示返回路径
+            help: 开启后解锁页展示验证通过后将返回的资源路径，便于访客确认目标资源。
+            value: true
+          - $formkit: switch
+            name: show_unlock_note
+            key: plugins_safebox_show_unlock_note
+            label: 显示解锁说明
+            help: 开启后解锁表单底部显示密码仅用于本次访问验证的说明。
+            value: true
+          - $formkit: switch
+            name: autofocus_password
+            key: plugins_safebox_autofocus_password
+            label: 自动聚焦密码框
+            help: 开启后进入解锁页自动聚焦访问密码输入框，提高桌面端输入效率。
+            value: true
+  - group: advanced
+    label: 高级设置
+    formSchema:
+    - $formkit: group
+      name: inject
+      label: 代码注入
+      children:
+      - $el: div
+        key: advanced_inject_notice
+        attrs:
+          class: text-sm
+          style: 'display: inline-flex; flex-wrap: wrap; align-items: center; gap: 0.15rem; margin: 0.25rem 0 0.5rem; padding: 0.42rem 0.72rem;
+            background: #f0fdfa; border: 1px solid #99f6e4; border-radius: 0.45rem; font-size: 0.82rem; line-height: 1.45;'
+        children:
+        - $el: span
+          attrs:
+            style: 'color: #115e59; font-weight: 500;'
+          children: 自托管字体、全局深浅色系统与页面增强样式已内置于主题独立 CSS 模块；此处保持留空供自由扩展统计代码、Meta 标签或最高优先级自定义 CSS
+      - $formkit: code
+        name: head_html
+        key: advanced_inject_head_html
+        label: Head HTML
+        help: 注入到页面 head 中，适合放 meta、验证标签或第三方样式；错误代码会影响全站。
+        language: html
+        value: ''
+      - $formkit: code
+        name: footer_html
+        key: advanced_inject_footer_html
+        label: Footer HTML
+        help: 注入到页面底部，适合放统计代码或第三方挂件；请确认来源可信。
+        language: html
+        value: ''
+      - $formkit: code
+        name: code_css
+        key: advanced_inject_code_css
+        label: 自定义 CSS
+        help: 注入为全站自定义样式，只填写 CSS 内容，不需要包裹 style 标签。
+        language: css
+        value: ''
+      - $formkit: code
+        name: code_js
+        key: advanced_inject_code_js
+        label: 自定义 JavaScript
+        help: 注入为全站自定义脚本，只填写 JavaScript 内容，不需要包裹 script 标签。
+        language: javascript
+        value: ''

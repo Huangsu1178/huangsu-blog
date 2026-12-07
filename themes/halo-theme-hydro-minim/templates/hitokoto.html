@@ -1,0 +1,2024 @@
+<!doctype html>
+<html
+  th:lang="${#locale.toLanguageTag}"
+  th:style="|--hydro-light-bg:${theme.config.presentation?.color?.background_color ?: '#F3F3F3'}; --hydro-dark-bg:${theme.config.presentation?.color?.dark_background_color ?: '#101112'}; --hydro-coral-light:${theme.config.presentation?.color?.accent_color ?: '#FF6B6B'}; --hydro-coral-dark:${theme.config.presentation?.color?.dark_accent_color ?: theme.config.presentation?.color?.accent_color ?: '#FF8A8A'};|"
+  th:attr="
+    data-theme-default=${theme.config.presentation?.color?.color_scheme ?: 'auto'},
+    data-hydro-smooth-scroll=${theme.config.presentation?.motion == null or theme.config.presentation.motion.smooth_scroll != false},
+    data-hydro-motion=${(theme.config.presentation?.motion == null or theme.config.presentation.motion.enable_motion != false) ? 'on' : 'off'},
+    data-hydro-theme-transition=${theme.config.presentation?.motion == null or theme.config.presentation.motion.enable_theme_transition != false},
+    data-hydro-hero-motion=${theme.config.presentation?.motion == null or theme.config.presentation.motion.enable_hero_motion != false},
+    data-hydro-card-hover=${theme.config.presentation?.motion == null or theme.config.presentation.motion.enable_card_hover != false},
+    data-hydro-lightbox=${theme.config.presentation?.motion == null or theme.config.presentation.motion.enable_lightbox != false},
+    data-hydro-hitokoto-plugin-available=${pluginFinder.available('hitokoto-hub')},
+    data-hydro-hitokoto-embed-enabled=${theme.config.plugins?.hitokoto == null or theme.config.plugins.hitokoto.enable_embed != false}
+  "
+  xmlns:th="http://www.thymeleaf.org"
+>
+  <head>
+    <meta charset="UTF-8" />
+<meta http-equiv="X-UA-Compatible" content="IE=edge" />
+<meta name="viewport" content="width=device-width, initial-scale=1, maximum-scale=2" />
+<meta
+  name="theme-color"
+  media="(prefers-color-scheme: light)"
+  th:content="${theme.config.presentation?.color?.background_color ?: '#F3F3F3'}"
+/>
+<meta
+  name="theme-color"
+  media="(prefers-color-scheme: dark)"
+  th:content="${theme.config.presentation?.color?.dark_background_color ?: '#101112'}"
+/>
+<link
+  rel="icon"
+  type="image/svg+xml"
+  th:with="faviconHref = ${site.favicon ?: (theme.config.identity?.brand == null || #strings.isEmpty(theme.config.identity.brand.logo) ? #theme.assets('/brand/huangsu-station-mark.svg') : theme.config.identity.brand.logo)}"
+  th:href="${faviconHref}"
+/>
+<th:block
+  th:if="${not #strings.isEmpty(theme.config.advanced?.inject?.head_html)}"
+  th:utext="${theme.config.advanced.inject.head_html}"
+/>
+<script th:inline="javascript">
+  (() => {
+    try {
+      if ("scrollRestoration" in window.history) {
+        window.history.scrollRestoration = "manual";
+      }
+    } catch {
+      // Ignore history access failures in embedded browsers.
+    }
+
+    const root = document.documentElement;
+    const defaultMode =
+      root.dataset.themeDefault || /*[[${theme.config.presentation?.color?.color_scheme ?: 'auto'}]]*/ "auto";
+    let storedMode = null;
+    try {
+      storedMode = window.localStorage.getItem("hydro-color-scheme");
+    } catch {
+      storedMode = null;
+    }
+    const validMode = storedMode === "light" || storedMode === "dark" || storedMode === "auto" ? storedMode : null;
+    const requestedMode = validMode || defaultMode || "auto";
+    const prefersDark = window.matchMedia("(prefers-color-scheme: dark)").matches;
+    const resolvedMode = requestedMode === "dark" || (requestedMode === "auto" && prefersDark) ? "dark" : "light";
+    
+    root.dataset.hydroTheme = resolvedMode;
+    root.dataset.theme = resolvedMode;
+    root.dataset.mode = resolvedMode;
+    root.dataset.colorScheme = requestedMode;
+    root.style.colorScheme = resolvedMode;
+    root.classList.toggle("dark", resolvedMode === "dark");
+    root.classList.toggle("light", resolvedMode === "light");
+    root.classList.toggle("color-scheme-dark", requestedMode === "dark");
+    root.classList.toggle("color-scheme-light", requestedMode === "light");
+    root.classList.toggle("color-scheme-auto", requestedMode === "auto");
+    const themeBg = (root.style.getPropertyValue(resolvedMode === "dark" ? "--hydro-dark-bg" : "--hydro-light-bg") || (resolvedMode === "dark" ? "#101112" : "#F3F3F3")).trim();
+    document.querySelectorAll('meta[name="theme-color"]').forEach((m) => { m.removeAttribute("media"); m.setAttribute("content", themeBg); });
+  })();
+</script>
+
+    
+    <title th:text="|${theme.config.plugins?.hitokoto?.title ?: '轻言'} - ${site.title}|">轻言</title>
+    <meta
+      name="description"
+      th:if="${not #strings.isEmpty(theme.config.plugins?.hitokoto?.description)}"
+      th:content="${theme.config.plugins.hitokoto.description}"
+    />
+  
+    <script type="module" crossorigin src="/themes/halo-theme-hydro-minim/assets/modulepreload-polyfill-BM1gQmJw.js"></script>
+    <script type="module" crossorigin src="/themes/halo-theme-hydro-minim/assets/vendor~archives~author~bangumis~categories~category~doc-catalog~doc~docs~equipments~friends~uezd0z11-CpM0iNKJ.js"></script>
+    <script type="module" crossorigin src="/themes/halo-theme-hydro-minim/assets/main-0gV2zhOT.js?v=32"></script>
+    <link rel="stylesheet" crossorigin href="/themes/halo-theme-hydro-minim/assets/main-CnEKrXZL.css">
+    <th:block th:replace="~{modules/head-enhancements :: head}" />
+  </head>
+  <body
+    class="hydro-page"
+    th:attr="
+      data-smooth-scroll=${theme.config.presentation?.motion == null or theme.config.presentation.motion.smooth_scroll != false},
+      data-enable-motion=${theme.config.presentation?.motion == null or theme.config.presentation.motion.enable_motion != false},
+      data-theme-transition=${theme.config.presentation?.motion == null or theme.config.presentation.motion.enable_theme_transition != false},
+      data-enable-hero-motion=${theme.config.presentation?.motion == null or theme.config.presentation.motion.enable_hero_motion != false},
+      data-enable-card-hover=${theme.config.presentation?.motion == null or theme.config.presentation.motion.enable_card_hover != false},
+      data-enable-lightbox=${theme.config.presentation?.motion == null or theme.config.presentation.motion.enable_lightbox != false},
+      data-theme-to-light-label=${theme.config.presentation?.theme_toggle?.to_light_label ?: '切换为浅色模式'},
+      data-theme-to-dark-label=${theme.config.presentation?.theme_toggle?.to_dark_label ?: '切换为深色模式'},
+      data-allow-color-switch=${theme.config.navigation?.header == null or theme.config.navigation.header.allow_color_switch != false},
+      data-member-plugin-available=${pluginFinder.available('PluginMember')},
+      data-member-authenticated=${#authorization.expression('isAuthenticated()')},
+      data-back-to-top-threshold=${theme.config.navigation?.floating?.back_to_top_threshold ?: 100},
+      data-post-share-copied-text=${theme.config.content?.post?.share_copied_text ?: '已复制'},
+      data-post-share-copy-prompt-title=${theme.config.content?.post?.copy_prompt_title ?: '复制链接'},
+      data-post-upvote-error-text=${theme.config.content?.post?.upvote_error_text ?: '点赞失败，请稍后再试'},
+      data-moment-upvote-error-text=${theme.config.plugins?.moments?.upvote_error_text ?: (theme.config.content?.post?.upvote_error_text ?: '点赞失败，请稍后再试')},
+      data-doc-toc-empty-text=${theme.config.plugins?.docs?.toc_empty_text ?: '无目录'}
+    "
+  >
+    <canvas
+      th:if="${theme.config.presentation?.motion == null or (theme.config.presentation.motion.enable_motion != false and theme.config.presentation.motion.enable_background_particles != false)}"
+      th:attr="
+        data-hydro-particle-desktop-count=${theme.config.presentation?.motion?.background_particle_desktop_count ?: 65},
+        data-hydro-particle-mobile-count=${theme.config.presentation?.motion?.background_particle_mobile_count ?: 24},
+        data-hydro-particle-size=${theme.config.presentation?.motion?.background_particle_size ?: 100},
+        data-hydro-particle-opacity=${theme.config.presentation?.motion?.background_particle_opacity ?: 100},
+        data-hydro-particle-orbits=${theme.config.presentation?.motion == null or theme.config.presentation.motion.background_particle_orbits != false},
+        data-hydro-particle-pointer=${theme.config.presentation?.motion == null or theme.config.presentation.motion.background_particle_pointer != false},
+        data-hydro-particle-pointer-radius=${theme.config.presentation?.motion?.background_particle_pointer_radius ?: 180},
+        data-hydro-particle-pointer-strength=${theme.config.presentation?.motion?.background_particle_pointer_strength ?: 24}
+      "
+      class="hydro-particle-field"
+      data-hydro-background-particles
+      aria-hidden="true"
+    ></canvas>
+
+    <div
+      th:if="${theme.config.presentation?.motion == null or theme.config.presentation.motion.show_grain != false}"
+      class="grain-overlay"
+      aria-hidden="true"
+    ></div>
+
+    <th:block th:replace="~{modules/header}" />
+
+    <main>
+      <style>
+        .hydro-hk-v2 {
+          --hk-layer: var(--hydro-home-layer, var(--hydro-surface));
+          --hk-layer-soft: var(--hydro-home-layer-soft, var(--hydro-surface-soft));
+          padding: clamp(5.2rem, 6.6vw, 6.1rem) 0 clamp(4rem, 6vw, 5.5rem);
+          position: relative;
+        }
+        :root[data-hydro-theme="dark"] .hydro-hk-v2 {
+          --hk-layer: rgb(var(--hydro-glass-rgb) / 4.2%);
+          --hk-layer-soft: rgb(var(--hydro-glass-rgb) / 2%);
+        }
+
+        /* 首页同源清透描边卡片表面 */
+        .hydro-hk-surface {
+          --hydro-glass-pointer-x: 50%;
+          --hydro-glass-pointer-y: 50%;
+          border: 1px solid var(--hydro-line);
+          border-radius: 1.2rem;
+          background:
+            radial-gradient(
+              circle 16rem at var(--hydro-glass-pointer-x) var(--hydro-glass-pointer-y),
+              rgb(var(--hydro-coral-rgb) / var(--hydro-glass-spotlight-alpha, 9%)),
+              transparent 62%
+            ),
+            var(--hk-layer);
+          box-shadow: var(--hydro-glass-highlight), var(--hydro-content-shadow);
+          position: relative;
+          overflow: hidden;
+          transition:
+            border-color 0.28s var(--hydro-content-ease),
+            transform 0.3s var(--hydro-content-ease),
+            box-shadow 0.3s var(--hydro-content-ease);
+        }
+        :root:not([data-hydro-theme="dark"]) .hydro-hk-surface {
+          box-shadow:
+            inset 0 1px 0 #ffffffc2,
+            0 0 0 1px rgb(var(--hydro-teal-rgb) / 3%),
+            0 18px 56px rgb(var(--hydro-shadow-rgb) / 5%);
+        }
+        :root[data-hydro-theme="dark"] .hydro-hk-surface {
+          border-color: rgb(255 255 255 / 11%);
+          box-shadow:
+            inset 0 1px 0 rgb(255 255 255 / 7.5%),
+            0 18px 48px rgb(0 0 0 / 34%);
+        }
+
+        /* 1. 首屏双栏舞台（对齐首页 & Steam 页） */
+        .hydro-hk-stage {
+          display: grid;
+          grid-template-columns: minmax(0, 1.48fr) minmax(20rem, 0.92fr);
+          gap: clamp(1rem, 2vw, 1.45rem);
+          align-items: stretch;
+        }
+
+        /* 左卡：主句阅读舞台 */
+        .hydro-hk-main-card {
+          padding: clamp(1.35rem, 2.6vw, 2rem);
+          display: flex;
+          flex-direction: column;
+          justify-content: space-between;
+          min-height: clamp(23rem, 34vw, 27.5rem);
+          background:
+            radial-gradient(circle at 88% 12%, rgb(var(--hydro-teal-rgb) / 8%), transparent 46%),
+            radial-gradient(circle at 12% 88%, rgb(var(--hydro-coral-rgb) / 6%), transparent 44%),
+            radial-gradient(
+              circle 18rem at var(--hydro-glass-pointer-x) var(--hydro-glass-pointer-y),
+              rgb(var(--hydro-coral-rgb) / var(--hydro-glass-spotlight-alpha, 9%)),
+              transparent 62%
+            ),
+            var(--hk-layer);
+        }
+        .hydro-hk-main-card::before {
+          content: "";
+          position: absolute;
+          right: -3rem;
+          bottom: -4rem;
+          width: 14rem;
+          height: 14rem;
+          border-radius: 50%;
+          border: 1px solid rgb(var(--hydro-teal-rgb) / 14%);
+          pointer-events: none;
+        }
+        .hydro-hk-main-card::after {
+          content: "";
+          position: absolute;
+          left: -2.5rem;
+          top: -3rem;
+          width: 9rem;
+          height: 9rem;
+          border-radius: 50%;
+          border: 1px solid rgb(var(--hydro-coral-rgb) / 10%);
+          pointer-events: none;
+        }
+
+        /* 自动轮播顶部细进度条 */
+        .hydro-hk-progress {
+          position: absolute;
+          top: 0;
+          left: 0;
+          right: 0;
+          height: 2px;
+          background: transparent;
+          overflow: hidden;
+          z-index: 3;
+        }
+        .hydro-hk-progress i {
+          display: block;
+          height: 100%;
+          width: 0%;
+          background: linear-gradient(90deg, var(--hydro-teal), var(--hydro-coral));
+          transition: width 0.2s linear;
+        }
+
+        .hydro-hk-main-top {
+          position: relative;
+          z-index: 2;
+          display: flex;
+          align-items: center;
+          justify-content: space-between;
+          gap: 0.65rem;
+          flex-wrap: wrap;
+        }
+        .hydro-hk-main-badges {
+          display: inline-flex;
+          align-items: center;
+          gap: 0.45rem;
+          flex-wrap: wrap;
+        }
+        .hydro-hk-eyebrow {
+          border: 1px solid rgb(var(--hydro-ink-rgb) / 10%);
+          color: rgb(var(--hydro-ink-rgb) / 56%);
+          letter-spacing: 0.08em;
+          text-transform: uppercase;
+          border-radius: 999px;
+          padding: 0.28rem 0.68rem;
+          font-size: 0.68rem;
+          font-weight: 700;
+          line-height: 1;
+        }
+        .hydro-hk-cat-pill {
+          border: 1px solid rgb(var(--hydro-teal-rgb) / 36%);
+          background: rgb(var(--hydro-teal-rgb) / 10%);
+          color: var(--hydro-solid);
+          border-radius: 999px;
+          padding: 0.28rem 0.7rem;
+          font-size: 0.72rem;
+          font-weight: 700;
+          line-height: 1;
+        }
+        .hydro-hk-main-meta {
+          display: inline-flex;
+          align-items: center;
+          gap: 0.5rem;
+          flex-wrap: wrap;
+        }
+        .hydro-hk-index {
+          font-family: var(--hydro-font-mono);
+          font-size: 0.72rem;
+          color: rgb(var(--hydro-ink-rgb) / 48%);
+          font-weight: 700;
+        }
+        .hydro-hk-mini-btn {
+          border: 1px solid var(--hydro-line-soft);
+          background: var(--hk-layer-soft);
+          color: var(--hydro-muted);
+          border-radius: 999px;
+          padding: 0.24rem 0.62rem;
+          font-size: 0.7rem;
+          font-weight: 600;
+          cursor: pointer;
+          display: inline-flex;
+          align-items: center;
+          gap: 0.3rem;
+          transition: border-color 0.2s, color 0.2s, background-color 0.2s;
+        }
+        .hydro-hk-mini-btn:hover,
+        .hydro-hk-mini-btn.is-active {
+          color: var(--hydro-solid);
+          border-color: var(--hydro-highlight-line);
+          background: var(--hydro-highlight-soft);
+        }
+        .hydro-hk-kbd {
+          font-family: var(--hydro-font-mono);
+          font-size: 0.65rem;
+          color: rgb(var(--hydro-ink-rgb) / 44%);
+          border: 1px solid var(--hydro-line-soft);
+          border-radius: 0.36rem;
+          padding: 0.12rem 0.38rem;
+          line-height: 1.2;
+        }
+
+        /* 中央金句区 */
+        .hydro-hk-quote-body {
+          position: relative;
+          z-index: 2;
+          margin: clamp(1.4rem, 3vw, 2.2rem) 0;
+          padding: 0.5rem clamp(0.25rem, 1.5vw, 1.2rem);
+          display: flex;
+          flex-direction: column;
+          justify-content: center;
+          gap: 1.15rem;
+        }
+        .hydro-hk-quote-mark {
+          font-family: ui-serif, Georgia, "Songti SC", serif;
+          font-size: 2.8rem;
+          line-height: 0.6;
+          color: rgb(var(--hydro-coral-rgb) / 36%);
+          user-select: none;
+        }
+        .hydro-hk-quote-text {
+          margin: 0;
+          font-family: var(--hydro-font-literary, "LXGW WenKai Screen", "HarmonyOS Sans", serif);
+          font-size: clamp(1.36rem, 2.4vw, 2rem);
+          font-weight: 400;
+          line-height: 1.88;
+          letter-spacing: 0.025em;
+          color: var(--hydro-solid);
+          min-height: 3.7rem;
+          transition: opacity 0.26s var(--hydro-content-ease), transform 0.32s var(--hydro-content-ease);
+          word-break: break-word;
+        }
+        .hydro-hk-quote-text.is-swapping {
+          opacity: 0;
+          transform: translateY(6px);
+        }
+        .hydro-hk-quote-cursor {
+          display: inline-block;
+          width: 2px;
+          height: 1.15em;
+          margin-left: 3px;
+          vertical-align: -0.15em;
+          background: var(--hydro-coral);
+          animation: hydro-hk-blink 0.9s steps(1) infinite;
+        }
+        @keyframes hydro-hk-blink {
+          50% { opacity: 0; }
+        }
+        .hydro-hk-quote-attribution {
+          display: flex;
+          align-items: center;
+          justify-content: space-between;
+          gap: 0.75rem;
+          flex-wrap: wrap;
+          font-size: 0.88rem;
+          color: var(--hydro-muted);
+        }
+        .hydro-hk-quote-author {
+          display: inline-flex;
+          align-items: center;
+          gap: 0.45rem;
+          flex-wrap: wrap;
+        }
+        .hydro-hk-quote-author::before {
+          content: "";
+          display: inline-block;
+          width: 1.35rem;
+          height: 1px;
+          background: rgb(var(--hydro-ink-rgb) / 28%);
+        }
+        .hydro-hk-quote-author strong {
+          color: var(--hydro-ink);
+          font-weight: 600;
+        }
+        .hydro-hk-source-link {
+          font-size: 0.78rem;
+          color: var(--hydro-link-text);
+          text-decoration: none;
+          border-bottom: 1px solid var(--hydro-link-underline);
+        }
+        .hydro-hk-source-link[hidden] {
+          display: none;
+        }
+
+        /* 底部胶囊操作栏 */
+        .hydro-hk-actions {
+          position: relative;
+          z-index: 2;
+          display: flex;
+          align-items: center;
+          justify-content: space-between;
+          gap: 0.65rem;
+          flex-wrap: wrap;
+          padding-top: 1rem;
+          border-top: 1px solid var(--hydro-line-soft);
+        }
+        .hydro-hk-action-group {
+          display: inline-flex;
+          align-items: center;
+          gap: 0.5rem;
+          flex-wrap: wrap;
+        }
+        .hydro-hk-btn {
+          border: 1px solid var(--hydro-line);
+          background: linear-gradient(145deg, rgb(var(--hydro-glass-rgb) / 2%), transparent), var(--hk-layer);
+          box-shadow: inset 0 1px 0 rgb(var(--hydro-glass-rgb) / 9%);
+          color: var(--hydro-solid);
+          border-radius: 999px;
+          min-height: 2.3rem;
+          padding: 0.38rem 0.88rem;
+          font-size: 0.8rem;
+          font-weight: 600;
+          display: inline-flex;
+          align-items: center;
+          gap: 0.4rem;
+          cursor: pointer;
+          transition:
+            border-color 0.24s var(--hydro-content-ease),
+            transform 0.24s var(--hydro-content-ease),
+            background-color 0.24s var(--hydro-content-ease),
+            color 0.24s;
+        }
+        .hydro-hk-btn svg {
+          width: 0.9rem;
+          height: 0.9rem;
+          fill: none;
+          stroke: currentColor;
+          stroke-width: 2;
+          stroke-linecap: round;
+          stroke-linejoin: round;
+          flex-shrink: 0;
+        }
+        .hydro-hk-btn:hover:not(:disabled) {
+          transform: translateY(-1px);
+          border-color: var(--hydro-line-strong);
+        }
+        .hydro-hk-btn:disabled {
+          opacity: 0.42;
+          cursor: not-allowed;
+        }
+        .hydro-hk-btn--primary {
+          background: linear-gradient(145deg, rgb(var(--hydro-coral-rgb) / 10%), transparent), var(--hk-layer);
+          border-color: rgb(var(--hydro-coral-rgb) / 34%);
+        }
+        .hydro-hk-btn--primary:hover:not(:disabled) {
+          border-color: var(--hydro-coral);
+          background: rgb(var(--hydro-coral-rgb) / 14%);
+        }
+        .hydro-hk-btn--teal {
+          background: linear-gradient(145deg, rgb(var(--hydro-teal-rgb) / 9%), transparent), var(--hk-layer);
+          border-color: rgb(var(--hydro-teal-rgb) / 30%);
+        }
+        .hydro-hk-btn--like.is-liked {
+          border-color: rgb(var(--hydro-coral-rgb) / 48%);
+          background: rgb(var(--hydro-coral-rgb) / 12%);
+          color: var(--hydro-coral);
+        }
+        .hydro-hk-btn--like.is-liked svg {
+          fill: currentColor;
+        }
+        .hydro-hk-btn.is-spinning svg {
+          animation: hydro-hk-spin 0.75s linear infinite;
+        }
+        @keyframes hydro-hk-spin {
+          to { transform: rotate(360deg); }
+        }
+
+        /* 右卡：词库分类 + 刚刚偶遇 */
+        .hydro-hk-side-card {
+          display: flex;
+          flex-direction: column;
+        }
+        .hydro-hk-side-head {
+          border-bottom: 1px solid rgb(var(--hydro-ink-rgb) / 9%);
+          padding: 0.88rem 1.1rem;
+          display: flex;
+          align-items: center;
+          gap: 0.55rem;
+        }
+        .hydro-hk-side-head > span {
+          color: var(--hydro-teal);
+          font-size: 0.85rem;
+        }
+        .hydro-hk-side-head h2 {
+          margin: 0;
+          font-size: 0.92rem;
+          font-weight: 700;
+          flex: 1;
+        }
+        .hydro-hk-side-count {
+          font-family: var(--hydro-font-mono);
+          font-size: 0.72rem;
+          color: var(--hydro-muted);
+        }
+        .hydro-hk-side-body {
+          padding: 1rem 1.1rem 1.05rem;
+          display: flex;
+          flex-direction: column;
+          gap: 1rem;
+          flex: 1;
+          justify-content: space-between;
+        }
+        .hydro-hk-cats {
+          display: flex;
+          flex-wrap: wrap;
+          gap: 0.42rem;
+        }
+        .hydro-hk-cat-btn {
+          border: 1px solid var(--hydro-line);
+          background: var(--hk-layer-soft);
+          color: var(--hydro-muted);
+          border-radius: 999px;
+          padding: 0.3rem 0.68rem;
+          font-size: 0.76rem;
+          font-weight: 600;
+          cursor: pointer;
+          display: inline-flex;
+          align-items: baseline;
+          gap: 0.28rem;
+          text-decoration: none;
+          transition:
+            border-color 0.2s,
+            background-color 0.2s,
+            color 0.2s,
+            transform 0.2s var(--hydro-content-ease);
+        }
+        .hydro-hk-cat-btn sup {
+          font-family: var(--hydro-font-mono);
+          font-size: 0.62rem;
+          opacity: 0.65;
+        }
+        .hydro-hk-cat-btn:hover {
+          color: var(--hydro-solid);
+          border-color: var(--hydro-line-strong);
+          transform: translateY(-1px);
+        }
+        .hydro-hk-cat-btn.is-active {
+          border-color: var(--hydro-highlight-line);
+          background: var(--hydro-highlight-soft);
+          color: var(--hydro-solid);
+        }
+
+        /* 刚刚偶遇历史足迹（复刻首页 hydro-hero-list 精致清单） */
+        .hydro-hk-history__label {
+          font-size: 0.68rem;
+          font-weight: 700;
+          letter-spacing: 0.12em;
+          text-transform: uppercase;
+          color: rgb(var(--hydro-ink-rgb) / 44%);
+          margin: 0 0 0.42rem;
+        }
+        .hydro-hk-history {
+          list-style: none;
+          margin: 0;
+          padding: 0;
+          border: 1px solid var(--hydro-line-soft);
+          border-radius: 0.82rem;
+          background: var(--hk-layer-soft);
+          overflow: hidden;
+        }
+        .hydro-hk-history li + li {
+          border-top: 1px solid var(--hydro-line-soft);
+        }
+        .hydro-hk-history button {
+          width: 100%;
+          border: 0;
+          background: transparent;
+          text-align: left;
+          padding: 0.58rem 0.76rem;
+          display: grid;
+          grid-template-columns: 1.45rem minmax(0, 1fr) auto;
+          align-items: center;
+          gap: 0.55rem;
+          cursor: pointer;
+          color: inherit;
+          transition: background-color 0.2s, opacity 0.25s;
+        }
+        .hydro-hk-history:hover button {
+          opacity: 0.48;
+        }
+        .hydro-hk-history button:hover {
+          opacity: 1;
+          background: rgb(var(--hydro-coral-rgb) / 5%);
+        }
+        .hydro-hk-history__idx {
+          font-family: var(--hydro-font-mono);
+          font-size: 0.7rem;
+          color: rgb(var(--hydro-ink-rgb) / 42%);
+          font-weight: 700;
+        }
+        .hydro-hk-history__txt {
+          font-size: 0.8rem;
+          color: var(--hydro-ink);
+          white-space: nowrap;
+          overflow: hidden;
+          text-overflow: ellipsis;
+        }
+        .hydro-hk-history__cat {
+          font-size: 0.66rem;
+          color: var(--hydro-muted);
+          white-space: nowrap;
+        }
+
+        /* 2. 中段：此刻偶遇 6 卡拾句流 */
+        .hydro-hk-block {
+          margin-top: clamp(2rem, 3.8vw, 2.8rem);
+        }
+        .hydro-hk-block__head {
+          display: flex;
+          align-items: flex-end;
+          justify-content: space-between;
+          gap: 1rem;
+          flex-wrap: wrap;
+          margin-bottom: 1.1rem;
+          padding-bottom: 0.72rem;
+          border-bottom: 1px solid var(--hydro-line-soft);
+        }
+        .hydro-hk-block__title-wrap {
+          display: flex;
+          align-items: baseline;
+          gap: 0.7rem;
+          flex-wrap: wrap;
+        }
+        .hydro-hk-block__title {
+          margin: 0;
+          font-size: clamp(1.25rem, 2.1vw, 1.6rem);
+          font-weight: 700;
+          letter-spacing: -0.02em;
+        }
+        .hydro-hk-block__sub {
+          font-size: 0.72rem;
+          font-weight: 700;
+          letter-spacing: 0.1em;
+          text-transform: uppercase;
+          color: rgb(var(--hydro-ink-rgb) / 44%);
+        }
+
+        .hydro-hk-gallery {
+          display: grid;
+          grid-template-columns: repeat(3, minmax(0, 1fr));
+          gap: 0.95rem;
+        }
+        .hydro-hk-card {
+          padding: 0.55rem;
+          border-radius: 1.05rem;
+          display: flex;
+          flex-direction: column;
+          cursor: pointer;
+        }
+        .hydro-hk-card:hover {
+          transform: translateY(-3px);
+          border-color: var(--hydro-highlight-line);
+        }
+        .hydro-hk-card__inner {
+          border: 1px solid var(--hydro-line-soft);
+          border-radius: 0.74rem;
+          padding: 0.9rem 0.95rem 0.82rem;
+          display: flex;
+          flex-direction: column;
+          gap: 0.75rem;
+          flex: 1;
+          background: var(--hk-layer-soft);
+        }
+        .hydro-hk-card__top {
+          display: flex;
+          align-items: center;
+          justify-content: space-between;
+          gap: 0.5rem;
+        }
+        .hydro-hk-card__num {
+          font-family: var(--hydro-font-mono);
+          font-size: 0.7rem;
+          font-weight: 700;
+          color: rgb(var(--hydro-ink-rgb) / 42%);
+        }
+        .hydro-hk-card__tag {
+          border: 1px solid var(--hydro-line-soft);
+          border-radius: 999px;
+          padding: 0.14rem 0.5rem;
+          font-size: 0.66rem;
+          font-weight: 600;
+          color: var(--hydro-muted);
+        }
+        .hydro-hk-card__quote {
+          margin: 0;
+          font-family: var(--hydro-font-literary, "LXGW WenKai Screen", "HarmonyOS Sans", serif);
+          font-size: 0.98rem;
+          line-height: 1.78;
+          color: var(--hydro-solid);
+          display: -webkit-box;
+          -webkit-line-clamp: 4;
+          -webkit-box-orient: vertical;
+          overflow: hidden;
+          flex: 1;
+        }
+        .hydro-hk-card__foot {
+          display: flex;
+          align-items: center;
+          justify-content: space-between;
+          gap: 0.5rem;
+          padding-top: 0.6rem;
+          border-top: 1px solid var(--hydro-line-soft);
+          font-size: 0.74rem;
+          color: var(--hydro-muted);
+        }
+        .hydro-hk-card__author {
+          white-space: nowrap;
+          overflow: hidden;
+          text-overflow: ellipsis;
+          min-width: 0;
+        }
+        .hydro-hk-card__ops {
+          display: inline-flex;
+          align-items: center;
+          gap: 0.25rem;
+          flex-shrink: 0;
+        }
+        .hydro-hk-card__op {
+          border: 1px solid transparent;
+          background: transparent;
+          color: var(--hydro-muted);
+          border-radius: 999px;
+          padding: 0.18rem 0.45rem;
+          font-size: 0.7rem;
+          cursor: pointer;
+          transition: color 0.18s, border-color 0.18s, background-color 0.18s;
+        }
+        .hydro-hk-card__op:hover {
+          color: var(--hydro-solid);
+          border-color: var(--hydro-line);
+          background: var(--hk-layer);
+        }
+
+        /* 3. 折叠嵌入生成器 */
+        .hydro-hk-embed-fold {
+          margin-top: 2rem;
+          border-radius: 1rem;
+        }
+        .hydro-hk-embed-fold summary {
+          list-style: none;
+          cursor: pointer;
+          padding: 0.88rem 1.15rem;
+          display: flex;
+          align-items: center;
+          justify-content: space-between;
+          gap: 1rem;
+          font-size: 0.84rem;
+          font-weight: 700;
+          color: var(--hydro-ink);
+          user-select: none;
+        }
+        .hydro-hk-embed-fold summary::-webkit-details-marker {
+          display: none;
+        }
+        .hydro-hk-embed-fold summary:hover {
+          background: rgb(var(--hydro-coral-rgb) / 4%);
+        }
+        .hydro-hk-embed-body {
+          border-top: 1px solid var(--hydro-line-soft);
+          padding: 1.15rem;
+          display: grid;
+          grid-template-columns: minmax(0, 1.1fr) minmax(0, 0.9fr);
+          gap: 1rem;
+        }
+        .hydro-hk-embed-panel {
+          display: flex;
+          flex-direction: column;
+          gap: 0.75rem;
+        }
+        .hydro-hk-embed-panel label.hydro-hk-field-label {
+          font-size: 0.74rem;
+          font-weight: 700;
+          color: var(--hydro-muted);
+          display: block;
+          margin-bottom: 0.35rem;
+        }
+        .hydro-hk-embed-code {
+          margin: 0;
+          padding: 0.85rem;
+          border-radius: 0.72rem;
+          border: 1px solid var(--hydro-line-soft);
+          background: var(--hk-layer-soft);
+          font-family: var(--hydro-font-mono);
+          font-size: 0.74rem;
+          line-height: 1.6;
+          white-space: pre-wrap;
+          word-break: break-all;
+          color: var(--hydro-ink);
+        }
+
+        /* 通用毛玻璃弹窗（分享卡片 / 投递轻言）—— 挂载至 body 彻底脱离 <main> 层叠上下文 */
+        .hydro-hk-modal {
+          --hk-layer: var(--hydro-home-layer, var(--hydro-surface));
+          --hk-layer-soft: var(--hydro-home-layer-soft, var(--hydro-surface-soft));
+          position: fixed;
+          inset: 0;
+          z-index: 2000;
+          display: grid;
+          place-items: center;
+          padding: clamp(0.85rem, 2.6vh, 1.5rem) 1rem;
+          overflow-y: auto;
+          background: rgb(var(--hydro-shadow-rgb) / 48%);
+          backdrop-filter: blur(10px) saturate(140%);
+          -webkit-backdrop-filter: blur(10px) saturate(140%);
+          user-select: none;
+          -webkit-user-select: none;
+        }
+        :root[data-hydro-theme="dark"] .hydro-hk-modal {
+          --hk-layer: rgb(var(--hydro-glass-rgb) / 4.2%);
+          --hk-layer-soft: rgb(var(--hydro-glass-rgb) / 2.5%);
+          background: rgb(0 0 0 / 62%);
+        }
+        .hydro-hk-modal[hidden] {
+          display: none;
+        }
+        @keyframes hydro-hk-modal-in {
+          from {
+            opacity: 0;
+            transform: translate3d(0, 12px, 0) scale(0.975);
+          }
+          to {
+            opacity: 1;
+            transform: translate3d(0, 0, 0) scale(1);
+          }
+        }
+        .hydro-hk-modal:not([hidden]) .hydro-hk-modal__panel {
+          animation: hydro-hk-modal-in 0.24s cubic-bezier(0.22, 1, 0.36, 1) both;
+        }
+        .hydro-hk-modal__panel {
+          width: min(30.5rem, 100%);
+          max-height: calc(100dvh - 2rem);
+          overflow-y: auto;
+          overscroll-behavior: contain;
+          border-radius: 1.2rem;
+          border: 1px solid var(--hydro-line-strong);
+          background: rgb(var(--hydro-paper-rgb) / 96%);
+          box-shadow:
+            inset 0 1px 0 rgb(255 255 255 / 92%),
+            0 24px 72px rgb(var(--hydro-shadow-rgb) / 24%);
+          padding: 1.05rem 1.25rem 1.15rem;
+          display: flex;
+          flex-direction: column;
+          gap: 0.85rem;
+        }
+        .hydro-hk-modal__panel--share {
+          overflow: hidden;
+        }
+        :root[data-hydro-theme="dark"] .hydro-hk-modal__panel {
+          background: rgb(22 24 28 / 96%);
+          border-color: rgb(255 255 255 / 14%);
+          box-shadow:
+            inset 0 1px 0 rgb(255 255 255 / 10%),
+            0 28px 72px rgb(0 0 0 / 58%);
+        }
+        .hydro-hk-modal__head {
+          display: flex;
+          align-items: center;
+          justify-content: space-between;
+          gap: 0.75rem;
+          padding-bottom: 0.65rem;
+          border-bottom: 1px solid var(--hydro-line-soft);
+          flex-shrink: 0;
+        }
+        .hydro-hk-modal__head h3 {
+          margin: 0;
+          font-size: 0.96rem;
+          font-weight: 700;
+          color: var(--hydro-solid);
+          letter-spacing: -0.01em;
+        }
+        .hydro-hk-modal__close {
+          width: 2rem;
+          height: 2rem;
+          border-radius: 50%;
+          border: 1px solid var(--hydro-line);
+          background: var(--hk-layer-soft);
+          color: var(--hydro-muted);
+          cursor: pointer;
+          display: inline-grid;
+          place-items: center;
+          padding: 0;
+          flex-shrink: 0;
+          transition: border-color 0.2s ease, background-color 0.2s ease, color 0.2s ease, transform 0.2s ease;
+        }
+        .hydro-hk-modal__close svg {
+          width: 0.95rem;
+          height: 0.95rem;
+          fill: none;
+          stroke: currentColor;
+          stroke-width: 2;
+          stroke-linecap: round;
+        }
+        .hydro-hk-modal__close:hover,
+        .hydro-hk-modal__close:focus-visible {
+          color: var(--hydro-solid);
+          border-color: rgb(var(--hydro-coral-rgb) / 45%);
+          background: rgb(var(--hydro-coral-rgb) / 10%);
+          transform: rotate(90deg);
+          outline: none;
+        }
+        .hydro-hk-share-preview {
+          border-radius: 0.85rem;
+          border: 1px solid var(--hydro-line-soft);
+          background: var(--hk-layer-soft);
+          flex: 1 1 auto;
+          min-height: 11rem;
+          display: grid;
+          place-items: center;
+          padding: 0.6rem;
+          overflow: hidden;
+          position: relative;
+        }
+        .hydro-hk-share-preview img {
+          max-width: 100%;
+          max-height: min(62dvh, 30rem);
+          width: auto;
+          height: auto;
+          object-fit: contain;
+          border-radius: 0.55rem;
+          display: block;
+          -webkit-user-drag: none;
+          user-drag: none;
+          transition: opacity 0.24s ease;
+        }
+        .hydro-hk-share-preview.is-loading img {
+          opacity: 0.36;
+        }
+        .hydro-hk-modal__foot {
+          display: flex;
+          align-items: center;
+          justify-content: space-between;
+          gap: 0.6rem;
+          flex-wrap: wrap;
+          flex-shrink: 0;
+        }
+        .hydro-hk-modal__foot a.hydro-hk-btn {
+          text-decoration: none;
+        }
+        .hydro-hk-form {
+          display: grid;
+          gap: 0.8rem;
+        }
+        .hydro-hk-form label {
+          display: grid;
+          gap: 0.32rem;
+          font-size: 0.78rem;
+          font-weight: 600;
+          color: var(--hydro-ink);
+        }
+        .hydro-hk-form input,
+        .hydro-hk-form select,
+        .hydro-hk-form textarea {
+          width: 100%;
+          border-radius: 0.68rem;
+          border: 1px solid var(--hydro-form-border, var(--hydro-line));
+          background: var(--hydro-form-bg, var(--hk-layer-soft));
+          color: var(--hydro-solid);
+          padding: 0.55rem 0.78rem;
+          font-size: 0.84rem;
+          font-family: inherit;
+          outline: none;
+        }
+        .hydro-hk-form input:focus,
+        .hydro-hk-form select:focus,
+        .hydro-hk-form textarea:focus {
+          border-color: var(--hydro-focus-border);
+          box-shadow: var(--hydro-focus-shadow);
+        }
+        .hydro-hk-form select option {
+          background: var(--hydro-bg);
+          color: var(--hydro-solid);
+        }
+        .hydro-hk-form-row {
+          display: grid;
+          grid-template-columns: 1fr 1fr;
+          gap: 0.7rem;
+        }
+
+        /* Toast 轻提示 */
+        .hydro-hk-toast {
+          position: fixed;
+          left: 50%;
+          bottom: 2rem;
+          transform: translate(-50%, 14px);
+          z-index: 2100;
+          padding: 0.55rem 1.05rem;
+          border-radius: 999px;
+          border: 1px solid var(--hydro-line-strong);
+          background: rgb(var(--hydro-paper-rgb) / 94%);
+          color: var(--hydro-solid);
+          box-shadow: 0 12px 32px rgb(var(--hydro-shadow-rgb) / 16%);
+          font-size: 0.8rem;
+          font-weight: 600;
+          opacity: 0;
+          pointer-events: none;
+          user-select: none;
+          -webkit-user-select: none;
+          transition: opacity 0.2s, transform 0.24s var(--hydro-content-ease);
+        }
+        .hydro-hk-toast.is-show {
+          opacity: 1;
+          transform: translate(-50%, 0);
+        }
+
+        .hydro-hk-skeleton {
+          border-radius: 0.85rem;
+          background: linear-gradient(
+            90deg,
+            rgb(var(--hydro-ink-rgb) / 5%) 25%,
+            rgb(var(--hydro-ink-rgb) / 10%) 50%,
+            rgb(var(--hydro-ink-rgb) / 5%) 75%
+          );
+          background-size: 200% 100%;
+          animation: hydro-hk-shimmer 1.4s ease-in-out infinite;
+        }
+        @keyframes hydro-hk-shimmer {
+          0% { background-position: 200% 0; }
+          100% { background-position: -200% 0; }
+        }
+
+        @media (max-width: 1024px) {
+          .hydro-hk-stage {
+            grid-template-columns: 1fr;
+          }
+          .hydro-hk-gallery {
+            grid-template-columns: repeat(2, minmax(0, 1fr));
+          }
+          .hydro-hk-embed-body {
+            grid-template-columns: 1fr;
+          }
+        }
+        @media (max-width: 640px) {
+          .hydro-hk-v2 {
+            padding-top: calc(4.75rem + env(safe-area-inset-top));
+          }
+          .hydro-hk-gallery {
+            grid-template-columns: 1fr;
+          }
+          .hydro-hk-form-row {
+            grid-template-columns: 1fr;
+          }
+          .hydro-hk-kbd {
+            display: none;
+          }
+        }
+      </style>
+
+      <section
+        class="hydro-hk-v2"
+        th:with="
+          hitokotoConfig=${theme.config.plugins?.hitokoto},
+          hasHitokotoPlugin=${pluginFinder.available('hitokoto-hub')},
+          isSinglePageRoute=${singlePage != null},
+          pageBaseUrl=${isSinglePageRoute ? singlePage.status.permalink : '/hitokoto'},
+          currentCategory=${param.category != null and not #lists.isEmpty(param.category) ? param.category[0] : ''},
+          hitokotoCategories=${hasHitokotoPlugin and hitokotoFinder != null ? hitokotoFinder.listCategories() : null}
+        "
+        th:attr="
+          data-hydro-hitokoto-v2=${hasHitokotoPlugin ? 'true' : null},
+          data-base-url=${pageBaseUrl},
+          data-init-category=${currentCategory},
+          data-enable-like=${hitokotoConfig == null or hitokotoConfig.enable_like != false},
+          data-default-effect=${hitokotoConfig?.display_effect ?: 'typewriter'},
+          data-auto-refresh-seconds=${hitokotoConfig?.auto_refresh_seconds ?: 0}
+        "
+      >
+        <div class="hydro-container">
+          <div class="hydro-plugin-notice" th:if="${not hasHitokotoPlugin}">
+            <strong>需要安装轻言插件</strong>
+            <span class="hydro-plugin-notice__body">请安装并启用「轻言（Hitokoto Hub）」插件以展示句子与分类数据。</span>
+          </div>
+
+          <th:block th:if="${hasHitokotoPlugin}">
+            <!-- 1. 首屏双栏舞台：左沉浸金句卡 + 右词库分类与历史 -->
+            <div class="hydro-hk-stage">
+              <article class="hydro-hk-surface hydro-hk-main-card" data-hk-spotlight>
+                <div class="hydro-hk-progress" aria-hidden="true"><i data-hk-progress-bar></i></div>
+
+                <div class="hydro-hk-main-top">
+                  <div class="hydro-hk-main-badges">
+                    <span class="hydro-hk-eyebrow" th:text="|${hitokotoConfig?.title ?: '轻言'} / Lite Words|">轻言 / Lite Words</span>
+                    <span class="hydro-hk-cat-pill" data-hk-cat-label>全部</span>
+                  </div>
+                  <div class="hydro-hk-main-meta">
+                    <span class="hydro-hk-index" data-hk-index>H·--</span>
+                    <button type="button" class="hydro-hk-mini-btn" data-hk-effect-toggle title="切换显示动效">逐字</button>
+                    <button type="button" class="hydro-hk-mini-btn" data-hk-autoplay title="每 15 秒自动换句">自动</button>
+                    <span class="hydro-hk-kbd" title="按空格键快速换一句">Space</span>
+                  </div>
+                </div>
+
+                <div class="hydro-hk-quote-body" aria-live="polite">
+                  <span class="hydro-hk-quote-mark" aria-hidden="true">“</span>
+                  <p class="hydro-hk-quote-text" data-hk-content>正在拾取一句轻言…</p>
+                  <div class="hydro-hk-quote-attribution">
+                    <span class="hydro-hk-quote-author">
+                      <strong data-hk-author>荒溯小站</strong>
+                      <span data-hk-source></span>
+                    </span>
+                    <a class="hydro-hk-source-link" data-hk-jump target="_blank" rel="noreferrer noopener" hidden>阅读出处 ↗</a>
+                  </div>
+                </div>
+
+                <div class="hydro-hk-actions">
+                  <div class="hydro-hk-action-group">
+                    <button type="button" class="hydro-hk-btn hydro-hk-btn--primary" data-hk-next>
+                      <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M20 12a8 8 0 1 1-2.34-5.66M20 4v8h-8"></path></svg>
+                      <span>换一句</span>
+                    </button>
+                    <button type="button" class="hydro-hk-btn" data-hk-prev disabled title="回看上一句（←）">
+                      <svg viewBox="0 0 24 24" aria-hidden="true"><path d="m15 18-6-6 6-6"></path></svg>
+                      <span>上一句</span>
+                    </button>
+                  </div>
+
+                  <div class="hydro-hk-action-group">
+                    <button
+                      th:if="${hitokotoConfig == null or hitokotoConfig.enable_like != false}"
+                      type="button"
+                      class="hydro-hk-btn hydro-hk-btn--like"
+                      data-hk-like
+                      aria-pressed="false"
+                      disabled
+                    >
+                      <svg viewBox="0 0 24 24" aria-hidden="true">
+                        <path d="M20.8 4.6a5.5 5.5 0 0 0-7.8 0L12 5.6l-1-1a5.5 5.5 0 0 0-7.8 7.8l1 1L12 21l7.8-7.6 1-1a5.5 5.5 0 0 0 0-7.8Z"></path>
+                      </svg>
+                      <span data-hk-like-count>0</span>
+                    </button>
+                    <button type="button" class="hydro-hk-btn" data-hk-copy title="复制句子">
+                      <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M8 8h11v11H8zM5 16H3V3h13v2"></path></svg>
+                      <span>复制</span>
+                    </button>
+                    <button type="button" class="hydro-hk-btn hydro-hk-btn--teal" data-hk-share title="生成官方分享卡片">
+                      <svg viewBox="0 0 24 24" aria-hidden="true"><rect x="3" y="4" width="18" height="16" rx="2"></rect><path d="m7 15 3-3 2.5 2.5L16 11l3 4"></path></svg>
+                      <span>分享卡片</span>
+                    </button>
+                  </div>
+                </div>
+              </article>
+
+              <aside class="hydro-hk-surface hydro-hk-side-card" data-hk-spotlight aria-label="轻言分类与最近浏览">
+                <div class="hydro-hk-side-head">
+                  <span aria-hidden="true">❖</span>
+                  <h2>词库与分类</h2>
+                  <span class="hydro-hk-side-count" data-hk-total-count>-- 句</span>
+                  <button
+                    th:if="${hitokotoConfig == null or hitokotoConfig.enable_submit != false}"
+                    type="button"
+                    class="hydro-hk-mini-btn"
+                    data-hk-open-submit
+                  >
+                    + 投递
+                  </button>
+                </div>
+
+                <div class="hydro-hk-side-body">
+                  <div
+                    class="hydro-hk-cats"
+                    th:if="${hitokotoConfig == null or hitokotoConfig.show_categories != false}"
+                    data-hk-cats
+                    role="navigation"
+                    aria-label="轻言分类筛选"
+                  >
+                    <button
+                      type="button"
+                      class="hydro-hk-cat-btn"
+                      data-hk-cat=""
+                      data-hk-cat-name="全部"
+                      th:classappend="${#strings.isEmpty(currentCategory)} ? ' is-active' : ''"
+                    >
+                      <span>全部</span>
+                    </button>
+                    <button
+                      type="button"
+                      class="hydro-hk-cat-btn"
+                      th:each="category : ${hitokotoCategories}"
+                      th:attr="data-hk-cat=${category.name},data-hk-cat-name=${category.displayName},data-hk-cat-count=${category.sentenceCount}"
+                      th:classappend="${currentCategory == category.name} ? ' is-active' : ''"
+                    >
+                      <span th:text="${category.displayName}">分类</span>
+                      <sup th:text="${category.sentenceCount}">0</sup>
+                    </button>
+                  </div>
+
+                  <div>
+                    <p class="hydro-hk-history__label">刚刚偶遇 · 点击回放</p>
+                    <ul class="hydro-hk-history" data-hk-history>
+                      <li>
+                        <button type="button" disabled>
+                          <span class="hydro-hk-history__idx">01</span>
+                          <span class="hydro-hk-history__txt">正在等待第一句相遇…</span>
+                          <span class="hydro-hk-history__cat"></span>
+                        </button>
+                      </li>
+                    </ul>
+                  </div>
+                </div>
+              </aside>
+            </div>
+
+            <!-- 2. 此刻偶遇 · 6 张卡片流 -->
+            <section class="hydro-hk-block" th:if="${hitokotoConfig == null or hitokotoConfig.show_gallery != false}">
+              <div class="hydro-hk-block__head">
+                <div class="hydro-hk-block__title-wrap">
+                  <h2 class="hydro-hk-block__title">此刻偶遇</h2>
+                  <span class="hydro-hk-block__sub" data-hk-gallery-sub>SERENDIPITY · 6 QUOTES</span>
+                </div>
+                <button type="button" class="hydro-hk-btn" data-hk-gallery-refresh>
+                  <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M20 12a8 8 0 1 1-2.34-5.66M20 4v8h-8"></path></svg>
+                  <span>换一批</span>
+                </button>
+              </div>
+
+              <div class="hydro-hk-gallery" data-hk-gallery>
+                <div class="hydro-hk-skeleton" style="height: 11rem"></div>
+                <div class="hydro-hk-skeleton" style="height: 11rem"></div>
+                <div class="hydro-hk-skeleton" style="height: 11rem"></div>
+                <div class="hydro-hk-skeleton" style="height: 11rem"></div>
+                <div class="hydro-hk-skeleton" style="height: 11rem"></div>
+                <div class="hydro-hk-skeleton" style="height: 11rem"></div>
+              </div>
+            </section>
+
+            <!-- 3. 折叠嵌入代码生成器 -->
+            <details
+              class="hydro-hk-surface hydro-hk-embed-fold"
+              th:if="${(hitokotoConfig == null or hitokotoConfig.enable_embed != false) and (hitokotoConfig == null or hitokotoConfig.show_embed_guide != false)}"
+            >
+              <summary>
+                <span>&lt;/&gt; 嵌入轻言到文章正文 · 代码生成器</span>
+                <span class="hydro-hk-mini-btn" aria-hidden="true">展开 / 收起</span>
+              </summary>
+              <div class="hydro-hk-embed-body">
+                <div class="hydro-hk-embed-panel">
+                  <div>
+                    <label class="hydro-hk-field-label">选择分类（不选则使用全部）</label>
+                    <div class="hydro-hk-cats" data-hk-embed-cats>
+                      <button
+                        type="button"
+                        class="hydro-hk-cat-btn"
+                        th:each="category,stat : ${hitokotoCategories}"
+                        th:attr="data-hk-embed-cat=${category.name}"
+                        th:classappend="${stat.index < 3} ? ' is-active' : ''"
+                      >
+                        <span th:text="${category.displayName}">分类</span>
+                      </button>
+                    </div>
+                  </div>
+                  <div class="hydro-hk-form-row">
+                    <label style="font-size: 0.76rem; color: var(--hydro-muted); display: grid; gap: 0.3rem;">
+                      展示动效
+                      <select data-hk-embed-effect style="border-radius: 0.6rem; border: 1px solid var(--hydro-line); background: var(--hk-layer-soft); color: var(--hydro-solid); padding: 0.42rem 0.6rem; font-size: 0.8rem;">
+                        <option value="typewriter-center">居中书写</option>
+                        <option value="typewriter">逐字书写</option>
+                        <option value="center">中心展开</option>
+                        <option value="fade">纸面浮现</option>
+                        <option value="none">即时显示</option>
+                      </select>
+                    </label>
+                    <label style="font-size: 0.76rem; color: var(--hydro-muted); display: grid; gap: 0.3rem;">
+                      自动刷新（秒，0 为关闭）
+                      <input type="number" min="0" max="3600" value="0" data-hk-embed-refresh style="border-radius: 0.6rem; border: 1px solid var(--hydro-line); background: var(--hk-layer-soft); color: var(--hydro-solid); padding: 0.42rem 0.6rem; font-size: 0.8rem;" />
+                    </label>
+                  </div>
+                </div>
+                <div class="hydro-hk-embed-panel">
+                  <div style="display: flex; align-items: center; justify-content: space-between; gap: 0.5rem;">
+                    <label class="hydro-hk-field-label" style="margin: 0;">生成的 HTML 代码</label>
+                    <button type="button" class="hydro-hk-mini-btn" data-hk-embed-copy>复制 HTML</button>
+                  </div>
+                  <pre class="hydro-hk-embed-code"><code data-hk-embed-output></code></pre>
+                </div>
+              </div>
+            </details>
+
+            <!-- 分享卡片弹窗 -->
+            <div class="hydro-hk-modal" data-hk-share-modal hidden role="dialog" aria-modal="true" aria-label="轻言分享卡片">
+              <div class="hydro-hk-modal__panel hydro-hk-modal__panel--share" data-lenis-prevent>
+                <div class="hydro-hk-modal__head">
+                  <h3>轻言分享卡片</h3>
+                  <button type="button" class="hydro-hk-modal__close" data-hk-close-modal aria-label="关闭">
+                    <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M6 6l12 12M18 6 6 18"></path></svg>
+                  </button>
+                </div>
+                <div class="hydro-hk-share-preview" data-hk-share-preview>
+                  <img data-hk-share-img alt="轻言分享卡片预览" />
+                </div>
+                <div class="hydro-hk-modal__foot">
+                  <button type="button" class="hydro-hk-btn" data-hk-share-theme>切换日间 / 夜间卡片</button>
+                  <div style="display: inline-flex; gap: 0.5rem;">
+                    <button type="button" class="hydro-hk-btn" data-hk-share-copy>复制句子</button>
+                    <a class="hydro-hk-btn hydro-hk-btn--primary" data-hk-share-download download="hitokoto-card.svg" href="#">下载 SVG</a>
+                  </div>
+                </div>
+              </div>
+            </div>
+
+            <!-- 投递一句弹窗 -->
+            <div
+              class="hydro-hk-modal"
+              th:if="${hitokotoConfig == null or hitokotoConfig.enable_submit != false}"
+              data-hk-submit-modal
+              hidden
+              role="dialog"
+              aria-modal="true"
+              aria-label="投递一句轻言"
+            >
+              <div class="hydro-hk-modal__panel" data-lenis-prevent>
+                <div class="hydro-hk-modal__head">
+                  <h3>投递一句轻言</h3>
+                  <button type="button" class="hydro-hk-modal__close" data-hk-close-modal aria-label="关闭">
+                    <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M6 6l12 12M18 6 6 18"></path></svg>
+                  </button>
+                </div>
+                <form class="hydro-hk-form" data-hk-submit-form>
+                  <label>
+                    句子正文 *
+                    <textarea name="content" rows="3" maxlength="300" required placeholder="写下打动你的一句话…"></textarea>
+                  </label>
+                  <label>
+                    所属分类 *
+                    <select name="categoryName" required>
+                      <option
+                        th:each="category : ${hitokotoCategories}"
+                        th:value="${category.name}"
+                        th:text="${category.displayName}"
+                      >
+                        分类
+                      </option>
+                    </select>
+                  </label>
+                  <div class="hydro-hk-form-row">
+                    <label>
+                      作者（可选）
+                      <input type="text" name="author" maxlength="60" placeholder="佚名" />
+                    </label>
+                    <label>
+                      出处（可选）
+                      <input type="text" name="source" maxlength="80" placeholder="书名 / 作品 / 影视" />
+                    </label>
+                  </div>
+                  <label>
+                    你的昵称（可选）
+                    <input type="text" name="submitterName" maxlength="40" placeholder="留下署名" />
+                  </label>
+                  <div style="display: flex; align-items: center; justify-content: space-between; gap: 0.75rem; padding-top: 0.25rem;">
+                    <span style="font-size: 0.74rem; color: var(--hydro-muted);">提交后进入站长审核队列</span>
+                    <button type="submit" class="hydro-hk-btn hydro-hk-btn--primary" data-hk-submit-btn>提交投递</button>
+                  </div>
+                </form>
+              </div>
+            </div>
+
+            <div class="hydro-hk-toast" data-hk-toast role="status" aria-live="polite"></div>
+          </th:block>
+        </div>
+      </section>
+
+      <script th:inline="none">
+        (() => {
+          const root = document.querySelector("[data-hydro-hitokoto-v2]");
+          if (!root) return;
+
+          const API_BASE = "/apis/public.api.hitokotohub.puresky.top/v1alpha1";
+          const RANDOM_API = `${API_BASE}/sentence/random`;
+          const LIKE_API = `${API_BASE}/sentence/like`;
+          const SUBMIT_API = `${API_BASE}/sentence-submission/-/submit`;
+
+          const els = {
+            catLabel: root.querySelector("[data-hk-cat-label]"),
+            index: root.querySelector("[data-hk-index]"),
+            content: root.querySelector("[data-hk-content]"),
+            author: root.querySelector("[data-hk-author]"),
+            source: root.querySelector("[data-hk-source]"),
+            jump: root.querySelector("[data-hk-jump]"),
+            nextBtn: root.querySelector("[data-hk-next]"),
+            prevBtn: root.querySelector("[data-hk-prev]"),
+            likeBtn: root.querySelector("[data-hk-like]"),
+            likeCount: root.querySelector("[data-hk-like-count]"),
+            copyBtn: root.querySelector("[data-hk-copy]"),
+            shareBtn: root.querySelector("[data-hk-share]"),
+            effectBtn: root.querySelector("[data-hk-effect-toggle]"),
+            autoplayBtn: root.querySelector("[data-hk-autoplay]"),
+            progressBar: root.querySelector("[data-hk-progress-bar]"),
+            totalCount: root.querySelector("[data-hk-total-count]"),
+            catBtns: Array.from(root.querySelectorAll("[data-hk-cat]")),
+            historyList: root.querySelector("[data-hk-history]"),
+            gallery: root.querySelector("[data-hk-gallery]"),
+            gallerySub: root.querySelector("[data-hk-gallery-sub]"),
+            galleryRefresh: root.querySelector("[data-hk-gallery-refresh]"),
+            embedCatBtns: Array.from(root.querySelectorAll("[data-hk-embed-cat]")),
+            embedEffect: root.querySelector("[data-hk-embed-effect]"),
+            embedRefresh: root.querySelector("[data-hk-embed-refresh]"),
+            embedOutput: root.querySelector("[data-hk-embed-output]"),
+            embedCopy: root.querySelector("[data-hk-embed-copy]"),
+            shareModal: root.querySelector("[data-hk-share-modal]"),
+            sharePreview: root.querySelector("[data-hk-share-preview]"),
+            shareImg: root.querySelector("[data-hk-share-img]"),
+            shareThemeBtn: root.querySelector("[data-hk-share-theme]"),
+            shareCopyBtn: root.querySelector("[data-hk-share-copy]"),
+            shareDownload: root.querySelector("[data-hk-share-download]"),
+            submitModal: root.querySelector("[data-hk-submit-modal]"),
+            openSubmitBtn: root.querySelector("[data-hk-open-submit]"),
+            submitForm: root.querySelector("[data-hk-submit-form]"),
+            submitBtn: root.querySelector("[data-hk-submit-btn]"),
+            toast: root.querySelector("[data-hk-toast]"),
+          };
+
+          // 将弹窗与 Toast 挂载至 document.body，脱离 <main> 的 z-index: 1 层叠上下文，确保位于顶栏之上
+          [els.shareModal, els.submitModal, els.toast].forEach((node) => {
+            if (node && node.parentElement !== document.body) {
+              document.body.appendChild(node);
+            }
+          });
+
+          const syncModalLock = () => {
+            const anyOpen = Boolean(
+              (els.shareModal && !els.shareModal.hidden) ||
+              (els.submitModal && !els.submitModal.hidden)
+            );
+            const lenis = typeof window.getLenis === "function" ? window.getLenis() : null;
+            if (anyOpen) {
+              document.body.classList.add("hydro-menu-lock");
+              lenis?.stop?.();
+            } else {
+              const otherOpen = document.querySelector(
+                ".hydro-mobile-menu.is-open, .hydro-moment-poster.is-open, .hydro-post-reward-dialog.is-open, .hydro-auth-modal.is-open"
+              );
+              if (!otherOpen) {
+                document.body.classList.remove("hydro-menu-lock");
+                lenis?.start?.();
+              }
+            }
+          };
+          const openModal = (m) => {
+            if (!m) return;
+            m.hidden = false;
+            syncModalLock();
+          };
+          const closeModal = (m) => {
+            if (!m || m.hidden) return;
+            m.hidden = true;
+            syncModalLock();
+          };
+
+          const defaultEffectRaw = (root.dataset.defaultEffect || "typewriter").toLowerCase();
+          const configuredAutoSec = Math.max(0, Number.parseInt(root.dataset.autoRefreshSeconds || "0", 10) || 0);
+          const autoIntervalSec = configuredAutoSec > 0 ? configuredAutoSec : 15;
+
+          const state = {
+            category: (root.dataset.initCategory || "").trim(),
+            categoryLabel: "全部",
+            current: null,
+            history: [],
+            historyPos: -1,
+            busy: false,
+            likeBusy: false,
+            typewriter: defaultEffectRaw.includes("typewriter"),
+            typeTimer: null,
+            autoplay: false,
+            autoplayTick: null,
+            autoplayProgress: 0,
+            shareTheme: document.documentElement.dataset.hydroTheme === "dark" ? "dark" : "light",
+            galleryItems: [],
+          };
+
+          const esc = (s) =>
+            String(s ?? "")
+              .replace(/&/g, "&amp;")
+              .replace(/</g, "&lt;")
+              .replace(/>/g, "&gt;")
+              .replace(/"/g, "&quot;")
+              .replace(/'/g, "&#39;");
+
+          let toastTimer = null;
+          const showToast = (msg) => {
+            if (!els.toast) return;
+            els.toast.textContent = msg;
+            els.toast.classList.add("is-show");
+            clearTimeout(toastTimer);
+            toastTimer = setTimeout(() => els.toast.classList.remove("is-show"), 2200);
+          };
+
+          const copyText = async (text) => {
+            try {
+              await navigator.clipboard.writeText(text);
+              showToast("已复制到剪贴板");
+            } catch {
+              const ta = document.createElement("textarea");
+              ta.value = text;
+              document.body.appendChild(ta);
+              ta.select();
+              document.execCommand("copy");
+              ta.remove();
+              showToast("已复制到剪贴板");
+            }
+          };
+
+          const formatQuoteCopy = (q) => {
+            if (!q) return "";
+            const author = q.author && q.author !== "匿名" ? q.author : "";
+            const src = q.source ? `《${q.source}》` : "";
+            const tail = [author, src].filter(Boolean).join(" · ");
+            return tail ? `“${q.content}” —— ${tail}` : `“${q.content}”`;
+          };
+
+          const bindSpotlight = (container) => {
+            if (!window.matchMedia("(hover: hover)").matches) return;
+            const rd = document.documentElement.dataset;
+            if (rd.hydroMotionEngine === "v2" && rd.hydroMotionSpotlight !== "off") return;
+            container.querySelectorAll("[data-hk-spotlight], .hydro-hk-card").forEach((card) => {
+              if (card.dataset.hkBound) return;
+              card.dataset.hkBound = "1";
+              let raf = 0;
+              let cx = 0;
+              let cy = 0;
+              card.addEventListener(
+                "pointermove",
+                (ev) => {
+                  if (ev.pointerType && ev.pointerType !== "mouse") return;
+                  cx = ev.clientX;
+                  cy = ev.clientY;
+                  if (raf) return;
+                  raf = requestAnimationFrame(() => {
+                    raf = 0;
+                    const r = card.getBoundingClientRect();
+                    card.style.setProperty("--hydro-glass-pointer-x", `${(cx - r.left).toFixed(1)}px`);
+                    card.style.setProperty("--hydro-glass-pointer-y", `${(cy - r.top).toFixed(1)}px`);
+                  });
+                },
+                { passive: true }
+              );
+            });
+          };
+
+          // 汇总总句数
+          const sumTotal = () => {
+            let total = 0;
+            els.catBtns.forEach((b) => {
+              const c = Number.parseInt(b.dataset.hkCatCount || "0", 10);
+              if (Number.isFinite(c)) total += c;
+              if (b.dataset.hkCat === state.category) {
+                state.categoryLabel = b.dataset.hkCatName || "全部";
+              }
+            });
+            if (els.totalCount && total > 0) {
+              els.totalCount.textContent = `${total.toLocaleString()} 句`;
+            }
+          };
+
+          const renderTextWithEffect = (text) => {
+            clearInterval(state.typeTimer);
+            if (!els.content) return;
+            const full = String(text || "");
+            if (!state.typewriter || full.length > 110) {
+              els.content.classList.add("is-swapping");
+              requestAnimationFrame(() => {
+                els.content.textContent = full;
+                els.content.classList.remove("is-swapping");
+              });
+              return;
+            }
+            let idx = 0;
+            els.content.innerHTML = `<span class="hydro-hk-quote-cursor"></span>`;
+            const stepMs = Math.max(18, Math.min(42, Math.floor(950 / Math.max(1, full.length))));
+            state.typeTimer = setInterval(() => {
+              idx += 1;
+              if (idx >= full.length) {
+                clearInterval(state.typeTimer);
+                els.content.textContent = full;
+              } else {
+                els.content.innerHTML = `${esc(full.slice(0, idx))}<span class="hydro-hk-quote-cursor"></span>`;
+              }
+            }, stepMs);
+          };
+
+          const updateLikeUI = (q) => {
+            if (!els.likeBtn || !q) return;
+            els.likeBtn.disabled = !q.metaName;
+            els.likeBtn.classList.toggle("is-liked", Boolean(q.hasLiked));
+            els.likeBtn.setAttribute("aria-pressed", q.hasLiked ? "true" : "false");
+            if (els.likeCount) els.likeCount.textContent = String(Number(q.likeCount) || 0);
+          };
+
+          const renderHistory = () => {
+            if (!els.historyList) return;
+            if (!state.history.length) return;
+            const recent = state.history.slice(-3).reverse();
+            els.historyList.innerHTML = recent
+              .map((item, i) => {
+                const origIdx = state.history.length - 1 - i;
+                return `<li>
+                  <button type="button" data-hk-hist-idx="${origIdx}">
+                    <span class="hydro-hk-history__idx">${String(i + 1).padStart(2, "0")}</span>
+                    <span class="hydro-hk-history__txt">${esc(item.content)}</span>
+                    <span class="hydro-hk-history__cat">${esc(item.categoryName || "")}</span>
+                  </button>
+                </li>`;
+              })
+              .join("");
+            els.historyList.querySelectorAll("[data-hk-hist-idx]").forEach((btn) => {
+              btn.addEventListener("click", () => {
+                const idx = Number.parseInt(btn.dataset.hkHistIdx, 10);
+                if (state.history[idx]) {
+                  state.historyPos = idx;
+                  showSentence(state.history[idx], false);
+                }
+              });
+            });
+          };
+
+          const showSentence = (q, pushHistory = true) => {
+            if (!q) return;
+            state.current = q;
+            if (pushHistory) {
+              if (state.historyPos < state.history.length - 1) {
+                state.history = state.history.slice(0, state.historyPos + 1);
+              }
+              if (!state.history.length || state.history[state.history.length - 1].metaName !== q.metaName) {
+                state.history.push(q);
+                if (state.history.length > 20) state.history.shift();
+              }
+              state.historyPos = state.history.length - 1;
+            }
+            if (els.prevBtn) els.prevBtn.disabled = state.historyPos <= 0;
+            if (els.catLabel) els.catLabel.textContent = q.categoryName || state.categoryLabel || "全部";
+            if (els.index) els.index.textContent = `H·${String(q.viewCount ?? 1).padStart(2, "0")}`;
+            renderTextWithEffect(q.content);
+            if (els.author) els.author.textContent = q.author || "佚名";
+            if (els.source) els.source.textContent = q.source ? `《${q.source}》` : "";
+            if (els.jump) {
+              if (q.jumpUrl) {
+                els.jump.href = q.jumpUrl;
+                els.jump.hidden = false;
+              } else {
+                els.jump.hidden = true;
+              }
+            }
+            updateLikeUI(q);
+            renderHistory();
+            state.autoplayProgress = 0;
+            if (els.progressBar) els.progressBar.style.width = "0%";
+          };
+
+          const fetchSentences = async (limit = 1) => {
+            const params = new URLSearchParams({ limit: String(limit) });
+            if (state.category) params.set("categoryName", state.category);
+            const res = await fetch(`${RANDOM_API}?${params.toString()}`);
+            if (!res.ok) throw new Error(`HTTP ${res.status}`);
+            const data = await res.json();
+            const catName = data.categoryName || state.categoryLabel || "全部";
+            return (data.sentences || []).map((s) => ({ ...s, categoryName: s.categoryName || catName }));
+          };
+
+          const loadNext = async () => {
+            if (state.busy) return;
+            state.busy = true;
+            if (els.nextBtn) els.nextBtn.classList.add("is-spinning");
+            try {
+              const list = await fetchSentences(1);
+              if (list[0]) showSentence(list[0], true);
+              else showToast("当前分类暂无句子");
+            } catch {
+              showToast("获取轻言失败，请稍后重试");
+            } finally {
+              state.busy = false;
+              if (els.nextBtn) els.nextBtn.classList.remove("is-spinning");
+            }
+          };
+
+          const loadGallery = async () => {
+            if (!els.gallery) return;
+            if (els.galleryRefresh) els.galleryRefresh.classList.add("is-spinning");
+            if (els.gallerySub) {
+              els.gallerySub.textContent = state.category ? `${state.categoryLabel} · 6 QUOTES` : "SERENDIPITY · 6 QUOTES";
+            }
+            try {
+              const list = await fetchSentences(6);
+              state.galleryItems = list;
+              if (!list.length) {
+                els.gallery.innerHTML = `<div style="grid-column: 1 / -1; text-align: center; padding: 2rem; color: var(--hydro-muted);">该分类暂未收录句子</div>`;
+                return;
+              }
+              els.gallery.innerHTML = list
+                .map((q, i) => {
+                  const attr = [q.author || "佚名", q.source ? `《${q.source}》` : ""].filter(Boolean).join(" · ");
+                  return `<article class="hydro-hk-surface hydro-hk-card" data-hk-card-idx="${i}">
+                    <div class="hydro-hk-card__inner">
+                      <div class="hydro-hk-card__top">
+                        <span class="hydro-hk-card__num">${String(i + 1).padStart(2, "0")}</span>
+                        <span class="hydro-hk-card__tag">${esc(q.categoryName || state.categoryLabel)}</span>
+                      </div>
+                      <p class="hydro-hk-card__quote">${esc(q.content)}</p>
+                      <div class="hydro-hk-card__foot">
+                        <span class="hydro-hk-card__author" title="${esc(attr)}">${esc(attr)}</span>
+                        <div class="hydro-hk-card__ops">
+                          <button type="button" class="hydro-hk-card__op" data-hk-card-copy="${i}">复制</button>
+                          <button type="button" class="hydro-hk-card__op" data-hk-card-focus="${i}">品读 ↗</button>
+                        </div>
+                      </div>
+                    </div>
+                  </article>`;
+                })
+                .join("");
+
+              els.gallery.querySelectorAll("[data-hk-card-copy]").forEach((btn) => {
+                btn.addEventListener("click", (ev) => {
+                  ev.stopPropagation();
+                  const item = state.galleryItems[Number(btn.dataset.hkCardCopy)];
+                  if (item) copyText(formatQuoteCopy(item));
+                });
+              });
+              els.gallery.querySelectorAll("[data-hk-card-idx]").forEach((card) => {
+                card.addEventListener("click", () => {
+                  const item = state.galleryItems[Number(card.dataset.hkCardIdx)];
+                  if (item) {
+                    showSentence(item, true);
+                    window.scrollTo({ top: 0, behavior: "smooth" });
+                  }
+                });
+              });
+              bindSpotlight(els.gallery);
+            } catch {
+              els.gallery.innerHTML = `<div style="grid-column: 1 / -1; text-align: center; padding: 2rem; color: var(--hydro-muted);">偶遇句子加载失败，请点击「换一批」重试</div>`;
+            } finally {
+              if (els.galleryRefresh) els.galleryRefresh.classList.remove("is-spinning");
+            }
+          };
+
+          const toggleLike = async () => {
+            if (!state.current || !state.current.metaName || state.likeBusy) return;
+            state.likeBusy = true;
+            const action = state.current.hasLiked ? "unlike" : "like";
+            try {
+              const res = await fetch(`${LIKE_API}?name=${encodeURIComponent(state.current.metaName)}&action=${action}`);
+              const data = await res.json();
+              if (res.ok && data.success !== false) {
+                state.current.hasLiked = !state.current.hasLiked;
+                if (typeof data.likeCount === "number") {
+                  state.current.likeCount = data.likeCount;
+                } else {
+                  state.current.likeCount = Math.max(0, (Number(state.current.likeCount) || 0) + (state.current.hasLiked ? 1 : -1));
+                }
+                updateLikeUI(state.current);
+                showToast(state.current.hasLiked ? "已点赞这句话" : "已取消点赞");
+              } else {
+                showToast(data.message || "点赞冷却中，请稍后再试");
+              }
+            } catch {
+              showToast("点赞请求失败");
+            } finally {
+              state.likeBusy = false;
+            }
+          };
+
+          // 自动轮播（默认 15 秒，可由后台 auto_refresh_seconds 定制）
+          const setAutoplay = (on) => {
+            state.autoplay = on;
+            if (els.autoplayBtn) els.autoplayBtn.classList.toggle("is-active", on);
+            clearInterval(state.autoplayTick);
+            state.autoplayProgress = 0;
+            if (els.progressBar) els.progressBar.style.width = "0%";
+            if (!on) return;
+            const stepPct = (300 / (autoIntervalSec * 1000)) * 100;
+            state.autoplayTick = setInterval(() => {
+              state.autoplayProgress += stepPct;
+              if (els.progressBar) els.progressBar.style.width = `${Math.min(100, state.autoplayProgress)}%`;
+              if (state.autoplayProgress >= 100) {
+                state.autoplayProgress = 0;
+                loadNext();
+              }
+            }, 300);
+          };
+
+          // 分享卡片弹窗
+          if (els.shareImg && els.sharePreview) {
+            els.shareImg.addEventListener("load", () => els.sharePreview.classList.remove("is-loading"));
+            els.shareImg.addEventListener("error", () => els.sharePreview.classList.remove("is-loading"));
+          }
+          const updateSharePreview = () => {
+            if (!state.current || !state.current.metaName) return;
+            const url = `${API_BASE}/sentence/${encodeURIComponent(state.current.metaName)}/share/card?theme=${state.shareTheme}`;
+            if (els.sharePreview) els.sharePreview.classList.add("is-loading");
+            if (els.shareImg) els.shareImg.src = url;
+            if (els.shareDownload) {
+              els.shareDownload.href = url;
+              els.shareDownload.setAttribute("download", `hitokoto-${state.current.metaName}-${state.shareTheme}.svg`);
+            }
+          };
+
+          // 嵌入代码生成器
+          const updateEmbedCode = () => {
+            if (!els.embedOutput) return;
+            const cats = els.embedCatBtns
+              .filter((b) => b.classList.contains("is-active"))
+              .map((b) => b.dataset.hkEmbedCat)
+              .filter(Boolean);
+            const eff = els.embedEffect ? els.embedEffect.value : "typewriter-center";
+            const ref = els.embedRefresh ? Math.max(0, Number.parseInt(els.embedRefresh.value || "0", 10) || 0) : 0;
+            const attrs = ['data-hydro-hitokoto', 'data-hydro-hitokoto-lazy="true"'];
+            if (cats.length) attrs.push(`data-hydro-hitokoto-categories="${cats.join(",")}"`);
+            if (eff) attrs.push(`data-hydro-hitokoto-effect="${eff}"`);
+            if (ref > 0) attrs.push(`data-hydro-hitokoto-auto-refresh="${ref}"`);
+            els.embedOutput.textContent = `<span\n  ${attrs.join("\n  ")}\n></span>`;
+          };
+
+          // 事件绑定
+          els.catBtns.forEach((btn) => {
+            btn.addEventListener("click", () => {
+              state.category = btn.dataset.hkCat || "";
+              state.categoryLabel = btn.dataset.hkCatName || "全部";
+              els.catBtns.forEach((b) => b.classList.toggle("is-active", b === btn));
+              const baseUrl = root.dataset.baseUrl || "/hitokoto";
+              const nextUrl = state.category ? `${baseUrl}?category=${encodeURIComponent(state.category)}` : baseUrl;
+              try {
+                window.history.replaceState(null, "", nextUrl);
+              } catch {}
+              loadNext();
+              loadGallery();
+            });
+          });
+
+          if (els.nextBtn) els.nextBtn.addEventListener("click", loadNext);
+          if (els.prevBtn) {
+            els.prevBtn.addEventListener("click", () => {
+              if (state.historyPos > 0) {
+                state.historyPos -= 1;
+                showSentence(state.history[state.historyPos], false);
+              }
+            });
+          }
+          if (els.likeBtn) els.likeBtn.addEventListener("click", toggleLike);
+          if (els.copyBtn) els.copyBtn.addEventListener("click", () => state.current && copyText(formatQuoteCopy(state.current)));
+          if (els.effectBtn) {
+            els.effectBtn.textContent = state.typewriter ? "逐字" : "淡入";
+            els.effectBtn.classList.toggle("is-active", state.typewriter);
+            els.effectBtn.addEventListener("click", () => {
+              state.typewriter = !state.typewriter;
+              els.effectBtn.textContent = state.typewriter ? "逐字" : "淡入";
+              els.effectBtn.classList.toggle("is-active", state.typewriter);
+              showToast(state.typewriter ? "已切换为逐字书写动效" : "已切换为柔和淡入动效");
+            });
+          }
+          if (els.autoplayBtn) {
+            els.autoplayBtn.title = `每 ${autoIntervalSec} 秒自动换句`;
+            els.autoplayBtn.addEventListener("click", () => setAutoplay(!state.autoplay));
+          }
+          if (els.galleryRefresh) els.galleryRefresh.addEventListener("click", loadGallery);
+
+          // 弹窗控制
+          if (els.shareBtn && els.shareModal) {
+            els.shareBtn.addEventListener("click", () => {
+              if (!state.current || !state.current.metaName) return;
+              state.shareTheme = document.documentElement.dataset.hydroTheme === "dark" ? "dark" : "light";
+              updateSharePreview();
+              openModal(els.shareModal);
+            });
+          }
+          if (els.shareThemeBtn) {
+            els.shareThemeBtn.addEventListener("click", () => {
+              state.shareTheme = state.shareTheme === "dark" ? "light" : "dark";
+              updateSharePreview();
+            });
+          }
+          window.addEventListener("hydro:themechange", (ev) => {
+            const nextTheme = ev?.detail?.theme === "dark" ? "dark" : "light";
+            state.shareTheme = nextTheme;
+            if (els.shareModal && !els.shareModal.hidden) {
+              updateSharePreview();
+            }
+          });
+          if (els.shareCopyBtn) {
+            els.shareCopyBtn.addEventListener("click", () => state.current && copyText(formatQuoteCopy(state.current)));
+          }
+          if (els.openSubmitBtn && els.submitModal) {
+            els.openSubmitBtn.addEventListener("click", () => {
+              openModal(els.submitModal);
+            });
+          }
+          [els.shareModal, els.submitModal].forEach((m) => {
+            if (!m) return;
+            m.querySelectorAll("[data-hk-close-modal]").forEach((btn) => {
+              btn.addEventListener("click", () => closeModal(m));
+            });
+            m.addEventListener("click", (ev) => {
+              if (ev.target === m) closeModal(m);
+            });
+          });
+
+          // 投递表单
+          if (els.submitForm) {
+            els.submitForm.addEventListener("submit", async (ev) => {
+              ev.preventDefault();
+              const fd = new FormData(els.submitForm);
+              const content = String(fd.get("content") || "").trim();
+              const categoryName = String(fd.get("categoryName") || "").trim();
+              if (!content || !categoryName) return;
+              if (els.submitBtn) {
+                els.submitBtn.disabled = true;
+                els.submitBtn.textContent = "提交中…";
+              }
+              try {
+                const payload = {
+                  content,
+                  categoryName,
+                  author: String(fd.get("author") || "").trim() || undefined,
+                  source: String(fd.get("source") || "").trim() || undefined,
+                  submitterName: String(fd.get("submitterName") || "").trim() || undefined,
+                };
+                const res = await fetch(SUBMIT_API, {
+                  method: "POST",
+                  headers: { "Content-Type": "application/json" },
+                  body: JSON.stringify(payload),
+                });
+                const data = await res.json().catch(() => ({}));
+                if (res.ok && data.success !== false) {
+                  showToast(data.message || "投递成功，等待站长审核");
+                  els.submitForm.reset();
+                  closeModal(els.submitModal);
+                } else {
+                  showToast(data.message || "投递失败，请稍后重试");
+                }
+              } catch {
+                showToast("网络异常，投递失败");
+              } finally {
+                if (els.submitBtn) {
+                  els.submitBtn.disabled = false;
+                  els.submitBtn.textContent = "提交投递";
+                }
+              }
+            });
+          }
+
+          // 嵌入生成器交互
+          els.embedCatBtns.forEach((btn) => {
+            btn.addEventListener("click", () => {
+              btn.classList.toggle("is-active");
+              updateEmbedCode();
+            });
+          });
+          if (els.embedEffect) els.embedEffect.addEventListener("change", updateEmbedCode);
+          if (els.embedRefresh) els.embedRefresh.addEventListener("input", updateEmbedCode);
+          if (els.embedCopy && els.embedOutput) {
+            els.embedCopy.addEventListener("click", () => copyText(els.embedOutput.textContent || ""));
+          }
+
+          // 键盘快捷键：Space 换一句，Left 上一句，Esc 关弹窗
+          document.addEventListener("keydown", (ev) => {
+            const tag = (document.activeElement?.tagName || "").toLowerCase();
+            if (tag === "input" || tag === "textarea" || tag === "select") return;
+            if (ev.key === "Escape") {
+              closeModal(els.shareModal);
+              closeModal(els.submitModal);
+              return;
+            }
+            if ((els.shareModal && !els.shareModal.hidden) || (els.submitModal && !els.submitModal.hidden)) return;
+            if (ev.code === "Space") {
+              ev.preventDefault();
+              loadNext();
+            } else if (ev.key === "ArrowLeft" && state.historyPos > 0) {
+              state.historyPos -= 1;
+              showSentence(state.history[state.historyPos], false);
+            }
+          });
+
+          sumTotal();
+          bindSpotlight(root);
+          updateEmbedCode();
+          loadNext();
+          if (els.gallery) loadGallery();
+          if (configuredAutoSec > 0) setAutoplay(true);
+        })();
+      </script>
+    </main>
+
+    <th:block th:replace="~{modules/footer}" />
+
+    <!-- FAB + 返回顶部 -->
+    <th:block th:replace="~{modules/fab}" />
+
+    <halo:footer />
+    <th:block
+      th:if="${not #strings.isEmpty(theme.config.advanced?.inject?.footer_html)}"
+      th:utext="${theme.config.advanced.inject.footer_html}"
+    />
+    <script
+      th:if="${not #strings.isEmpty(theme.config.advanced?.inject?.code_js)}"
+      th:utext="${theme.config.advanced.inject.code_js}"
+    ></script>
+  </body>
+</html>
+

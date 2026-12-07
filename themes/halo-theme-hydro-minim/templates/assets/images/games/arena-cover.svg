@@ -1,0 +1,28 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 460 215" fill="none">
+  <defs>
+    <linearGradient id="bg" x1="0" y1="0" x2="460" y2="215" gradientUnits="userSpaceOnUse">
+      <stop offset="0%" stop-color="#111618"/>
+      <stop offset="55%" stop-color="#182224"/>
+      <stop offset="100%" stop-color="#12181A"/>
+    </linearGradient>
+    <radialGradient id="glow" cx="78%" cy="32%" r="60%">
+      <stop offset="0%" stop-color="#E8A23A" stop-opacity="0.32"/>
+      <stop offset="58%" stop-color="#2EB2A6" stop-opacity="0.14"/>
+      <stop offset="100%" stop-color="#111618" stop-opacity="0"/>
+    </radialGradient>
+  </defs>
+  <rect width="460" height="215" fill="url(#bg)"/>
+  <rect width="460" height="215" fill="url(#glow)"/>
+  <g opacity="0.2" stroke="#E8A23A" stroke-width="0.9">
+    <circle cx="352" cy="108" r="68"/>
+    <circle cx="352" cy="108" r="42" stroke-dasharray="4 4"/>
+    <path d="M352 24v26M352 166v26M268 108h26M410 108h26"/>
+    <circle cx="352" cy="108" r="5" fill="#E8A23A"/>
+  </g>
+  <rect x="28" y="34" width="98" height="22" rx="11" fill="#E8A23A" fill-opacity="0.15" stroke="#E8A23A" stroke-opacity="0.45"/>
+  <text x="77" y="49" text-anchor="middle" fill="#F8D89C" font-family="ui-monospace,SFMono-Regular,Menlo,monospace" font-size="10.5" font-weight="700" letter-spacing="1.2">EXTRACTION</text>
+  <text x="28" y="106" fill="#F5F3EF" font-family="system-ui,-apple-system,sans-serif" font-size="29" font-weight="800" letter-spacing="0.4">暗区突围：无限</text>
+  <text x="29" y="132" fill="#E8A23A" font-family="ui-monospace,SFMono-Regular,Menlo,monospace" font-size="11.5" font-weight="600" letter-spacing="1.8">ARENA BREAKOUT: INFINITE</text>
+  <line x1="28" y1="154" x2="225" y2="154" stroke="#E8A23A" stroke-opacity="0.45" stroke-width="1.2"/>
+  <text x="28" y="177" fill="#A5B3B5" font-family="system-ui,-apple-system,sans-serif" font-size="12" font-weight="500">卡莫纳战术撤离 · 端游档案</text>
+</svg>

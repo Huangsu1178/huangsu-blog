@@ -1,0 +1,1317 @@
+/* ==========================================================================
+   Hydro Auth Suite — 荒溯小站统一认证体系 & 全站「提醒登录」视觉与交互样式
+   覆盖：登录 / 注册 / 找回密码 / 重置密码 / 两步验证 / 退出确认 / 提醒登录弹窗 / 访客浮卡 / 操作型 Toast
+   ========================================================================== */
+
+/* ===== 1. 认证页全局排版与舞台布局（彻底告别未加载的 Space Mono） ===== */
+body.hydro-auth-page {
+  font-family: var(--hydro-font-sans, "HarmonyOS Sans SC", system-ui, -apple-system, sans-serif);
+}
+body.hydro-auth-page .hydro-auth-main {
+  min-height: 100svh;
+  display: grid;
+  place-items: center;
+  padding: clamp(5.8rem, 8.5vw, 7.2rem) clamp(1rem, 3vw, 2rem) clamp(2.8rem, 5vw, 4.2rem);
+}
+body.hydro-auth-page .gateway-wrapper {
+  font-family: var(--hydro-font-sans, "HarmonyOS Sans SC", system-ui, -apple-system, sans-serif);
+  line-height: 1.55;
+  color: var(--hydro-text);
+}
+
+/* 统一双栏分割舞台（登录 / 注册 / 找回密码 / 重置密码 / TOTP / 退出共用同一设计语言） */
+body.hydro-auth-page .hydro-auth-shell {
+  width: min(100%, 66rem);
+  max-width: none !important;
+  display: grid;
+  grid-template-columns: minmax(0, 1.02fr) minmax(23rem, 0.98fr);
+  align-items: stretch;
+  gap: clamp(1.15rem, 2.6vw, 2.15rem);
+  margin: 0 auto;
+}
+body.hydro-auth-page .hydro-auth-shell.signup-page-wrapper {
+  width: min(100%, 70rem);
+  grid-template-columns: minmax(0, 0.9fr) minmax(25rem, 1.1fr);
+}
+
+/* ===== 2. 左侧「荒溯通行证」建筑感品牌舞台（彻底移除旧椭圆与原子剪贴画） ===== */
+body.hydro-auth-page .hydro-auth-atmosphere {
+  --auth-accent-rgb: var(--hydro-teal-rgb);
+  min-height: 33rem;
+  border-radius: 1.45rem;
+  padding: clamp(1.5rem, 2.8vw, 2.25rem);
+  border: 1px solid rgb(var(--hydro-ink-rgb) / 9%);
+  background:
+    radial-gradient(circle at 86% 14%, rgb(var(--hydro-teal-rgb) / 13%), transparent 46%),
+    radial-gradient(circle at 14% 90%, rgb(var(--hydro-coral-rgb) / 8%), transparent 48%),
+    linear-gradient(155deg, rgb(255 255 255 / 86%), rgb(255 255 255 / 54%));
+  box-shadow:
+    inset 0 1px 0 rgb(255 255 255 / 92%),
+    0 24px 64px rgb(var(--hydro-shadow-rgb) / 6%);
+  display: flex;
+  flex-direction: column;
+  justify-content: space-between;
+  gap: 1.55rem;
+  position: relative;
+  overflow: hidden;
+  isolation: isolate;
+}
+body.hydro-auth-page .hydro-auth-atmosphere--logout {
+  --auth-accent-rgb: var(--hydro-coral-rgb);
+  background:
+    radial-gradient(circle at 86% 14%, rgb(var(--hydro-coral-rgb) / 13%), transparent 46%),
+    radial-gradient(circle at 14% 90%, rgb(var(--hydro-teal-rgb) / 8%), transparent 48%),
+    linear-gradient(155deg, rgb(255 255 255 / 86%), rgb(255 255 255 / 54%));
+}
+/* 覆盖原主样式的生硬网格与穿插文字的大椭圆 */
+body.hydro-auth-page .hydro-auth-atmosphere::before {
+  z-index: 0;
+  background-image: radial-gradient(circle, rgb(var(--hydro-ink-rgb) / 12%) 1px, transparent 1px);
+  background-size: 24px 24px;
+  opacity: 0.42;
+  -webkit-mask-image: radial-gradient(circle at 84% 16%, #000 0%, rgba(0, 0, 0, 0.35) 45%, transparent 78%);
+  mask-image: radial-gradient(circle at 84% 16%, #000 0%, rgba(0, 0, 0, 0.35) 45%, transparent 78%);
+}
+body.hydro-auth-page .hydro-auth-atmosphere::after {
+  display: none !important;
+  content: none !important;
+}
+:root[data-hydro-theme="dark"] body.hydro-auth-page .hydro-auth-atmosphere {
+  border-color: rgb(255 255 255 / 11%);
+  background:
+    radial-gradient(circle at 86% 14%, rgb(var(--hydro-teal-rgb) / 16%), transparent 46%),
+    radial-gradient(circle at 14% 90%, rgb(var(--hydro-coral-rgb) / 10%), transparent 48%),
+    linear-gradient(155deg, rgb(24 27 33 / 88%), rgb(16 18 22 / 72%));
+  box-shadow:
+    inset 0 1px 0 rgb(255 255 255 / 9%),
+    0 28px 72px rgb(0 0 0 / 46%);
+}
+:root[data-hydro-theme="dark"] body.hydro-auth-page .hydro-auth-atmosphere--logout {
+  background:
+    radial-gradient(circle at 86% 14%, rgb(var(--hydro-coral-rgb) / 16%), transparent 46%),
+    radial-gradient(circle at 14% 90%, rgb(var(--hydro-teal-rgb) / 9%), transparent 48%),
+    linear-gradient(155deg, rgb(24 27 33 / 88%), rgb(16 18 22 / 72%));
+}
+:root[data-hydro-theme="dark"] body.hydro-auth-page .hydro-auth-atmosphere::before {
+  background-image: radial-gradient(circle, rgb(255 255 255 / 16%) 1px, transparent 1px);
+  opacity: 0.36;
+}
+
+/* 右上角极轻溯流水纹等高线（严格退居背景，不干扰前景内容） */
+body.hydro-auth-page .hydro-auth-waves {
+  position: absolute;
+  top: 0;
+  right: 0;
+  width: min(92%, 27rem);
+  height: auto;
+  color: rgb(var(--auth-accent-rgb) / 22%);
+  pointer-events: none;
+  z-index: 0;
+}
+:root[data-hydro-theme="dark"] body.hydro-auth-page .hydro-auth-waves {
+  color: rgb(var(--auth-accent-rgb) / 26%);
+}
+
+body.hydro-auth-page .hydro-auth-atmosphere__topline {
+  font-family: var(--hydro-font-mono, ui-monospace, monospace);
+  font-size: 0.68rem;
+  font-weight: 600;
+  letter-spacing: 0.1em;
+  text-transform: uppercase;
+  color: rgb(var(--hydro-ink-rgb) / 48%);
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 0.75rem;
+  position: relative;
+  z-index: 2;
+}
+body.hydro-auth-page .hydro-auth-atmosphere__brand-pill {
+  display: inline-flex;
+  align-items: center;
+  gap: 0.48rem;
+  padding: 0.3rem 0.78rem;
+  border-radius: 999px;
+  border: 1px solid rgb(var(--hydro-ink-rgb) / 9%);
+  background: rgb(255 255 255 / 72%);
+  color: rgb(var(--hydro-ink-rgb) / 82%);
+  font-family: var(--hydro-font-sans, "HarmonyOS Sans SC", sans-serif);
+  font-size: 0.76rem;
+  font-weight: 600;
+  letter-spacing: 0.01em;
+  text-transform: none;
+}
+:root[data-hydro-theme="dark"] body.hydro-auth-page .hydro-auth-atmosphere__brand-pill {
+  border-color: rgb(255 255 255 / 12%);
+  background: rgb(255 255 255 / 7%);
+  color: rgb(245 243 239 / 88%);
+}
+body.hydro-auth-page .hydro-auth-atmosphere__brand-dot {
+  width: 0.42rem;
+  height: 0.42rem;
+  border-radius: 999px;
+  background: rgb(var(--auth-accent-rgb));
+  box-shadow: 0 0 0 3px rgb(var(--auth-accent-rgb) / 18%);
+}
+body.hydro-auth-page .hydro-auth-atmosphere__code {
+  font-family: var(--hydro-font-mono, ui-monospace, monospace);
+  font-size: 0.68rem;
+  letter-spacing: 0.11em;
+  color: rgb(var(--hydro-ink-rgb) / 44%);
+}
+
+/* 中央视觉焦点：玻璃态「荒溯数字通行证」卡片（与文字完全分区，零遮挡） */
+body.hydro-auth-page .hydro-auth-pass {
+  position: relative;
+  z-index: 2;
+  border-radius: 1.2rem;
+  padding: 1.15rem 1.25rem;
+  border: 1px solid rgb(var(--hydro-ink-rgb) / 9%);
+  background:
+    radial-gradient(circle at 92% 10%, rgb(var(--auth-accent-rgb) / 10%), transparent 46%),
+    linear-gradient(155deg, rgb(255 255 255 / 88%), rgb(255 255 255 / 62%));
+  box-shadow:
+    inset 0 1px 0 rgb(255 255 255 / 96%),
+    0 16px 38px rgb(var(--hydro-shadow-rgb) / 6.5%);
+  display: grid;
+  gap: 1rem;
+  overflow: hidden;
+}
+body.hydro-auth-page .hydro-auth-pass::after {
+  content: "";
+  position: absolute;
+  inset: 0;
+  pointer-events: none;
+  background: linear-gradient(
+    115deg,
+    transparent 30%,
+    rgb(255 255 255 / 44%) 50%,
+    transparent 70%
+  );
+  transform: translateX(-120%);
+  animation: hydro-pass-sheen 9s cubic-bezier(0.22, 1, 0.36, 1) infinite;
+}
+@keyframes hydro-pass-sheen {
+  0%, 72% {
+    transform: translateX(-120%);
+  }
+  100% {
+    transform: translateX(130%);
+  }
+}
+:root[data-hydro-theme="dark"] body.hydro-auth-page .hydro-auth-pass {
+  border-color: rgb(255 255 255 / 12%);
+  background:
+    radial-gradient(circle at 92% 10%, rgb(var(--auth-accent-rgb) / 14%), transparent 48%),
+    linear-gradient(155deg, rgb(30 34 41 / 86%), rgb(19 22 27 / 72%));
+  box-shadow:
+    inset 0 1px 0 rgb(255 255 255 / 11%),
+    0 18px 42px rgb(0 0 0 / 42%);
+}
+:root[data-hydro-theme="dark"] body.hydro-auth-page .hydro-auth-pass::after {
+  background: linear-gradient(
+    115deg,
+    transparent 30%,
+    rgb(255 255 255 / 8%) 50%,
+    transparent 70%
+  );
+}
+body.hydro-auth-page .hydro-auth-pass__top {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 0.75rem;
+}
+body.hydro-auth-page .hydro-auth-pass__tag {
+  font-family: var(--hydro-font-mono, ui-monospace, monospace);
+  font-size: 0.65rem;
+  font-weight: 600;
+  letter-spacing: 0.12em;
+  color: rgb(var(--hydro-ink-rgb) / 48%);
+}
+body.hydro-auth-page .hydro-auth-pass__badge {
+  display: inline-flex;
+  align-items: center;
+  gap: 0.36rem;
+  padding: 0.18rem 0.56rem;
+  border-radius: 999px;
+  font-family: var(--hydro-font-mono, ui-monospace, monospace);
+  font-size: 0.62rem;
+  font-weight: 600;
+  letter-spacing: 0.08em;
+  color: rgb(var(--auth-accent-rgb));
+  border: 1px solid rgb(var(--auth-accent-rgb) / 26%);
+  background: rgb(var(--auth-accent-rgb) / 9%);
+}
+body.hydro-auth-page .hydro-auth-pass__badge i {
+  width: 0.34rem;
+  height: 0.34rem;
+  border-radius: 999px;
+  background: currentColor;
+}
+body.hydro-auth-page .hydro-auth-pass__main {
+  display: flex;
+  align-items: center;
+  gap: 0.95rem;
+}
+body.hydro-auth-page .hydro-auth-pass__emblem {
+  width: 3.35rem;
+  height: 3.35rem;
+  border-radius: 0.95rem;
+  padding: 0.62rem;
+  border: 1px solid rgb(var(--hydro-ink-rgb) / 10%);
+  background: linear-gradient(155deg, rgb(255 255 255 / 95%), rgb(255 255 255 / 66%));
+  box-shadow:
+    inset 0 1px 0 rgb(255 255 255 / 95%),
+    0 8px 20px rgb(var(--auth-accent-rgb) / 14%);
+  display: grid;
+  place-items: center;
+  flex-shrink: 0;
+}
+:root[data-hydro-theme="dark"] body.hydro-auth-page .hydro-auth-pass__emblem {
+  border-color: rgb(255 255 255 / 14%);
+  background: linear-gradient(155deg, rgb(38 42 50 / 92%), rgb(22 25 31 / 82%));
+  box-shadow:
+    inset 0 1px 0 rgb(255 255 255 / 12%),
+    0 10px 24px rgb(0 0 0 / 40%);
+}
+body.hydro-auth-page .hydro-auth-atom__mark {
+  grid-area: 1 / 1;
+  width: 100%;
+  height: 100%;
+  object-fit: contain;
+  display: block;
+}
+body.hydro-auth-page .hydro-auth-atom__mark--dark,
+:root[data-hydro-theme="dark"] body.hydro-auth-page .hydro-auth-atom__mark--light {
+  opacity: 0;
+  pointer-events: none;
+}
+:root[data-hydro-theme="dark"] body.hydro-auth-page .hydro-auth-atom__mark--dark {
+  opacity: 1;
+}
+body.hydro-auth-page .hydro-auth-pass__info {
+  display: grid;
+  gap: 0.22rem;
+  min-width: 0;
+}
+body.hydro-auth-page .hydro-auth-pass__info strong {
+  font-size: 0.98rem;
+  font-weight: 700;
+  letter-spacing: -0.015em;
+  color: var(--hydro-solid);
+  line-height: 1.25;
+}
+body.hydro-auth-page .hydro-auth-pass__info span {
+  font-size: 0.76rem;
+  color: rgb(var(--hydro-ink-rgb) / 56%);
+  line-height: 1.45;
+}
+body.hydro-auth-page .hydro-auth-pass__specs {
+  display: grid;
+  grid-template-columns: repeat(3, minmax(0, 1fr));
+  gap: 0.5rem;
+  margin: 0;
+  padding-top: 0.85rem;
+  border-top: 1px solid rgb(var(--hydro-ink-rgb) / 8%);
+}
+:root[data-hydro-theme="dark"] body.hydro-auth-page .hydro-auth-pass__specs {
+  border-top-color: rgb(255 255 255 / 9%);
+}
+body.hydro-auth-page .hydro-auth-pass__specs div {
+  display: grid;
+  gap: 0.16rem;
+  min-width: 0;
+}
+body.hydro-auth-page .hydro-auth-pass__specs dt {
+  font-size: 0.66rem;
+  color: rgb(var(--hydro-ink-rgb) / 46%);
+  line-height: 1.2;
+}
+body.hydro-auth-page .hydro-auth-pass__specs dd {
+  margin: 0;
+  font-size: 0.78rem;
+  font-weight: 600;
+  color: rgb(var(--hydro-ink-rgb) / 84%);
+  line-height: 1.25;
+  white-space: nowrap;
+  overflow: hidden;
+  text-overflow: ellipsis;
+}
+
+/* 左侧底部主标题与均衡副文案 */
+body.hydro-auth-page .hydro-auth-atmosphere__copy {
+  max-width: 100%;
+  margin-top: auto;
+  position: relative;
+  z-index: 2;
+}
+body.hydro-auth-page .hydro-auth-atmosphere__copy p {
+  font-family: var(--hydro-font-mono, ui-monospace, monospace);
+  font-size: 0.68rem;
+  font-weight: 600;
+  letter-spacing: 0.11em;
+  text-transform: uppercase;
+  color: rgb(var(--auth-accent-rgb));
+  margin-bottom: 0.55rem;
+}
+body.hydro-auth-page .hydro-auth-atmosphere__copy h1 {
+  font-family: var(--hydro-font-sans, "HarmonyOS Sans SC", sans-serif);
+  font-size: clamp(1.9rem, 3.3vw, 2.65rem);
+  font-weight: 700;
+  letter-spacing: -0.03em;
+  line-height: 1.14;
+  text-wrap: balance;
+  color: var(--hydro-solid);
+}
+body.hydro-auth-page .hydro-auth-atmosphere__copy > span {
+  font-family: var(--hydro-font-literary, var(--hydro-font-sans));
+  font-size: clamp(0.9rem, 1.1vw, 0.98rem);
+  line-height: 1.72;
+  text-wrap: balance;
+  color: rgb(var(--hydro-ink-rgb) / 60%);
+  margin-top: 0.68rem;
+  max-width: 26rem;
+}
+
+body.hydro-auth-page .hydro-auth-atmosphere__foot {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 0.75rem;
+  padding-top: 0.95rem;
+  border-top: 1px solid rgb(var(--hydro-ink-rgb) / 8%);
+  position: relative;
+  z-index: 2;
+}
+:root[data-hydro-theme="dark"] body.hydro-auth-page .hydro-auth-atmosphere__foot {
+  border-top-color: rgb(255 255 255 / 9%);
+}
+body.hydro-auth-page .hydro-auth-atmosphere__status {
+  position: static;
+  font-family: var(--hydro-font-mono, ui-monospace, monospace);
+  font-size: 0.7rem;
+  color: rgb(var(--hydro-ink-rgb) / 56%);
+}
+body.hydro-auth-page .hydro-auth-atmosphere__status i {
+  background: rgb(var(--auth-accent-rgb));
+  box-shadow: 0 0 0 0.26rem rgb(var(--auth-accent-rgb) / 14%);
+}
+body.hydro-auth-page .hydro-auth-atmosphere__host {
+  font-family: var(--hydro-font-mono, ui-monospace, monospace);
+  font-size: 0.68rem;
+  color: rgb(var(--hydro-ink-rgb) / 40%);
+  letter-spacing: 0.06em;
+}
+
+/* ===== 3. 右侧交互任务卡片 ===== */
+body.hydro-auth-page .hydro-auth-task {
+  width: 100%;
+  max-width: 32rem;
+  place-self: center;
+  display: flex;
+  flex-direction: column;
+  gap: 0.9rem;
+}
+body.hydro-auth-page .hydro-auth-shell.signup-page-wrapper .hydro-auth-task {
+  max-width: 36rem;
+}
+body.hydro-auth-page .hydro-auth-task .halo-form-wrapper {
+  border-radius: 1.45rem;
+  padding: clamp(1.45rem, 3vw, 2rem);
+  border: 1px solid rgb(var(--hydro-ink-rgb) / 9%);
+  background:
+    radial-gradient(circle at 92% 6%, rgb(var(--hydro-teal-rgb) / 6.5%), transparent 38%),
+    linear-gradient(160deg, rgb(255 255 255 / 90%), rgb(255 255 255 / 72%));
+  box-shadow:
+    inset 0 1px 0 rgb(255 255 255 / 94%),
+    0 20px 56px rgb(var(--hydro-shadow-rgb) / 7%);
+  -webkit-backdrop-filter: blur(22px) saturate(150%);
+  backdrop-filter: blur(22px) saturate(150%);
+  position: relative;
+}
+:root[data-hydro-theme="dark"] body.hydro-auth-page .hydro-auth-task .halo-form-wrapper {
+  border-color: rgb(255 255 255 / 12%);
+  background:
+    radial-gradient(circle at 92% 6%, rgb(var(--hydro-teal-rgb) / 10%), transparent 40%),
+    linear-gradient(160deg, rgb(24 27 32 / 90%), rgb(17 19 23 / 82%));
+  box-shadow:
+    inset 0 1px 0 rgb(255 255 255 / 9%),
+    0 24px 64px rgb(0 0 0 / 48%);
+}
+
+/* 分段式 登录 / 注册 切换栏（仅开放注册时渲染） */
+body.hydro-auth-page .hydro-auth-tabs {
+  display: grid;
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+  gap: 0.3rem;
+  padding: 0.28rem;
+  margin-bottom: 1.35rem;
+  border-radius: 999px;
+  border: 1px solid rgb(var(--hydro-ink-rgb) / 8%);
+  background: rgb(var(--hydro-ink-rgb) / 4%);
+}
+:root[data-hydro-theme="dark"] body.hydro-auth-page .hydro-auth-tabs {
+  border-color: rgb(255 255 255 / 10%);
+  background: rgb(255 255 255 / 5%);
+}
+body.hydro-auth-page .hydro-auth-tabs a {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  min-height: 2.25rem;
+  border-radius: 999px;
+  font-size: 0.84rem;
+  font-weight: 600;
+  color: rgb(var(--hydro-ink-rgb) / 60%);
+  text-decoration: none;
+  transition: background-color 0.24s ease, color 0.24s ease, box-shadow 0.24s ease;
+}
+body.hydro-auth-page .hydro-auth-tabs a:hover {
+  color: var(--hydro-solid);
+}
+body.hydro-auth-page .hydro-auth-tabs a.is-active {
+  color: var(--hydro-solid);
+  background: rgb(255 255 255 / 92%);
+  box-shadow: 0 4px 12px rgb(0 0 0 / 7%);
+}
+:root[data-hydro-theme="dark"] body.hydro-auth-page .hydro-auth-tabs a.is-active {
+  color: #f5f3ef;
+  background: rgb(255 255 255 / 13%);
+  box-shadow: 0 4px 14px rgb(0 0 0 / 32%);
+}
+
+/* 卡片标题区 */
+body.hydro-auth-page .hydro-auth-task__head {
+  margin-bottom: 1.35rem;
+  padding-bottom: 1.05rem;
+  border-bottom: 1px solid rgb(var(--hydro-ink-rgb) / 8%);
+}
+:root[data-hydro-theme="dark"] body.hydro-auth-page .hydro-auth-task__head {
+  border-bottom-color: rgb(255 255 255 / 10%);
+}
+body.hydro-auth-page .hydro-auth-task__head > span {
+  font-family: var(--hydro-font-mono, ui-monospace, monospace);
+  font-size: 0.68rem;
+  font-weight: 600;
+  letter-spacing: 0.1em;
+  text-transform: uppercase;
+  color: rgb(var(--hydro-teal-rgb) / 92%);
+  margin-bottom: 0.45rem;
+}
+body.hydro-auth-page .logout-page-wrapper .hydro-auth-task__head > span {
+  color: rgb(var(--hydro-coral-rgb) / 92%);
+}
+body.hydro-auth-page .hydro-auth-task__head .form-title {
+  font-family: var(--hydro-font-sans, "HarmonyOS Sans SC", sans-serif);
+  font-size: clamp(1.4rem, 2.3vw, 1.72rem);
+  font-weight: 700;
+  letter-spacing: -0.025em;
+  text-align: left;
+  margin: 0 0 0.4rem;
+  color: var(--hydro-solid);
+}
+body.hydro-auth-page .hydro-auth-task__head p {
+  font-size: 0.84rem;
+  line-height: 1.65;
+  color: rgb(var(--hydro-ink-rgb) / 58%);
+  margin: 0;
+}
+
+/* ===== 4. 精细化表单控件、前缀图标与实时校验 ===== */
+body.hydro-auth-page .halo-form .form-item {
+  margin-bottom: 1.05rem;
+}
+body.hydro-auth-page .halo-form .form-item-group {
+  gap: 0.85rem;
+  margin-bottom: 1.05rem;
+}
+body.hydro-auth-page .halo-form .form-item label,
+body.hydro-auth-page .halo-form .form-label {
+  font-size: 0.8rem;
+  font-weight: 600;
+  letter-spacing: 0.01em;
+  color: rgb(var(--hydro-ink-rgb) / 76%);
+  margin-bottom: 0.42rem;
+}
+body.hydro-auth-page .halo-form .form-label-group {
+  margin-bottom: 0.42rem;
+}
+body.hydro-auth-page .halo-form .form-item-extra-link {
+  font-size: 0.78rem;
+  font-weight: 600;
+  border-bottom-color: transparent;
+  color: rgb(var(--hydro-teal-rgb) / 96%);
+  padding: 0.1rem 0.25rem;
+  border-radius: 0.35rem;
+}
+body.hydro-auth-page .halo-form .form-item-extra-link:hover {
+  border-bottom-color: transparent;
+  background: rgb(var(--hydro-teal-rgb) / 10%);
+  color: var(--hydro-teal);
+}
+
+body.hydro-auth-page .halo-form .form-input {
+  height: 3.05rem;
+  border-radius: 0.9rem;
+  padding: 0 0.95rem;
+  gap: 0.62rem;
+  border: 1px solid rgb(var(--hydro-ink-rgb) / 12%);
+  background: rgb(255 255 255 / 86%);
+  box-shadow: inset 0 1px 2px rgb(0 0 0 / 2.5%);
+  transition: border-color 0.22s ease, background-color 0.22s ease, box-shadow 0.24s ease;
+}
+body.hydro-auth-page .halo-form .form-input:hover {
+  border-color: rgb(var(--hydro-ink-rgb) / 22%);
+  background: rgb(255 255 255 / 96%);
+}
+body.hydro-auth-page .halo-form .form-input:focus-within {
+  border-color: rgb(var(--hydro-teal-rgb) / 65%);
+  background: #ffffff;
+  box-shadow:
+    0 0 0 3.5px rgb(var(--hydro-teal-rgb) / 13%),
+    0 4px 14px rgb(var(--hydro-teal-rgb) / 8%);
+}
+:root[data-hydro-theme="dark"] body.hydro-auth-page .halo-form .form-input {
+  border-color: rgb(255 255 255 / 13%);
+  background: rgb(14 16 20 / 74%);
+  box-shadow: inset 0 1px 2px rgb(0 0 0 / 26%);
+}
+:root[data-hydro-theme="dark"] body.hydro-auth-page .halo-form .form-input:hover {
+  border-color: rgb(255 255 255 / 22%);
+  background: rgb(18 20 25 / 88%);
+}
+:root[data-hydro-theme="dark"] body.hydro-auth-page .halo-form .form-input:focus-within {
+  border-color: rgb(var(--hydro-teal-rgb) / 72%);
+  background: rgb(16 19 24 / 96%);
+  box-shadow:
+    0 0 0 3.5px rgb(var(--hydro-teal-rgb) / 18%),
+    0 6px 18px rgb(0 0 0 / 32%);
+}
+body.hydro-auth-page .halo-form .form-input input {
+  font-family: var(--hydro-font-sans, "HarmonyOS Sans SC", sans-serif);
+  font-size: 0.92rem;
+  font-weight: 500;
+}
+body.hydro-auth-page .halo-form .form-input input::placeholder {
+  color: rgb(var(--hydro-ink-rgb) / 36%);
+  font-weight: 400;
+}
+
+/* 输入框前置图标 */
+body.hydro-auth-page .hydro-auth-field-icon {
+  width: 1.05rem;
+  height: 1.05rem;
+  color: rgb(var(--hydro-ink-rgb) / 40%);
+  flex: none;
+  display: inline-grid;
+  place-items: center;
+  transition: color 0.2s ease;
+}
+body.hydro-auth-page .hydro-auth-field-icon svg {
+  width: 100%;
+  height: 100%;
+  fill: none;
+  stroke: currentColor;
+  stroke-width: 1.85;
+  stroke-linecap: round;
+  stroke-linejoin: round;
+}
+body.hydro-auth-page .halo-form .form-input:focus-within .hydro-auth-field-icon {
+  color: var(--hydro-teal);
+}
+body.hydro-auth-page .halo-form .form-input-stack {
+  padding-right: 0.55rem;
+}
+
+/* TOTP 6 位验证码专属等宽大字输入 */
+body.hydro-auth-page .totp-page-wrapper #code {
+  font-family: var(--hydro-font-mono, ui-monospace, monospace);
+  font-size: 1.35rem;
+  font-weight: 600;
+  letter-spacing: 0.42em;
+  text-align: center;
+  padding-left: 0.42em;
+}
+
+/* 记住我复选框 */
+body.hydro-auth-page .halo-form .form-item-compact {
+  display: inline-flex;
+  align-items: center;
+  gap: 0.58rem;
+  width: fit-content;
+  margin-bottom: 1.15rem;
+  padding: 0.36rem 0.72rem 0.36rem 0.46rem;
+  border-radius: 999px;
+  border: 1px solid rgb(var(--hydro-ink-rgb) / 8%);
+  background: rgb(var(--hydro-ink-rgb) / 3%) !important;
+  cursor: pointer;
+}
+:root[data-hydro-theme="dark"] body.hydro-auth-page .halo-form .form-item-compact {
+  border-color: rgb(255 255 255 / 10%);
+  background: rgb(255 255 255 / 4.5%) !important;
+}
+body.hydro-auth-page .halo-form .form-item-compact input[type="checkbox"] {
+  width: 1rem;
+  height: 1rem;
+  margin: 0;
+  accent-color: var(--hydro-teal);
+  cursor: pointer;
+}
+body.hydro-auth-page .halo-form .form-item-compact label {
+  margin: 0;
+  font-size: 0.8rem;
+  font-weight: 500;
+  color: rgb(var(--hydro-ink-rgb) / 72%);
+  cursor: pointer;
+  user-select: none;
+}
+
+/* 实时密码强度条 & 匹配状态 */
+body.hydro-auth-page .hydro-pw-meter {
+  margin-top: 0.48rem;
+  display: grid;
+  gap: 0.32rem;
+}
+body.hydro-auth-page .hydro-pw-meter__bars {
+  display: grid;
+  grid-template-columns: repeat(4, 1fr);
+  gap: 0.3rem;
+}
+body.hydro-auth-page .hydro-pw-meter__bars span {
+  height: 0.24rem;
+  border-radius: 999px;
+  background: rgb(var(--hydro-ink-rgb) / 10%);
+  transition: background-color 0.25s ease;
+}
+body.hydro-auth-page .hydro-pw-meter[data-level="1"] .hydro-pw-meter__bars span:nth-child(-n+1) {
+  background: var(--hydro-coral);
+}
+body.hydro-auth-page .hydro-pw-meter[data-level="2"] .hydro-pw-meter__bars span:nth-child(-n+2) {
+  background: #e8a43a;
+}
+body.hydro-auth-page .hydro-pw-meter[data-level="3"] .hydro-pw-meter__bars span:nth-child(-n+3) {
+  background: var(--hydro-teal);
+}
+body.hydro-auth-page .hydro-pw-meter[data-level="4"] .hydro-pw-meter__bars span {
+  background: #16a374;
+}
+body.hydro-auth-page .hydro-pw-meter__text,
+body.hydro-auth-page .hydro-pw-match {
+  font-size: 0.74rem;
+  line-height: 1.45;
+  color: rgb(var(--hydro-ink-rgb) / 52%);
+  margin: 0.34rem 0 0;
+}
+body.hydro-auth-page .hydro-pw-match[data-state="ok"] {
+  color: var(--hydro-teal);
+  font-weight: 600;
+}
+body.hydro-auth-page .hydro-pw-match[data-state="mismatch"] {
+  color: var(--hydro-coral);
+  font-weight: 600;
+}
+body.hydro-auth-page .form-help[data-state="ok"] {
+  color: var(--hydro-teal);
+}
+body.hydro-auth-page .form-help[data-state="error"] {
+  color: var(--hydro-coral);
+}
+
+/* 主提交按钮 & 取消按钮 */
+body.hydro-auth-page .halo-form button[type="submit"],
+body.hydro-auth-page .halo-form .form-input-group button {
+  min-height: 3.05rem;
+  border-radius: 0.95rem;
+  font-family: var(--hydro-font-sans, "HarmonyOS Sans SC", sans-serif);
+  font-size: 0.92rem;
+  font-weight: 600;
+  letter-spacing: 0.01em;
+  border: 1px solid var(--hydro-solid);
+  background: var(--hydro-solid);
+  color: var(--hydro-solid-contrast);
+  box-shadow: 0 10px 24px rgb(var(--hydro-shadow-rgb) / 14%);
+  gap: 0.45rem;
+  transition: transform 0.22s cubic-bezier(0.22, 1, 0.36, 1), box-shadow 0.24s ease, background-color 0.22s ease, border-color 0.22s ease, opacity 0.2s ease;
+}
+body.hydro-auth-page .halo-form button[type="submit"]:hover:not(:disabled),
+body.hydro-auth-page .halo-form .form-input-group button:hover:not(:disabled) {
+  transform: translateY(-1.5px);
+  box-shadow:
+    0 14px 28px rgb(var(--hydro-shadow-rgb) / 18%),
+    0 0 0 3px rgb(var(--hydro-teal-rgb) / 16%);
+}
+body.hydro-auth-page .halo-form button[type="submit"]:active:not(:disabled) {
+  transform: translateY(0) scale(0.985);
+}
+body.hydro-auth-page .halo-form button[type="submit"]:disabled,
+body.hydro-auth-page .halo-form button[type="submit"].disabled {
+  opacity: 0.68;
+  cursor: wait;
+}
+body.hydro-auth-page .halo-form .form-input-group button {
+  border-color: rgb(var(--hydro-ink-rgb) / 14%);
+  background: rgb(var(--hydro-ink-rgb) / 6%);
+  color: var(--hydro-solid);
+  box-shadow: none;
+  white-space: nowrap;
+  font-size: 0.84rem;
+  padding: 0 1.05rem;
+}
+body.hydro-auth-page .halo-form .form-input-group button:hover:not(:disabled) {
+  border-color: rgb(var(--hydro-teal-rgb) / 48%);
+  background: rgb(var(--hydro-teal-rgb) / 12%);
+  box-shadow: none;
+}
+
+/* 退出登录专属按钮与当前账号卡片 */
+body.hydro-auth-page .logout-page-wrapper .user-info {
+  flex-direction: row;
+  text-align: left;
+  gap: 0.95rem;
+  padding: 1rem 1.15rem;
+  border-radius: 1.05rem;
+  border: 1px solid rgb(var(--hydro-ink-rgb) / 9%);
+  background: rgb(var(--hydro-ink-rgb) / 3%) !important;
+  margin-bottom: 1.35rem;
+}
+:root[data-hydro-theme="dark"] body.hydro-auth-page .logout-page-wrapper .user-info {
+  border-color: rgb(255 255 255 / 10%);
+  background: rgb(255 255 255 / 4.5%) !important;
+}
+body.hydro-auth-page .logout-page-wrapper .user-avatar {
+  width: 3.35rem;
+  height: 3.35rem;
+  flex-shrink: 0;
+}
+body.hydro-auth-page .logout-page-wrapper .halo-form button[type="submit"] {
+  border-color: rgb(var(--hydro-coral-rgb) / 45%);
+  background: rgb(var(--hydro-coral-rgb) / 14%);
+  color: var(--hydro-coral);
+  box-shadow: none;
+}
+body.hydro-auth-page .logout-page-wrapper .halo-form button[type="submit"]:hover:not(:disabled) {
+  background: var(--hydro-coral);
+  border-color: var(--hydro-coral);
+  color: #ffffff;
+  box-shadow: 0 12px 26px rgb(var(--hydro-coral-rgb) / 28%);
+}
+body.hydro-auth-page .halo-form .cancel-link {
+  min-height: 2.85rem;
+  border-radius: 0.95rem;
+  border: 1px solid rgb(var(--hydro-ink-rgb) / 11%);
+  background: transparent;
+  color: rgb(var(--hydro-ink-rgb) / 70%);
+  font-size: 0.88rem;
+}
+body.hydro-auth-page .halo-form .cancel-link:hover {
+  border-color: rgb(var(--hydro-ink-rgb) / 24%);
+  background: rgb(var(--hydro-ink-rgb) / 4%);
+  color: var(--hydro-solid);
+}
+
+/* 提示横幅（错误/成功/提示） */
+body.hydro-auth-page .halo-form .alert {
+  border-radius: 0.88rem;
+  padding: 0.78rem 0.95rem;
+  margin-bottom: 1.05rem;
+  font-size: 0.82rem;
+  line-height: 1.55;
+  border: 1px solid rgb(var(--hydro-ink-rgb) / 10%);
+  border-left-width: 3px;
+  background: rgb(var(--hydro-ink-rgb) / 4%);
+  color: var(--hydro-text);
+  display: grid;
+  gap: 0.22rem;
+}
+body.hydro-auth-page .halo-form .alert.alert-error {
+  border-color: rgb(var(--hydro-coral-rgb) / 24%);
+  border-left-color: var(--hydro-coral);
+  background: rgb(var(--hydro-coral-rgb) / 8%);
+  color: var(--hydro-coral);
+}
+body.hydro-auth-page .halo-form .alert.alert-success {
+  border-color: rgb(var(--hydro-teal-rgb) / 26%);
+  border-left-color: var(--hydro-teal);
+  background: rgb(var(--hydro-teal-rgb) / 9%);
+  color: var(--hydro-teal);
+}
+body.hydro-auth-page .halo-form p.alert.alert-error {
+  margin: 0.4rem 0 0;
+  padding: 0.45rem 0.72rem;
+  font-size: 0.76rem;
+}
+
+/* 第三方登录 / 其它登录方式 */
+body.hydro-auth-page .divider-wrapper {
+  margin: 1.25rem 0 0.95rem;
+}
+body.hydro-auth-page .divider-wrapper span {
+  font-size: 0.74rem;
+  color: rgb(var(--hydro-ink-rgb) / 46%);
+}
+body.hydro-auth-page .pill-items {
+  gap: 0.55rem;
+}
+body.hydro-auth-page .pill-items li a {
+  border-radius: 0.85rem;
+  min-height: 2.75rem;
+  border: 1px solid rgb(var(--hydro-ink-rgb) / 11%);
+  background: rgb(var(--hydro-paper-rgb) / 62%);
+  font-size: 0.84rem;
+  font-weight: 600;
+  transition: transform 0.2s ease, border-color 0.2s ease, background-color 0.2s ease;
+}
+body.hydro-auth-page .pill-items li a:hover {
+  transform: translateY(-1px);
+  border-color: rgb(var(--hydro-teal-rgb) / 45%);
+  background: rgb(var(--hydro-teal-rgb) / 8%);
+}
+
+/* 紧凑单行底栏：返回站点 + 语言切换 + 备用注册/登录链接 */
+body.hydro-auth-page .hydro-auth-task__foot {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  justify-content: space-between;
+  gap: 0.65rem 1rem;
+  padding: 0.15rem 0.35rem 0;
+}
+body.hydro-auth-page .hydro-auth-task__foot .returntosite-content,
+body.hydro-auth-page .hydro-auth-task__foot .language-switcher,
+body.hydro-auth-page .hydro-auth-task__foot .signup-notice-content,
+body.hydro-auth-page .hydro-auth-task__foot .login-notice-content {
+  margin: 0;
+  font-size: 0.8rem;
+}
+body.hydro-auth-page .hydro-auth-task__foot .returntosite-content a {
+  border: 1px solid rgb(var(--hydro-ink-rgb) / 10%);
+  background: rgb(var(--hydro-paper-rgb) / 56%);
+  border-radius: 999px;
+  padding: 0.36rem 0.85rem 0.36rem 0.68rem;
+  color: rgb(var(--hydro-ink-rgb) / 74%);
+  font-size: 0.78rem;
+  font-weight: 600;
+}
+body.hydro-auth-page .hydro-auth-task__foot .returntosite-content a:hover {
+  border-color: rgb(var(--hydro-teal-rgb) / 44%);
+  background: rgb(var(--hydro-teal-rgb) / 9%);
+  color: var(--hydro-solid);
+}
+body.hydro-auth-page .hydro-auth-task__foot .language-switcher select {
+  font-family: var(--hydro-font-sans, sans-serif);
+  font-size: 0.78rem;
+  height: 2.05rem;
+  cursor: pointer;
+}
+body.hydro-auth-page .hydro-auth-task__foot .signup-notice-content,
+body.hydro-auth-page .hydro-auth-task__foot .login-notice-content {
+  width: 100%;
+  justify-content: center;
+  padding-top: 0.25rem;
+}
+
+/* 响应式：平板与手机端清爽紧凑 */
+@media (max-width: 959px) {
+  body.hydro-auth-page .hydro-auth-shell,
+  body.hydro-auth-page .hydro-auth-shell.signup-page-wrapper {
+    grid-template-columns: 1fr;
+    width: min(100%, 34rem);
+    gap: 1rem;
+  }
+  body.hydro-auth-page .hydro-auth-atmosphere {
+    min-height: auto;
+    padding: 1.2rem 1.3rem;
+    gap: 1rem;
+  }
+  body.hydro-auth-page .hydro-auth-waves {
+    width: 16rem;
+    opacity: 0.7;
+  }
+  body.hydro-auth-page .hydro-auth-pass {
+    padding: 0.9rem 1rem;
+    gap: 0.75rem;
+  }
+  body.hydro-auth-page .hydro-auth-pass__emblem {
+    width: 2.75rem;
+    height: 2.75rem;
+    padding: 0.48rem;
+    border-radius: 0.78rem;
+  }
+  body.hydro-auth-page .hydro-auth-atmosphere__copy h1 {
+    font-size: clamp(1.45rem, 5.5vw, 1.9rem);
+  }
+  body.hydro-auth-page .hydro-auth-atmosphere__foot {
+    display: none;
+  }
+  body.hydro-auth-page .hydro-auth-task {
+    max-width: none;
+  }
+}
+@media (max-width: 600px) {
+  body.hydro-auth-page .hydro-auth-main {
+    padding: calc(5rem + env(safe-area-inset-top)) 0.85rem 2.4rem;
+    align-content: start;
+  }
+  body.hydro-auth-page .hydro-auth-pass__specs,
+  body.hydro-auth-page .hydro-auth-atmosphere__copy > span {
+    display: none;
+  }
+  body.hydro-auth-page .hydro-auth-task .halo-form-wrapper {
+    padding: 1.25rem 1.1rem;
+    border-radius: 1.2rem;
+  }
+  body.hydro-auth-page .halo-form .form-item-group,
+  body.hydro-auth-page .halo-form .form-input-group {
+    grid-template-columns: 1fr;
+  }
+}
+
+/* ===== 5. 顶栏未登录访客悬浮登录卡片（.hydro-guest-menu） ===== */
+.hydro-guest-menu {
+  min-width: 15.2rem !important;
+  padding: 0.85rem !important;
+  border-radius: 1.15rem !important;
+}
+.hydro-guest-menu__head {
+  display: flex;
+  align-items: center;
+  gap: 0.65rem;
+  padding-bottom: 0.72rem;
+  margin-bottom: 0.72rem;
+  border-bottom: 1px solid rgb(var(--hydro-ink-rgb) / 8%);
+}
+:root[data-hydro-theme="dark"] .hydro-guest-menu__head {
+  border-bottom-color: rgb(255 255 255 / 10%);
+}
+.hydro-guest-menu__badge {
+  width: 2.15rem;
+  height: 2.15rem;
+  border-radius: 0.72rem;
+  border: 1px solid rgb(var(--hydro-teal-rgb) / 28%);
+  background: rgb(var(--hydro-teal-rgb) / 11%);
+  color: var(--hydro-teal);
+  display: grid;
+  place-items: center;
+  flex-shrink: 0;
+}
+.hydro-guest-menu__badge svg {
+  width: 1.1rem;
+  height: 1.1rem;
+  fill: none;
+  stroke: currentColor;
+  stroke-width: 1.8;
+  stroke-linecap: round;
+  stroke-linejoin: round;
+}
+.hydro-guest-menu__meta {
+  display: grid;
+  gap: 0.12rem;
+  min-width: 0;
+}
+.hydro-guest-menu__meta strong {
+  font-size: 0.84rem;
+  font-weight: 700;
+  color: var(--hydro-solid);
+  line-height: 1.25;
+}
+.hydro-guest-menu__meta span {
+  font-size: 0.72rem;
+  color: rgb(var(--hydro-ink-rgb) / 56%);
+  line-height: 1.35;
+}
+.hydro-guest-menu__cta {
+  display: flex !important;
+  align-items: center;
+  justify-content: center;
+  gap: 0.4rem;
+  width: 100%;
+  min-height: 2.38rem;
+  padding: 0.45rem 0.9rem !important;
+  border-radius: 0.78rem !important;
+  background: var(--hydro-solid) !important;
+  color: var(--hydro-solid-contrast) !important;
+  font-size: 0.82rem !important;
+  font-weight: 600 !important;
+  text-decoration: none;
+  transition: transform 0.2s ease, opacity 0.2s ease, box-shadow 0.2s ease !important;
+}
+.hydro-guest-menu__cta:hover {
+  transform: translateY(-1px);
+  opacity: 0.94;
+  box-shadow: 0 8px 18px rgb(var(--hydro-shadow-rgb) / 18%);
+}
+.hydro-guest-menu__links {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 0.5rem;
+  margin-top: 0.58rem;
+}
+.hydro-guest-menu__sublink {
+  display: inline-flex !important;
+  align-items: center;
+  justify-content: center;
+  flex: 1;
+  padding: 0.36rem 0.55rem !important;
+  border-radius: 0.62rem !important;
+  font-size: 0.74rem !important;
+  font-weight: 600 !important;
+  color: rgb(var(--hydro-ink-rgb) / 64%) !important;
+  background: rgb(var(--hydro-ink-rgb) / 4%);
+  text-decoration: none;
+}
+.hydro-guest-menu__sublink:hover {
+  color: var(--hydro-solid) !important;
+  background: rgb(var(--hydro-teal-rgb) / 11%) !important;
+}
+:root[data-hydro-theme="dark"] .hydro-guest-menu__sublink {
+  background: rgb(255 255 255 / 5%);
+  color: rgb(245 243 239 / 72%) !important;
+}
+
+/* ===== 6. 全站「提醒登录」玻璃态模态弹窗（window.HydroAuthPrompt） ===== */
+.hydro-auth-modal {
+  position: fixed;
+  inset: 0;
+  z-index: 12000;
+  display: grid;
+  place-items: center;
+  padding: 1.25rem;
+  background: rgb(10 12 16 / 42%);
+  -webkit-backdrop-filter: blur(10px);
+  backdrop-filter: blur(10px);
+  opacity: 0;
+  pointer-events: none;
+  transition: opacity 0.24s cubic-bezier(0.22, 1, 0.36, 1);
+}
+.hydro-auth-modal.is-open {
+  opacity: 1;
+  pointer-events: auto;
+}
+:root[data-hydro-theme="dark"] .hydro-auth-modal {
+  background: rgb(0 0 0 / 62%);
+}
+.hydro-auth-modal__panel {
+  width: min(100%, 25.5rem);
+  border-radius: 1.45rem;
+  padding: 1.65rem 1.55rem 1.45rem;
+  border: 1px solid rgb(var(--hydro-ink-rgb) / 10%);
+  background:
+    radial-gradient(circle at 86% 8%, rgb(var(--hydro-teal-rgb) / 12%), transparent 46%),
+    radial-gradient(circle at 12% 94%, rgb(var(--hydro-coral-rgb) / 8%), transparent 46%),
+    rgb(255 255 255 / 94%);
+  box-shadow:
+    inset 0 1px 0 rgb(255 255 255 / 95%),
+    0 28px 80px rgb(0 0 0 / 20%);
+  -webkit-backdrop-filter: blur(24px) saturate(160%);
+  backdrop-filter: blur(24px) saturate(160%);
+  position: relative;
+  transform: translate3d(0, 12px, 0) scale(0.96);
+  transition: transform 0.3s cubic-bezier(0.22, 1, 0.36, 1);
+  font-family: var(--hydro-font-sans, "HarmonyOS Sans SC", sans-serif);
+}
+.hydro-auth-modal.is-open .hydro-auth-modal__panel {
+  transform: translate3d(0, 0, 0) scale(1);
+}
+:root[data-hydro-theme="dark"] .hydro-auth-modal__panel {
+  border-color: rgb(255 255 255 / 13%);
+  background:
+    radial-gradient(circle at 86% 8%, rgb(var(--hydro-teal-rgb) / 16%), transparent 46%),
+    radial-gradient(circle at 12% 94%, rgb(var(--hydro-coral-rgb) / 10%), transparent 46%),
+    rgb(20 22 27 / 95%);
+  box-shadow:
+    inset 0 1px 0 rgb(255 255 255 / 11%),
+    0 30px 90px rgb(0 0 0 / 62%);
+}
+.hydro-auth-modal__close {
+  position: absolute;
+  top: 1rem;
+  right: 1rem;
+  width: 2rem;
+  height: 2rem;
+  border-radius: 999px;
+  border: 1px solid rgb(var(--hydro-ink-rgb) / 10%);
+  background: rgb(var(--hydro-ink-rgb) / 4%);
+  color: rgb(var(--hydro-ink-rgb) / 62%);
+  display: grid;
+  place-items: center;
+  cursor: pointer;
+  transition: background-color 0.2s ease, color 0.2s ease, transform 0.2s ease;
+}
+.hydro-auth-modal__close:hover {
+  background: rgb(var(--hydro-ink-rgb) / 10%);
+  color: var(--hydro-solid);
+  transform: rotate(90deg);
+}
+.hydro-auth-modal__close svg {
+  width: 0.95rem;
+  height: 0.95rem;
+  stroke: currentColor;
+  stroke-width: 2;
+  stroke-linecap: round;
+  fill: none;
+}
+.hydro-auth-modal__head {
+  display: flex;
+  align-items: center;
+  gap: 0.85rem;
+  margin-bottom: 1rem;
+  padding-right: 2rem;
+}
+.hydro-auth-modal__icon {
+  width: 2.9rem;
+  height: 2.9rem;
+  border-radius: 0.92rem;
+  border: 1px solid rgb(var(--hydro-teal-rgb) / 28%);
+  background: rgb(var(--hydro-teal-rgb) / 11%);
+  color: var(--hydro-teal);
+  display: grid;
+  place-items: center;
+  flex-shrink: 0;
+}
+.hydro-auth-modal__icon svg {
+  width: 1.35rem;
+  height: 1.35rem;
+  fill: none;
+  stroke: currentColor;
+  stroke-width: 1.85;
+  stroke-linecap: round;
+  stroke-linejoin: round;
+}
+.hydro-auth-modal__eyebrow {
+  font-family: var(--hydro-font-mono, ui-monospace, monospace);
+  font-size: 0.66rem;
+  font-weight: 600;
+  letter-spacing: 0.1em;
+  text-transform: uppercase;
+  color: var(--hydro-teal);
+  display: block;
+  margin-bottom: 0.2rem;
+}
+.hydro-auth-modal__title {
+  margin: 0;
+  font-size: 1.18rem;
+  font-weight: 700;
+  letter-spacing: -0.02em;
+  color: var(--hydro-solid);
+  line-height: 1.25;
+}
+.hydro-auth-modal__desc {
+  margin: 0 0 1rem;
+  font-size: 0.86rem;
+  line-height: 1.65;
+  color: rgb(var(--hydro-ink-rgb) / 68%);
+}
+.hydro-auth-modal__chips {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 0.42rem;
+  margin: 0 0 1.25rem;
+  padding: 0;
+  list-style: none;
+}
+.hydro-auth-modal__chips li {
+  font-size: 0.72rem;
+  font-weight: 500;
+  padding: 0.26rem 0.62rem;
+  border-radius: 999px;
+  border: 1px solid rgb(var(--hydro-ink-rgb) / 9%);
+  background: rgb(var(--hydro-ink-rgb) / 3.5%);
+  color: rgb(var(--hydro-ink-rgb) / 68%);
+}
+:root[data-hydro-theme="dark"] .hydro-auth-modal__chips li {
+  border-color: rgb(255 255 255 / 11%);
+  background: rgb(255 255 255 / 5%);
+  color: rgb(245 243 239 / 74%);
+}
+.hydro-auth-modal__actions {
+  display: grid;
+  gap: 0.58rem;
+}
+.hydro-auth-modal__btn {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  gap: 0.42rem;
+  width: 100%;
+  min-height: 2.8rem;
+  padding: 0.55rem 1rem;
+  border-radius: 0.9rem;
+  font-size: 0.88rem;
+  font-weight: 600;
+  text-decoration: none;
+  cursor: pointer;
+  transition: transform 0.2s cubic-bezier(0.22, 1, 0.36, 1), background-color 0.2s ease, border-color 0.2s ease, box-shadow 0.2s ease;
+}
+.hydro-auth-modal__btn--primary {
+  border: 1px solid var(--hydro-solid);
+  background: var(--hydro-solid);
+  color: var(--hydro-solid-contrast);
+  box-shadow: 0 10px 24px rgb(var(--hydro-shadow-rgb) / 14%);
+}
+.hydro-auth-modal__btn--primary:hover {
+  transform: translateY(-1px);
+  box-shadow:
+    0 14px 28px rgb(var(--hydro-shadow-rgb) / 20%),
+    0 0 0 3px rgb(var(--hydro-teal-rgb) / 16%);
+}
+.hydro-auth-modal__row {
+  display: flex;
+  gap: 0.55rem;
+}
+.hydro-auth-modal__btn--secondary {
+  border: 1px solid rgb(var(--hydro-ink-rgb) / 12%);
+  background: rgb(var(--hydro-ink-rgb) / 4%);
+  color: var(--hydro-solid);
+}
+.hydro-auth-modal__btn--secondary:hover {
+  border-color: rgb(var(--hydro-teal-rgb) / 44%);
+  background: rgb(var(--hydro-teal-rgb) / 10%);
+}
+.hydro-auth-modal__btn--ghost {
+  border: 1px solid rgb(var(--hydro-ink-rgb) / 9%);
+  background: transparent;
+  color: rgb(var(--hydro-ink-rgb) / 62%);
+}
+.hydro-auth-modal__btn--ghost:hover {
+  border-color: rgb(var(--hydro-ink-rgb) / 18%);
+  color: var(--hydro-solid);
+}
+
+/* ===== 7. 升级可操作型全局通知（HydroNotice Action Pill） ===== */
+.hydro-notice__action {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  padding: 0.24rem 0.68rem;
+  margin-left: 0.22rem;
+  border-radius: 999px;
+  border: 1px solid rgb(var(--hydro-teal-rgb) / 36%);
+  background: rgb(var(--hydro-teal-rgb) / 13%);
+  color: var(--hydro-solid);
+  font-size: 0.72rem;
+  font-weight: 600;
+  line-height: 1.25;
+  text-decoration: none;
+  white-space: nowrap;
+  cursor: pointer;
+  flex: none;
+  transition: background-color 0.2s ease, border-color 0.2s ease, transform 0.2s ease;
+}
+.hydro-notice__action:hover {
+  background: var(--hydro-teal);
+  border-color: var(--hydro-teal);
+  color: #ffffff;
+  transform: translateY(-1px);
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .hydro-auth-modal,
+  .hydro-auth-modal__panel {
+    transition: none !important;
+  }
+  body.hydro-auth-page .hydro-auth-pass::after {
+    animation: none !important;
+  }
+}

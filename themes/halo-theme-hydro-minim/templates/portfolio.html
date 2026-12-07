@@ -1,0 +1,486 @@
+<!doctype html>
+<html
+  th:lang="${#locale.toLanguageTag}"
+  th:style="|--hydro-light-bg:${theme.config.presentation?.color?.background_color ?: '#F3F3F3'}; --hydro-dark-bg:${theme.config.presentation?.color?.dark_background_color ?: '#101112'}; --hydro-coral-light:${theme.config.presentation?.color?.accent_color ?: '#FF6B6B'}; --hydro-coral-dark:${theme.config.presentation?.color?.dark_accent_color ?: theme.config.presentation?.color?.accent_color ?: '#FF8A8A'};|"
+  th:attr="
+    data-theme-default=${theme.config.presentation?.color?.color_scheme ?: 'auto'},
+    data-hydro-smooth-scroll=${theme.config.presentation?.motion == null or theme.config.presentation.motion.smooth_scroll != false},
+    data-hydro-motion=${(theme.config.presentation?.motion == null or theme.config.presentation.motion.enable_motion != false) ? 'on' : 'off'},
+    data-hydro-theme-transition=${theme.config.presentation?.motion == null or theme.config.presentation.motion.enable_theme_transition != false},
+    data-hydro-hero-motion=${theme.config.presentation?.motion == null or theme.config.presentation.motion.enable_hero_motion != false},
+    data-hydro-card-hover=${theme.config.presentation?.motion == null or theme.config.presentation.motion.enable_card_hover != false},
+    data-hydro-lightbox=${theme.config.presentation?.motion == null or theme.config.presentation.motion.enable_lightbox != false},
+    data-hydro-hitokoto-plugin-available=${pluginFinder.available('hitokoto-hub')},
+    data-hydro-hitokoto-embed-enabled=${theme.config.plugins?.hitokoto == null or theme.config.plugins.hitokoto.enable_embed != false}
+  "
+  xmlns:th="http://www.thymeleaf.org"
+>
+  <head>
+    <meta charset="UTF-8" />
+<meta http-equiv="X-UA-Compatible" content="IE=edge" />
+<meta name="viewport" content="width=device-width, initial-scale=1, maximum-scale=2" />
+<meta
+  name="theme-color"
+  media="(prefers-color-scheme: light)"
+  th:content="${theme.config.presentation?.color?.background_color ?: '#F3F3F3'}"
+/>
+<meta
+  name="theme-color"
+  media="(prefers-color-scheme: dark)"
+  th:content="${theme.config.presentation?.color?.dark_background_color ?: '#101112'}"
+/>
+<link
+  rel="icon"
+  type="image/svg+xml"
+  th:with="faviconHref = ${site.favicon ?: (theme.config.identity?.brand == null || #strings.isEmpty(theme.config.identity.brand.logo) ? #theme.assets('/brand/huangsu-station-mark.svg') : theme.config.identity.brand.logo)}"
+  th:href="${faviconHref}"
+/>
+<th:block
+  th:if="${not #strings.isEmpty(theme.config.advanced?.inject?.head_html)}"
+  th:utext="${theme.config.advanced.inject.head_html}"
+/>
+<script th:inline="javascript">
+  (() => {
+    try {
+      if ("scrollRestoration" in window.history) {
+        window.history.scrollRestoration = "manual";
+      }
+    } catch {
+      // Ignore history access failures in embedded browsers.
+    }
+
+    const root = document.documentElement;
+    const defaultMode =
+      root.dataset.themeDefault || /*[[${theme.config.presentation?.color?.color_scheme ?: 'auto'}]]*/ "auto";
+    let storedMode = null;
+    try {
+      storedMode = window.localStorage.getItem("hydro-color-scheme");
+    } catch {
+      storedMode = null;
+    }
+    const validMode = storedMode === "light" || storedMode === "dark" || storedMode === "auto" ? storedMode : null;
+    const requestedMode = validMode || defaultMode || "auto";
+    const prefersDark = window.matchMedia("(prefers-color-scheme: dark)").matches;
+    const resolvedMode = requestedMode === "dark" || (requestedMode === "auto" && prefersDark) ? "dark" : "light";
+    
+    root.dataset.hydroTheme = resolvedMode;
+    root.dataset.theme = resolvedMode;
+    root.dataset.mode = resolvedMode;
+    root.dataset.colorScheme = requestedMode;
+    root.style.colorScheme = resolvedMode;
+    root.classList.toggle("dark", resolvedMode === "dark");
+    root.classList.toggle("light", resolvedMode === "light");
+    root.classList.toggle("color-scheme-dark", requestedMode === "dark");
+    root.classList.toggle("color-scheme-light", requestedMode === "light");
+    root.classList.toggle("color-scheme-auto", requestedMode === "auto");
+    const themeBg = (root.style.getPropertyValue(resolvedMode === "dark" ? "--hydro-dark-bg" : "--hydro-light-bg") || (resolvedMode === "dark" ? "#101112" : "#F3F3F3")).trim();
+    document.querySelectorAll('meta[name="theme-color"]').forEach((m) => { m.removeAttribute("media"); m.setAttribute("content", themeBg); });
+  })();
+</script>
+
+    
+    <title th:text="|${theme.config.plugins?.portfolio?.title ?: (title ?: '项目集')} - ${site.title}|">项目集</title>
+  
+    <script type="module" crossorigin src="/themes/halo-theme-hydro-minim/assets/modulepreload-polyfill-BM1gQmJw.js"></script>
+    <script type="module" crossorigin src="/themes/halo-theme-hydro-minim/assets/vendor~archives~author~bangumis~categories~category~doc-catalog~doc~docs~equipments~friends~uezd0z11-CpM0iNKJ.js"></script>
+    <script type="module" crossorigin src="/themes/halo-theme-hydro-minim/assets/main-0gV2zhOT.js?v=32"></script>
+    <link rel="stylesheet" crossorigin href="/themes/halo-theme-hydro-minim/assets/main-CnEKrXZL.css">
+    <th:block th:replace="~{modules/head-enhancements :: head}" />
+  </head>
+  <body
+    class="hydro-page"
+    th:attr="
+      data-smooth-scroll=${theme.config.presentation?.motion == null or theme.config.presentation.motion.smooth_scroll != false},
+      data-enable-motion=${theme.config.presentation?.motion == null or theme.config.presentation.motion.enable_motion != false},
+      data-theme-transition=${theme.config.presentation?.motion == null or theme.config.presentation.motion.enable_theme_transition != false},
+      data-enable-hero-motion=${theme.config.presentation?.motion == null or theme.config.presentation.motion.enable_hero_motion != false},
+      data-enable-card-hover=${theme.config.presentation?.motion == null or theme.config.presentation.motion.enable_card_hover != false},
+      data-enable-lightbox=${theme.config.presentation?.motion == null or theme.config.presentation.motion.enable_lightbox != false},
+      data-theme-to-light-label=${theme.config.presentation?.theme_toggle?.to_light_label ?: '切换为浅色模式'},
+      data-theme-to-dark-label=${theme.config.presentation?.theme_toggle?.to_dark_label ?: '切换为深色模式'},
+      data-allow-color-switch=${theme.config.navigation?.header == null or theme.config.navigation.header.allow_color_switch != false},
+      data-member-plugin-available=${pluginFinder.available('PluginMember')},
+      data-member-authenticated=${#authorization.expression('isAuthenticated()')},
+      data-back-to-top-threshold=${theme.config.navigation?.floating?.back_to_top_threshold ?: 100},
+      data-post-share-copied-text=${theme.config.content?.post?.share_copied_text ?: '已复制'},
+      data-post-share-copy-prompt-title=${theme.config.content?.post?.copy_prompt_title ?: '复制链接'},
+      data-post-upvote-error-text=${theme.config.content?.post?.upvote_error_text ?: '点赞失败，请稍后再试'},
+      data-moment-upvote-error-text=${theme.config.plugins?.moments?.upvote_error_text ?: (theme.config.content?.post?.upvote_error_text ?: '点赞失败，请稍后再试')},
+      data-doc-toc-empty-text=${theme.config.plugins?.docs?.toc_empty_text ?: '无目录'}
+    "
+  >
+    <canvas
+      th:if="${theme.config.presentation?.motion == null or (theme.config.presentation.motion.enable_motion != false and theme.config.presentation.motion.enable_background_particles != false)}"
+      th:attr="
+        data-hydro-particle-desktop-count=${theme.config.presentation?.motion?.background_particle_desktop_count ?: 65},
+        data-hydro-particle-mobile-count=${theme.config.presentation?.motion?.background_particle_mobile_count ?: 24},
+        data-hydro-particle-size=${theme.config.presentation?.motion?.background_particle_size ?: 100},
+        data-hydro-particle-opacity=${theme.config.presentation?.motion?.background_particle_opacity ?: 100},
+        data-hydro-particle-orbits=${theme.config.presentation?.motion == null or theme.config.presentation.motion.background_particle_orbits != false},
+        data-hydro-particle-pointer=${theme.config.presentation?.motion == null or theme.config.presentation.motion.background_particle_pointer != false},
+        data-hydro-particle-pointer-radius=${theme.config.presentation?.motion?.background_particle_pointer_radius ?: 180},
+        data-hydro-particle-pointer-strength=${theme.config.presentation?.motion?.background_particle_pointer_strength ?: 24}
+      "
+      class="hydro-particle-field"
+      data-hydro-background-particles
+      aria-hidden="true"
+    ></canvas>
+
+    <div
+      th:if="${theme.config.presentation?.motion == null or theme.config.presentation.motion.show_grain != false}"
+      class="grain-overlay"
+      aria-hidden="true"
+    ></div>
+
+    <th:block th:replace="~{modules/header}" />
+
+    <main>
+      
+  
+
+  <section class="hydro-list-hero">
+    <div class="hydro-container">
+      <p th:text="${theme.config.plugins?.portfolio?.eyebrow ?: 'Portfolio'}">Portfolio</p>
+      <h1 th:text="${theme.config.plugins?.portfolio?.title ?: (title ?: '项目集')}">项目集</h1>
+      <span
+        th:text="${theme.config.plugins?.portfolio?.description ?: (description ?: '集中展示开源项目、产品、插件、工具和其他开发作品。')}"
+      >
+        集中展示开源项目、产品、插件、工具和其他开发作品。
+      </span>
+    </div>
+  </section>
+
+  <section
+    class="hydro-plugin-page hydro-portfolio-page"
+    th:with="
+      hasPortfolioPlugin=${pluginFinder.available('portfolio') or pluginFinder.available('plugin-portfolio') or pluginFinder.available('PluginPortfolio')},
+      isSinglePageRoute=${singlePage != null},
+      pageBaseUrl=${isSinglePageRoute ? singlePage.status.permalink : '/portfolio'},
+      currentKeyword=${param.keyword != null and not #lists.isEmpty(param.keyword) ? param.keyword[0] : null},
+      currentPlatform=${param.platform != null and not #lists.isEmpty(param.platform) ? param.platform[0] : null},
+      currentType=${param.type != null and not #lists.isEmpty(param.type) ? param.type[0] : null},
+      currentTag=${param.tag != null and not #lists.isEmpty(param.tag) ? param.tag[0] : null},
+      currentPageText=${param.page != null and not #lists.isEmpty(param.page) ? #strings.trim(param.page[0]) : '1'},
+      currentPageRaw=${currentPageText.matches('^[0-9]{1,4}$') ? T(java.lang.Integer).parseInt(currentPageText) : 1},
+      currentPage=${currentPageRaw < 1 ? 1 : currentPageRaw},
+      portfolioPageSizeText=${theme.config.plugins?.portfolio?.page_size == null ? '' : #strings.trim('' + theme.config.plugins.portfolio.page_size)},
+      portfolioPageSizeRaw=${portfolioPageSizeText.matches('^[0-9]{1,3}$') ? T(java.lang.Integer).parseInt(portfolioPageSizeText) : (pageSize ?: 12)},
+      portfolioPageSize=${portfolioPageSizeRaw < 1 ? 12 : portfolioPageSizeRaw},
+      portfolioPlatformLabels=${platformLabels != null ? platformLabels : (hasPortfolioPlugin and projectFinder != null ? projectFinder.platformLabels() : null)},
+      portfolioTypeLabels=${typeLabels != null ? typeLabels : (hasPortfolioPlugin and projectFinder != null ? projectFinder.typeLabels() : null)},
+      projectsData=${projects != null ? projects : (hasPortfolioPlugin and projectFinder != null ? projectFinder.listBy(currentKeyword, currentPlatform, currentType, currentTag, currentPage, portfolioPageSize) : null)},
+      featuredProjectsData=${hasPortfolioPlugin and projectFinder != null ? projectFinder.featured(1, 3) : null},
+      hasProjectsData=${projectsData != null and projectsData.items != null and not #lists.isEmpty(projectsData.items)},
+      hasFeaturedProjects=${featuredProjectsData != null and featuredProjectsData.items != null and not #lists.isEmpty(featuredProjectsData.items)},
+      hasActiveFilter=${not #strings.isEmpty(currentKeyword) or not #strings.isEmpty(currentPlatform) or not #strings.isEmpty(currentType) or not #strings.isEmpty(currentTag)}"
+  >
+    <div class="hydro-container">
+      <div class="hydro-plugin-notice" th:if="${not hasPortfolioPlugin}">
+        <strong th:text="${theme.config.plugins?.portfolio?.install_title ?: '需要安装项目集插件'}"
+          >需要安装项目集插件</strong
+        >
+        <span
+          class="hydro-plugin-notice__body"
+          th:text="${theme.config.plugins?.portfolio?.install_text ?: '需要安装并启用 portfolio 插件。安装后创建公开项目，这里会展示项目列表、筛选和项目详情入口。'}"
+        >
+          需要安装并启用 portfolio 插件。安装后创建公开项目，这里会展示项目列表、筛选和项目详情入口。
+        </span>
+        <a
+          class="hydro-plugin-install-link"
+          href="https://github.com/liuyiwuqing/plugin-portfolio"
+          target="_blank"
+          rel="noreferrer noopener"
+          >查看插件</a
+        >
+      </div>
+
+      <div class="hydro-portfolio-overview" th:if="${hasPortfolioPlugin}">
+        <div>
+          <span th:text="${theme.config.plugins?.portfolio?.total_metric_label ?: 'Projects'}">Projects</span>
+          <strong th:text="${projectsData != null ? (projectsData.total ?: 0) : 0}">0</strong>
+          <em th:text="${theme.config.plugins?.portfolio?.total_metric_suffix ?: '公开项目'}">公开项目</em>
+        </div>
+        <div>
+          <span th:text="${theme.config.plugins?.portfolio?.featured_metric_label ?: 'Featured'}">Featured</span>
+          <strong th:text="${featuredProjectsData != null ? (featuredProjectsData.total ?: 0) : 0}">0</strong>
+          <em th:text="${theme.config.plugins?.portfolio?.featured_metric_suffix ?: '推荐项目'}">推荐项目</em>
+        </div>
+        <div>
+          <span th:text="${theme.config.plugins?.portfolio?.page_metric_label ?: 'Page'}">Page</span>
+          <strong th:text="${projectsData != null ? (projectsData.page ?: currentPage) : currentPage}">1</strong>
+          <em th:text="|/ ${projectsData != null ? (projectsData.totalPages ?: 1) : 1}|">/ 1</em>
+        </div>
+      </div>
+
+      <section class="hydro-portfolio-featured" th:if="${hasFeaturedProjects and not hasActiveFilter}">
+        <div class="hydro-portfolio-featured__head">
+          <span th:text="${theme.config.plugins?.portfolio?.featured_section_label ?: 'Selected work'}">
+            Selected work
+          </span>
+          <h2 th:text="${theme.config.plugins?.portfolio?.featured_section_title ?: '精选项目'}">精选项目</h2>
+          <p
+            th:text="${theme.config.plugins?.portfolio?.featured_section_description ?: '把最能代表当前阶段的项目放在前面，先看结果，再进入完整索引。'}"
+          >
+            把最能代表当前阶段的项目放在前面，先看结果，再进入完整索引。
+          </p>
+        </div>
+        <div class="hydro-portfolio-featured__rail">
+          <a
+            class="hydro-portfolio-featured-card"
+            th:each="project,featuredStat : ${featuredProjectsData.items}"
+            th:href="@{'/portfolio/' + ${project.slug}}"
+            th:with="
+              platformText=${#strings.isEmpty(project.platform) ? 'other' : (portfolioPlatformLabels != null and portfolioPlatformLabels[project.platform] != null ? portfolioPlatformLabels[project.platform] : project.platform)},
+              typeText=${#strings.isEmpty(project.type) ? 'other' : (portfolioTypeLabels != null and portfolioTypeLabels[project.type] != null ? portfolioTypeLabels[project.type] : project.type)}"
+          >
+            <span
+              class="hydro-portfolio-featured-card__number"
+              th:text="${#numbers.formatInteger(featuredStat.index + 1, 2)}"
+              >01</span
+            >
+            <span class="hydro-portfolio-featured-card__meta">
+              <em th:text="${platformText}">GitHub</em>
+              <em th:text="${typeText}">插件</em>
+            </span>
+            <strong th:text="${project.title}">项目标题</strong>
+            <span
+              class="hydro-portfolio-featured-card__summary"
+              th:if="${not #strings.isEmpty(project.summary)}"
+              th:text="${project.summary}"
+            >
+              项目摘要
+            </span>
+          </a>
+        </div>
+      </section>
+
+      <form class="hydro-portfolio-filter" th:if="${hasPortfolioPlugin}" th:action="@{${pageBaseUrl}}" method="get">
+        <label>
+          <span th:text="${theme.config.plugins?.portfolio?.keyword_label ?: '关键词'}">关键词</span>
+          <input
+            type="search"
+            name="keyword"
+            th:value="${currentKeyword}"
+            th:placeholder="${theme.config.plugins?.portfolio?.keyword_placeholder ?: '标题、摘要或 slug'}"
+          />
+        </label>
+        <label>
+          <span th:text="${theme.config.plugins?.portfolio?.platform_label ?: '平台'}">平台</span>
+          <select name="platform">
+            <option value="" th:selected="${#strings.isEmpty(currentPlatform)}">全部平台</option>
+            <option
+              th:each="entry : ${portfolioPlatformLabels}"
+              th:value="${entry.key}"
+              th:selected="${entry.key == currentPlatform}"
+              th:text="${entry.value}"
+            >
+              GitHub
+            </option>
+          </select>
+        </label>
+        <label>
+          <span th:text="${theme.config.plugins?.portfolio?.type_label ?: '类型'}">类型</span>
+          <select name="type">
+            <option value="" th:selected="${#strings.isEmpty(currentType)}">全部类型</option>
+            <option
+              th:each="entry : ${portfolioTypeLabels}"
+              th:value="${entry.key}"
+              th:selected="${entry.key == currentType}"
+              th:text="${entry.value}"
+            >
+              插件
+            </option>
+          </select>
+        </label>
+        <label>
+          <span th:text="${theme.config.plugins?.portfolio?.tag_label ?: '标签'}">标签</span>
+          <input
+            type="search"
+            name="tag"
+            th:value="${currentTag}"
+            th:placeholder="${theme.config.plugins?.portfolio?.tag_placeholder ?: '标签或技术栈'}"
+          />
+        </label>
+        <button type="submit" th:text="${theme.config.plugins?.portfolio?.filter_submit_label ?: '筛选'}">筛选</button>
+        <a
+          th:if="${hasActiveFilter}"
+          class="hydro-portfolio-filter__reset"
+          th:href="@{${pageBaseUrl}}"
+          th:text="${theme.config.plugins?.portfolio?.filter_reset_label ?: '重置'}"
+          >重置</a
+        >
+      </form>
+
+      <div th:if="${hasProjectsData}" class="hydro-portfolio-grid">
+        <article
+          class="hydro-portfolio-card"
+          th:classappend="${#strings.isEmpty(project.cover)} ? ' hydro-portfolio-card--no-cover' : ''"
+          th:each="project,projectStat : ${projectsData.items}"
+          th:with="
+            detailUrl=@{'/portfolio/' + ${project.slug}},
+            projectDate=${#strings.isEmpty(project.updateTime) ? project.createTime : project.updateTime},
+            platformText=${#strings.isEmpty(project.platform) ? 'other' : (portfolioPlatformLabels != null and portfolioPlatformLabels[project.platform] != null ? portfolioPlatformLabels[project.platform] : project.platform)},
+            typeText=${#strings.isEmpty(project.type) ? 'other' : (portfolioTypeLabels != null and portfolioTypeLabels[project.type] != null ? portfolioTypeLabels[project.type] : project.type)}"
+        >
+          <span class="hydro-portfolio-card__index" th:text="${#numbers.formatInteger(projectStat.index + 1, 2)}"
+            >01</span
+          >
+          <span
+            class="hydro-portfolio-card__status"
+            th:if="${project.status != null}"
+            th:text="${#strings.equalsIgnoreCase('' + project.status, 'published') ? '已发布' : project.status}"
+          >
+            已发布
+          </span>
+          <a
+            class="hydro-portfolio-card__media"
+            th:if="${not #strings.isEmpty(project.cover)}"
+            th:href="${detailUrl}"
+            th:attr="data-media-error-text=${project.title ?: '项目封面暂时不可见'}"
+            data-progressive-media
+          >
+            <img
+              th:src="${thumbnail.gen(project.cover, 'm')}"
+              th:srcset="|${thumbnail.gen(project.cover, 's')} 420w, ${thumbnail.gen(project.cover, 'm')} 760w, ${thumbnail.gen(project.cover, 'l')} 1160w|"
+              sizes="(max-width: 720px) calc(100vw - 2rem), (max-width: 1100px) calc((100vw - 4rem) / 2), 31vw"
+              th:alt="${project.title}"
+              loading="lazy"
+              decoding="async"
+              data-progressive-image
+            />
+          </a>
+
+          <div class="hydro-portfolio-card__body">
+            <div class="hydro-portfolio-card__meta">
+              <span class="hydro-portfolio-chip" th:text="${platformText}">GitHub</span>
+              <span class="hydro-portfolio-chip" th:text="${typeText}">插件</span>
+              <span
+                class="hydro-portfolio-chip hydro-portfolio-chip--accent"
+                th:if="${project.featured == true}"
+                th:text="${theme.config.plugins?.portfolio?.featured_label ?: '推荐'}"
+                >推荐</span
+              >
+            </div>
+            <h2 class="hydro-portfolio-card__title">
+              <a th:href="${detailUrl}" th:text="${project.title}">项目标题</a>
+            </h2>
+            <div class="hydro-portfolio-card__spec">
+              <span th:if="${not #strings.isEmpty(projectDate)}" th:text="${projectDate}">2026-06-16</span>
+              <span th:if="${not #strings.isEmpty(project.slug)}" th:text="|#${project.slug}|">#project-slug</span>
+            </div>
+            <p
+              class="hydro-portfolio-card__summary"
+              th:if="${not #strings.isEmpty(project.summary)}"
+              th:text="${project.summary}"
+            >
+              项目摘要
+            </p>
+            <div
+              class="hydro-portfolio-card__tags"
+              th:if="${not #lists.isEmpty(project.techStacks) or not #lists.isEmpty(project.tags)}"
+            >
+              <span th:each="stack : ${project.techStacks}" th:text="${stack}">Java</span>
+              <span th:each="tag : ${project.tags}" th:text="${tag}">Halo</span>
+            </div>
+          </div>
+
+          <div class="hydro-portfolio-card__footer">
+            <a th:href="${detailUrl}" th:text="${theme.config.plugins?.portfolio?.detail_label ?: '详情'}">详情</a>
+            <a
+              th:if="${not #strings.isEmpty(project.repoUrl)}"
+              th:href="${project.repoUrl}"
+              target="_blank"
+              rel="noreferrer noopener"
+              th:text="${theme.config.plugins?.portfolio?.repo_label ?: '仓库'}"
+              >仓库</a
+            >
+            <a
+              th:if="${not #strings.isEmpty(project.demoUrl)}"
+              th:href="${project.demoUrl}"
+              target="_blank"
+              rel="noreferrer noopener"
+              th:text="${theme.config.plugins?.portfolio?.demo_label ?: '演示'}"
+              >演示</a
+            >
+          </div>
+        </article>
+      </div>
+
+      <div th:if="${not hasPortfolioPlugin}" class="hydro-plugin-empty hydro-plugin-empty--install">
+        <span th:text="${theme.config.plugins?.portfolio?.eyebrow ?: 'Portfolio'}">Portfolio</span>
+        <strong th:text="${theme.config.plugins?.portfolio?.install_title ?: '需要安装项目集插件'}"
+          >需要安装项目集插件</strong
+        >
+        <p
+          th:text="${theme.config.plugins?.portfolio?.install_text ?: '请安装并启用 portfolio 插件，创建公开项目后，这里会展示作品集。'}"
+        >
+          请安装并启用 portfolio 插件，创建公开项目后，这里会展示作品集。
+        </p>
+        <a
+          class="hydro-plugin-install-link"
+          href="https://github.com/liuyiwuqing/plugin-portfolio"
+          target="_blank"
+          rel="noreferrer noopener"
+          >查看插件</a
+        >
+      </div>
+
+      <div th:if="${hasPortfolioPlugin and not hasProjectsData}" class="hydro-plugin-empty">
+        <span th:text="${theme.config.plugins?.portfolio?.eyebrow ?: 'Portfolio'}">Portfolio</span>
+        <strong th:text="${theme.config.plugins?.portfolio?.empty_text ?: '暂无公开项目'}">暂无公开项目</strong>
+        <p
+          th:text="${theme.config.plugins?.portfolio?.empty_available_text ?: 'portfolio 插件已可用。创建项目并发布后，这里会展示项目卡片和详情入口。'}"
+        >
+          portfolio 插件已可用。创建项目并发布后，这里会展示项目卡片和详情入口。
+        </p>
+      </div>
+
+      <nav
+        class="hydro-pagination"
+        th:if="${projectsData != null and (projectsData.hasPrevious() or projectsData.hasNext())}"
+      >
+        <a
+          th:if="${projectsData.hasPrevious()}"
+          th:href="@{${pageBaseUrl}(page=${projectsData.page - 1},keyword=${currentKeyword},platform=${currentPlatform},type=${currentType},tag=${currentTag})}"
+          th:text="${theme.config.navigation?.pagination?.previous_label ?: '上一页'}"
+          >上一页</a
+        >
+        <span th:text="|${projectsData.page} / ${projectsData.totalPages}|">1 / 1</span>
+        <a
+          th:if="${projectsData.hasNext()}"
+          th:href="@{${pageBaseUrl}(page=${projectsData.page + 1},keyword=${currentKeyword},platform=${currentPlatform},type=${currentType},tag=${currentTag})}"
+          th:text="${theme.config.navigation?.pagination?.next_label ?: '下一页'}"
+          >下一页</a
+        >
+      </nav>
+
+      <section
+        id="comment"
+        class="hydro-plugin-comments"
+        th:if="${(theme.config.plugins?.portfolio == null or theme.config.plugins.portfolio.enable_comment != false) and haloCommentEnabled and singlePage != null}"
+      >
+        <h2 th:text="${theme.config.plugins?.portfolio?.comments_title ?: '评论'}">评论</h2>
+        <halo:comment group="content.halo.run" kind="SinglePage" th:attr="name=${singlePage.metadata.name}" />
+      </section>
+    </div>
+  </section>
+
+    </main>
+
+    <th:block th:replace="~{modules/footer}" />
+
+    <!-- FAB + 返回顶部 -->
+    <th:block th:replace="~{modules/fab}" />
+
+    <halo:footer />
+    <th:block
+      th:if="${not #strings.isEmpty(theme.config.advanced?.inject?.footer_html)}"
+      th:utext="${theme.config.advanced.inject.footer_html}"
+    />
+    <script
+      th:if="${not #strings.isEmpty(theme.config.advanced?.inject?.code_js)}"
+      th:utext="${theme.config.advanced.inject.code_js}"
+    ></script>
+  </body>
+</html>
+

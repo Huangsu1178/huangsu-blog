@@ -1,0 +1,579 @@
+<header
+  class="hydro-nav"
+  data-hydro-nav
+  th:with="
+    menu = ${menuFinder.getPrimary()},
+    logoMode = ${theme.config.identity?.brand == null || #strings.isEmpty(theme.config.identity.brand.logo_display) ? 'logo' : theme.config.identity.brand.logo_display},
+    markLogoSrc = ${theme.config.identity?.brand == null || #strings.isEmpty(theme.config.identity.brand.logo) ? #theme.assets('/brand/huangsu-station-mark.svg') : theme.config.identity.brand.logo},
+    darkMarkLogoSrc = ${theme.config.identity?.brand == null || #strings.isEmpty(theme.config.identity.brand.dark_logo) ? markLogoSrc : theme.config.identity.brand.dark_logo},
+    navLogoSrc = ${theme.config.identity?.brand == null || #strings.isEmpty(theme.config.identity.brand.nav_logo) ? #theme.assets('/brand/huangsu-station-lockup.svg') : theme.config.identity.brand.nav_logo},
+    darkNavLogoSrc = ${theme.config.identity?.brand == null || #strings.isEmpty(theme.config.identity.brand.dark_nav_logo) ? #theme.assets('/brand/huangsu-station-lockup-dark.svg') : theme.config.identity.brand.dark_nav_logo},
+    logoAlt = ${theme.config.identity?.brand == null || #strings.isEmpty(theme.config.identity.brand.logo_alt) ? site.title : theme.config.identity.brand.logo_alt},
+    desktopScrollMode = ${theme.config.navigation?.header == null or #strings.isEmpty(theme.config.navigation.header.desktop_scroll_mode) ? 'right' : theme.config.navigation.header.desktop_scroll_mode},
+    showSearch = ${theme.config.navigation?.header == null or theme.config.navigation.header.show_search != false},
+    searchEntryMode = ${theme.config.navigation?.header == null or #strings.isEmpty(theme.config.navigation.header.search_entry_mode) ? 'modal' : theme.config.navigation.header.search_entry_mode},
+    allowColorSwitch = ${theme.config.navigation?.header == null or theme.config.navigation.header.allow_color_switch != false},
+    hasSearchWidget = ${pluginFinder.available('PluginSearchWidget')},
+    searchLabel = ${theme.config.content?.search?.title ?: '搜索'},
+    mobileMenuLabel = ${theme.config.navigation?.header?.mobile_menu_label ?: '菜单'}
+  "
+  th:attr="data-hydro-nav-desktop-mode=${desktopScrollMode}"
+>
+  <div class="hydro-nav__inner">
+    <a
+      class="hydro-logo"
+      th:classappend="${logoMode == 'name'} ? ' hydro-logo--name' : ' hydro-logo--image'"
+      th:href="@{/}"
+      th:attr="aria-label=${logoAlt}"
+    >
+      <span
+        th:if="${logoMode == 'name'}"
+        class="hydro-logo__text"
+        th:text="${#strings.isEmpty(site.title) ? logoAlt : site.title}"
+      ></span>
+      <th:block th:unless="${logoMode == 'name'}">
+        <img
+          class="hydro-logo__image hydro-logo__image--lockup hydro-logo__image--light"
+          th:src="${navLogoSrc}"
+          alt=""
+          aria-hidden="true"
+        />
+        <img
+          class="hydro-logo__image hydro-logo__image--lockup hydro-logo__image--dark"
+          th:src="${darkNavLogoSrc}"
+          alt=""
+          aria-hidden="true"
+        />
+        <img
+          class="hydro-logo__image hydro-logo__image--mark hydro-logo__image--light"
+          th:src="${markLogoSrc}"
+          alt=""
+          aria-hidden="true"
+        />
+        <img
+          class="hydro-logo__image hydro-logo__image--mark hydro-logo__image--dark"
+          th:src="${darkMarkLogoSrc}"
+          alt=""
+          aria-hidden="true"
+        />
+      </th:block>
+    </a>
+
+    <nav class="hydro-nav__links" aria-label="Primary">
+      <th:block th:if="${menu != null} and ${not #lists.isEmpty(menu.menuItems)}">
+        <th:block th:each="item : ${menu.menuItems}">
+          <a
+            th:if="${#lists.isEmpty(item.children)}"
+            th:with="menuIcon=${#annotations.getOrDefault(item, 'icon', '')}"
+            th:href="@{${item.status.href}}"
+            th:target="${item.spec.target?.value}"
+          >
+            <span
+              class="hydro-menu-icon hydro-nav-menu__icon"
+              th:if="${not #strings.isEmpty(menuIcon)}"
+              th:utext="${menuIcon}"
+              aria-hidden="true"
+            ></span>
+            <span class="hydro-nav-menu__label" th:text="${item.status.displayName}"></span>
+          </a>
+          <div th:unless="${#lists.isEmpty(item.children)}" class="hydro-dropdown" data-hydro-dropdown>
+            <a
+              th:with="menuIcon=${#annotations.getOrDefault(item, 'icon', '')}"
+              th:href="@{${item.status.href}}"
+              th:target="${item.spec.target?.value}"
+            >
+              <span
+                class="hydro-menu-icon hydro-nav-menu__icon"
+                th:if="${not #strings.isEmpty(menuIcon)}"
+                th:utext="${menuIcon}"
+                aria-hidden="true"
+              ></span>
+              <span class="hydro-nav-menu__label" th:text="${item.status.displayName}"></span>
+            </a>
+            <ul class="hydro-dropdown__menu">
+              <li th:each="child : ${item.children}">
+                <a
+                  th:with="menuIcon=${#annotations.getOrDefault(child, 'icon', '')}"
+                  th:href="@{${child.status.href}}"
+                  th:target="${child.spec.target?.value}"
+                >
+                  <span
+                    class="hydro-menu-icon hydro-nav-menu__icon"
+                    th:if="${not #strings.isEmpty(menuIcon)}"
+                    th:utext="${menuIcon}"
+                    aria-hidden="true"
+                  ></span>
+                  <span class="hydro-nav-menu__label" th:text="${child.status.displayName}"></span>
+                </a>
+              </li>
+            </ul>
+          </div>
+        </th:block>
+      </th:block>
+      <th:block th:unless="${menu != null} and ${not #lists.isEmpty(menu.menuItems)}">
+        <th:block
+          th:if="${theme.config.navigation?.fallback_menu?.links != null and not #lists.isEmpty(theme.config.navigation.fallback_menu.links)}"
+        >
+          <a
+            th:each="item : ${theme.config.navigation.fallback_menu.links}"
+            th:href="${item.url}"
+            th:text="${item.label}"
+          ></a>
+        </th:block>
+        <th:block
+          th:unless="${theme.config.navigation?.fallback_menu?.links != null and not #lists.isEmpty(theme.config.navigation.fallback_menu.links)}"
+        >
+          <a href="#articles">文章</a>
+          <a href="#categories">分类</a>
+          <a href="#about">关于</a>
+        </th:block>
+      </th:block>
+    </nav>
+
+    <div class="hydro-nav__actions">
+      <button
+        th:if="${showSearch and hasSearchWidget and searchEntryMode != 'page'}"
+        class="hydro-icon-button"
+        type="button"
+        data-hydro-plugin-search-toggle
+        data-hydro-search-entry
+        th:attr="aria-label=${searchLabel},title=${searchLabel}"
+      >
+        <svg viewBox="0 0 24 24" aria-hidden="true">
+          <circle cx="11" cy="11" r="7"></circle>
+          <path d="m20 20-3.5-3.5"></path>
+        </svg>
+      </button>
+      <a
+        th:if="${showSearch and hasSearchWidget and searchEntryMode == 'page'}"
+        class="hydro-icon-button"
+        th:href="@{/search}"
+        data-hydro-search-entry
+        th:attr="aria-label=${searchLabel},title=${searchLabel}"
+      >
+        <svg viewBox="0 0 24 24" aria-hidden="true">
+          <circle cx="11" cy="11" r="7"></circle>
+          <path d="m20 20-3.5-3.5"></path>
+        </svg>
+      </a>
+      <button
+        th:if="${allowColorSwitch}"
+        class="hydro-icon-button hydro-theme-toggle hydro-nav__theme-toggle"
+        type="button"
+        data-hydro-theme-toggle
+        aria-label="切换深浅色"
+      >
+        <svg class="hydro-theme-sun" viewBox="0 0 24 24" aria-hidden="true">
+          <circle cx="12" cy="12" r="4"></circle>
+          <path
+            d="M12 2v2M12 20v2M4.93 4.93l1.41 1.41M17.66 17.66l1.41 1.41M2 12h2M20 12h2M4.93 19.07l1.41-1.41M17.66 6.34l1.41-1.41"
+          ></path>
+        </svg>
+        <svg class="hydro-theme-moon" viewBox="0 0 24 24" aria-hidden="true">
+          <path d="M20.99 12.37A8 8 0 1 1 11.63 3.01 6.5 6.5 0 0 0 20.99 12.37z"></path>
+        </svg>
+      </button>
+
+      <!-- User Section -->
+      <div class="hydro-dropdown hydro-user-dropdown hydro-nav__user-dropdown" data-hydro-dropdown>
+        <a
+          sec:authorize="isAuthenticated()"
+          href="javascript:void(0);"
+          class="hydro-icon-button hydro-user-btn"
+          aria-label="User Menu"
+          th:with="currentUser = ${contributorFinder.getContributor(#authentication.name)}"
+        >
+          <img th:src="${currentUser?.avatar}" class="hydro-user-avatar" alt="Avatar" />
+        </a>
+        <a
+          sec:authorize="!isAuthenticated()"
+          href="/login"
+          class="hydro-icon-button hydro-user-btn"
+          aria-label="登录账号"
+          title="登录荒溯小站"
+        >
+          <svg
+            class="hydro-user-avatar hydro-user-avatar--default"
+            viewBox="0 0 24 24"
+            fill="none"
+            xmlns="http://www.w3.org/2000/svg"
+          >
+            <circle cx="12" cy="8" r="3.5" fill="currentColor" fill-opacity="0.6" />
+            <path
+              d="M19.3276 19C18.0664 16.6438 15.2287 15 12 15C8.77134 15 5.93361 16.6438 4.67242 19"
+              stroke="currentColor"
+              stroke-opacity="0.6"
+              stroke-width="2"
+              stroke-linecap="round"
+            />
+          </svg>
+        </a>
+        <div class="hydro-dropdown__menu hydro-user-menu hydro-guest-menu" sec:authorize="!isAuthenticated()">
+          <div class="hydro-guest-menu__head">
+            <span class="hydro-guest-menu__badge" aria-hidden="true">
+              <svg viewBox="0 0 24 24">
+                <circle cx="12" cy="8" r="3.8"></circle>
+                <path d="M5 20c1.2-3.4 3.6-5.2 7-5.2s5.8 1.8 7 5.2"></path>
+              </svg>
+            </span>
+            <div class="hydro-guest-menu__meta">
+              <strong>访客模式</strong>
+              <span>登录同步收藏与互动</span>
+            </div>
+          </div>
+          <a href="/login" class="hydro-guest-menu__cta">
+            <span>立即登录</span>
+            <span aria-hidden="true">→</span>
+          </a>
+          <div class="hydro-guest-menu__links">
+            <a href="/signup" class="hydro-guest-menu__sublink" data-hydro-guest-signup hidden>创建账号</a>
+            <a href="/password-reset/email" class="hydro-guest-menu__sublink">找回密码</a>
+          </div>
+        </div>
+        <ul class="hydro-dropdown__menu hydro-user-menu" sec:authorize="isAuthenticated()">
+          <li>
+            <a th:href="@{/console}">
+              <svg
+                xmlns="http://www.w3.org/2000/svg"
+                viewBox="0 0 24 24"
+                fill="none"
+                stroke="currentColor"
+                stroke-width="2"
+                stroke-linecap="round"
+                stroke-linejoin="round"
+              >
+                <rect x="2" y="3" width="20" height="14" rx="2" ry="2"></rect>
+                <line x1="8" y1="21" x2="16" y2="21"></line>
+                <line x1="12" y1="17" x2="12" y2="21"></line>
+              </svg>
+              进入控制台
+            </a>
+          </li>
+          <li>
+            <a th:href="@{/uc/profile}">
+              <svg
+                xmlns="http://www.w3.org/2000/svg"
+                viewBox="0 0 24 24"
+                fill="none"
+                stroke="currentColor"
+                stroke-width="2"
+                stroke-linecap="round"
+                stroke-linejoin="round"
+              >
+                <path d="M20 21v-2a4 4 0 0 0-4-4H8a4 4 0 0 0-4 4v2"></path>
+                <circle cx="12" cy="7" r="4"></circle>
+              </svg>
+              个人中心
+            </a>
+          </li>
+          <li class="hydro-user-menu__divider"></li>
+          <li>
+            <a href="/logout" class="hydro-user-menu__logout">
+              <svg
+                xmlns="http://www.w3.org/2000/svg"
+                viewBox="0 0 24 24"
+                fill="none"
+                stroke="currentColor"
+                stroke-width="2"
+                stroke-linecap="round"
+                stroke-linejoin="round"
+              >
+                <path d="M9 21H5a2 2 0 0 1-2-2V5a2 2 0 0 1 2-2h4"></path>
+                <polyline points="16 17 21 12 16 7"></polyline>
+                <line x1="21" y1="12" x2="9" y2="12"></line>
+              </svg>
+              退出登录
+            </a>
+          </li>
+        </ul>
+      </div>
+
+      <button
+        class="hydro-icon-button hydro-menu-button"
+        type="button"
+        data-hydro-mobile-toggle
+        th:attr="aria-label=${mobileMenuLabel},title=${mobileMenuLabel}"
+      >
+        <svg class="hydro-menu-open" viewBox="0 0 24 24" aria-hidden="true">
+          <path d="M4 7h16M4 12h16M4 17h16"></path>
+        </svg>
+        <svg class="hydro-menu-close" viewBox="0 0 24 24" aria-hidden="true">
+          <path d="M6 6l12 12M18 6 6 18"></path>
+        </svg>
+      </button>
+    </div>
+  </div>
+</header>
+
+<div
+  class="hydro-mobile-menu"
+  data-hydro-mobile-menu
+  th:with="
+    menu = ${menuFinder.getPrimary()},
+    mobileMenuLabel = ${theme.config.navigation?.header?.mobile_menu_label ?: '菜单'},
+    mobileMenuBrand = ${#strings.isEmpty(site.title) ? 'Hydro-Minim' : site.title},
+    markLogoSrc = ${theme.config.identity?.brand == null || #strings.isEmpty(theme.config.identity.brand.logo) ? #theme.assets('/brand/huangsu-station-mark.svg') : theme.config.identity.brand.logo},
+    darkMarkLogoSrc = ${theme.config.identity?.brand == null || #strings.isEmpty(theme.config.identity.brand.dark_logo) ? markLogoSrc : theme.config.identity.brand.dark_logo},
+    allowColorSwitch = ${theme.config.navigation?.header == null or theme.config.navigation.header.allow_color_switch != false}
+  "
+>
+  <nav aria-label="Mobile" data-lenis-prevent>
+    <div class="hydro-mobile-menu__sheet-head">
+      <span class="hydro-mobile-menu__handle" aria-hidden="true"></span>
+      <div class="hydro-mobile-menu__identity">
+        <span class="hydro-mobile-menu__mark" aria-hidden="true">
+          <img
+            class="hydro-mobile-menu__mark-image hydro-mobile-menu__mark-image--light"
+            th:src="${markLogoSrc}"
+            alt=""
+          />
+          <img
+            class="hydro-mobile-menu__mark-image hydro-mobile-menu__mark-image--dark"
+            th:src="${darkMarkLogoSrc}"
+            alt=""
+          />
+        </span>
+        <span class="hydro-mobile-menu__brand" th:text="${mobileMenuBrand}">Hydro-Minim</span>
+        <span class="hydro-mobile-menu__title" th:text="${mobileMenuLabel}">菜单</span>
+      </div>
+    </div>
+
+    <div class="hydro-mobile-menu__body">
+      <th:block th:if="${menu != null} and ${not #lists.isEmpty(menu.menuItems)}">
+        <ol class="hydro-mobile-menu__tree">
+          <li
+            th:each="item, itemStat : ${menu.menuItems}"
+            class="hydro-mobile-menu__item"
+            th:classappend="${#lists.isEmpty(item.children)} ? '' : ' hydro-mobile-menu__item--branch'"
+          >
+            <th:block th:with="menuIcon=${#annotations.getOrDefault(item, 'icon', '')}">
+              <div class="hydro-mobile-menu__row">
+                <a
+                  class="hydro-mobile-menu__link hydro-mobile-menu__link--level-1"
+                  th:classappend="${#strings.isEmpty(menuIcon)} ? '' : ' hydro-mobile-menu__link--with-icon'"
+                  th:href="@{${item.status.href}}"
+                  th:target="${item.spec.target?.value}"
+                >
+                  <span
+                    class="hydro-menu-icon hydro-mobile-menu__icon"
+                    th:if="${not #strings.isEmpty(menuIcon)}"
+                    th:utext="${menuIcon}"
+                    aria-hidden="true"
+                  ></span>
+                  <span class="hydro-mobile-menu__label" th:text="${item.status.displayName}"></span>
+                </a>
+                <button
+                  th:if="${not #lists.isEmpty(item.children)}"
+                  class="hydro-mobile-menu__toggle"
+                  type="button"
+                  data-hydro-mobile-submenu-toggle
+                  aria-expanded="false"
+                  th:attr="aria-label=|展开 ${item.status.displayName}|"
+                >
+                  <svg viewBox="0 0 24 24" aria-hidden="true">
+                    <path d="m6 9 6 6 6-6"></path>
+                  </svg>
+                </button>
+              </div>
+            </th:block>
+
+            <ol
+              class="hydro-mobile-menu__children hydro-mobile-menu__children--level-2"
+              th:if="${not #lists.isEmpty(item.children)}"
+            >
+              <li
+                th:each="child : ${item.children}"
+                class="hydro-mobile-menu__item hydro-mobile-menu__item--child"
+                th:classappend="${#lists.isEmpty(child.children)} ? '' : ' hydro-mobile-menu__item--branch'"
+              >
+                <th:block th:with="menuIcon=${#annotations.getOrDefault(child, 'icon', '')}">
+                  <div class="hydro-mobile-menu__row hydro-mobile-menu__row--child">
+                    <a
+                      class="hydro-mobile-menu__link hydro-mobile-menu__link--level-2"
+                      th:classappend="${#strings.isEmpty(menuIcon)} ? '' : ' hydro-mobile-menu__link--with-icon'"
+                      th:href="@{${child.status.href}}"
+                      th:target="${child.spec.target?.value}"
+                    >
+                      <span
+                        class="hydro-menu-icon hydro-mobile-menu__icon"
+                        th:if="${not #strings.isEmpty(menuIcon)}"
+                        th:utext="${menuIcon}"
+                        aria-hidden="true"
+                      ></span>
+                      <span class="hydro-mobile-menu__label" th:text="${child.status.displayName}"></span>
+                    </a>
+                    <button
+                      th:if="${not #lists.isEmpty(child.children)}"
+                      class="hydro-mobile-menu__toggle hydro-mobile-menu__toggle--child"
+                      type="button"
+                      data-hydro-mobile-submenu-toggle
+                      aria-expanded="false"
+                      th:attr="aria-label=|展开 ${child.status.displayName}|"
+                    >
+                      <svg viewBox="0 0 24 24" aria-hidden="true">
+                        <path d="m6 9 6 6 6-6"></path>
+                      </svg>
+                    </button>
+                  </div>
+                </th:block>
+
+                <ol
+                  class="hydro-mobile-menu__children hydro-mobile-menu__children--level-3"
+                  th:if="${not #lists.isEmpty(child.children)}"
+                >
+                  <li
+                    th:each="grandchild : ${child.children}"
+                    class="hydro-mobile-menu__item hydro-mobile-menu__item--child"
+                  >
+                    <th:block th:with="menuIcon=${#annotations.getOrDefault(grandchild, 'icon', '')}">
+                      <a
+                        class="hydro-mobile-menu__link hydro-mobile-menu__link--level-3"
+                        th:classappend="${#strings.isEmpty(menuIcon)} ? '' : ' hydro-mobile-menu__link--with-icon'"
+                        th:href="@{${grandchild.status.href}}"
+                        th:target="${grandchild.spec.target?.value}"
+                      >
+                        <span
+                          class="hydro-menu-icon hydro-mobile-menu__icon"
+                          th:if="${not #strings.isEmpty(menuIcon)}"
+                          th:utext="${menuIcon}"
+                          aria-hidden="true"
+                        ></span>
+                        <span class="hydro-mobile-menu__label" th:text="${grandchild.status.displayName}"></span>
+                      </a>
+                    </th:block>
+                  </li>
+                </ol>
+              </li>
+            </ol>
+          </li>
+        </ol>
+      </th:block>
+      <th:block th:unless="${menu != null} and ${not #lists.isEmpty(menu.menuItems)}">
+        <ol class="hydro-mobile-menu__tree">
+          <th:block
+            th:if="${theme.config.navigation?.fallback_menu?.links != null and not #lists.isEmpty(theme.config.navigation.fallback_menu.links)}"
+          >
+            <li class="hydro-mobile-menu__item" th:each="item : ${theme.config.navigation.fallback_menu.links}">
+              <div class="hydro-mobile-menu__row">
+                <a class="hydro-mobile-menu__link hydro-mobile-menu__link--level-1" th:href="${item.url}">
+                  <span class="hydro-mobile-menu__label" th:text="${item.label}">导航</span>
+                </a>
+              </div>
+            </li>
+          </th:block>
+          <li
+            class="hydro-mobile-menu__item"
+            th:unless="${theme.config.navigation?.fallback_menu?.links != null and not #lists.isEmpty(theme.config.navigation.fallback_menu.links)}"
+          >
+            <div class="hydro-mobile-menu__row">
+              <a class="hydro-mobile-menu__link hydro-mobile-menu__link--level-1" href="#articles">
+                <span class="hydro-mobile-menu__label">文章</span>
+              </a>
+            </div>
+          </li>
+          <li
+            class="hydro-mobile-menu__item"
+            th:unless="${theme.config.navigation?.fallback_menu?.links != null and not #lists.isEmpty(theme.config.navigation.fallback_menu.links)}"
+          >
+            <div class="hydro-mobile-menu__row">
+              <a class="hydro-mobile-menu__link hydro-mobile-menu__link--level-1" href="#categories">
+                <span class="hydro-mobile-menu__label">分类</span>
+              </a>
+            </div>
+          </li>
+          <li
+            class="hydro-mobile-menu__item"
+            th:unless="${theme.config.navigation?.fallback_menu?.links != null and not #lists.isEmpty(theme.config.navigation.fallback_menu.links)}"
+          >
+            <div class="hydro-mobile-menu__row">
+              <a class="hydro-mobile-menu__link hydro-mobile-menu__link--level-1" href="#about">
+                <span class="hydro-mobile-menu__label">关于</span>
+              </a>
+            </div>
+          </li>
+        </ol>
+      </th:block>
+    </div>
+
+    <div class="hydro-mobile-menu__utility" aria-label="快捷操作">
+      <div class="hydro-mobile-menu__utility-head">
+        <span>快捷操作</span>
+      </div>
+      <div class="hydro-mobile-menu__actions">
+        <a sec:authorize="!isAuthenticated()" href="/login" class="hydro-mobile-menu__action">
+          <span class="hydro-mobile-menu__action-icon" aria-hidden="true">
+            <svg viewBox="0 0 24 24">
+              <path d="M20 21v-2a4 4 0 0 0-4-4H8a4 4 0 0 0-4 4v2"></path>
+              <circle cx="12" cy="7" r="4"></circle>
+            </svg>
+          </span>
+          <span class="hydro-mobile-menu__action-label">登录</span>
+        </a>
+        <a sec:authorize="isAuthenticated()" th:href="@{/console}" class="hydro-mobile-menu__action">
+          <span class="hydro-mobile-menu__action-icon" aria-hidden="true">
+            <svg viewBox="0 0 24 24">
+              <rect x="2" y="3" width="20" height="14" rx="2" ry="2"></rect>
+              <path d="M8 21h8M12 17v4"></path>
+            </svg>
+          </span>
+          <span class="hydro-mobile-menu__action-label">控制台</span>
+        </a>
+        <a
+          sec:authorize="isAuthenticated()"
+          th:href="@{/uc/profile}"
+          class="hydro-mobile-menu__action hydro-mobile-menu__action--profile"
+          th:with="currentUser = ${contributorFinder.getContributor(#authentication.name)}"
+          aria-label="个人中心"
+          title="个人中心"
+        >
+          <span class="hydro-mobile-menu__action-icon hydro-mobile-menu__profile-avatar" aria-hidden="true">
+            <img
+              th:if="${not #strings.isEmpty(currentUser?.avatar)}"
+              th:src="${currentUser.avatar}"
+              alt=""
+              loading="lazy"
+            />
+            <svg th:if="${#strings.isEmpty(currentUser?.avatar)}" viewBox="0 0 24 24">
+              <path d="M20 21v-2a4 4 0 0 0-4-4H8a4 4 0 0 0-4 4v2"></path>
+              <circle cx="12" cy="7" r="4"></circle>
+            </svg>
+          </span>
+          <span class="hydro-mobile-menu__action-label">个人中心</span>
+        </a>
+        <button
+          th:if="${allowColorSwitch}"
+          class="hydro-mobile-menu__action hydro-mobile-menu__action--button hydro-mobile-menu__theme-action hydro-theme-toggle"
+          type="button"
+          data-hydro-theme-toggle
+          aria-label="切换深浅色"
+        >
+          <span class="hydro-mobile-menu__action-icon" aria-hidden="true">
+            <svg class="hydro-theme-sun" viewBox="0 0 24 24">
+              <circle cx="12" cy="12" r="4"></circle>
+              <path
+                d="M12 2v2M12 20v2M4.93 4.93l1.41 1.41M17.66 17.66l1.41 1.41M2 12h2M20 12h2M4.93 19.07l1.41-1.41M17.66 6.34l1.41-1.41"
+              ></path>
+            </svg>
+            <svg class="hydro-theme-moon" viewBox="0 0 24 24">
+              <path d="M20.99 12.37A8 8 0 1 1 11.63 3.01 6.5 6.5 0 0 0 20.99 12.37z"></path>
+            </svg>
+          </span>
+          <span class="hydro-mobile-menu__action-label" data-hydro-theme-toggle-label>深色模式</span>
+        </button>
+        <a
+          sec:authorize="isAuthenticated()"
+          href="/logout"
+          class="hydro-mobile-menu__action hydro-mobile-menu__action--danger"
+        >
+          <span class="hydro-mobile-menu__action-icon" aria-hidden="true">
+            <svg viewBox="0 0 24 24">
+              <path d="M9 21H5a2 2 0 0 1-2-2V5a2 2 0 0 1 2-2h4"></path>
+              <path d="M16 17l5-5-5-5M21 12H9"></path>
+            </svg>
+          </span>
+          <span class="hydro-mobile-menu__action-label">退出</span>
+        </a>
+      </div>
+    </div>
+  </nav>
+</div>

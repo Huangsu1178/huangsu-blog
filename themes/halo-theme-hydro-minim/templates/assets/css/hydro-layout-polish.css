@@ -1,0 +1,1406 @@
+/* ===== 1. 顶部悬浮导航栏形态与缩放动效精修（消除左对齐闪现与卡手） ===== */
+@media (min-width: 721px) {
+  body.hydro-page .hydro-nav:not(.is-scrolled):not(.is-nav-morphing) {
+    padding-top: 0.7rem;
+    padding-bottom: 0.65rem;
+  }
+  body.hydro-page .hydro-nav:not(.is-scrolled):not(.is-nav-morphing) .hydro-nav__inner {
+    padding: 0.48rem 0.9rem;
+  }
+  /* 收缩胶囊高度与顶部态协调，且显式 max-content 防止 left:50% 下被 50vw 挤压 */
+  body.hydro-page .hydro-nav.is-scrolled {
+    top: 0.875rem;
+    padding: 0.5rem 1.15rem;
+    width: max-content;
+    max-width: calc(100vw - 2rem);
+  }
+  body.hydro-page .hydro-nav[data-hydro-nav-desktop-mode="center"].is-scrolled {
+    left: 50%;
+    right: auto;
+    transform: translate3d(-50%, 0, 0);
+  }
+  /* 核心修复：移除原主样式在 morphing 期间误加的 margin-left: auto，彻底消除居中导航标签闪现左对齐 */
+  body.hydro-page .hydro-nav.is-nav-morphing .hydro-nav__actions {
+    margin-left: 0;
+  }
+  body.hydro-page .hydro-nav .hydro-nav__inner {
+    justify-content: space-between;
+  }
+  body.hydro-page .hydro-nav .hydro-logo,
+  body.hydro-page .hydro-nav .hydro-nav__links,
+  body.hydro-page .hydro-nav .hydro-nav__actions {
+    flex-shrink: 0;
+  }
+  /* 品牌标志左锚交叉淡入淡出，使 H 徽标在缩放过程中保持稳固不漂移 */
+  body.hydro-page .hydro-nav .hydro-logo--image {
+    justify-items: start;
+  }
+  body.hydro-page .hydro-nav .hydro-logo__image--lockup {
+    transform-origin: left center;
+  }
+  /* 缩放期间保持毛玻璃与阴影连续过渡，避免起止帧突兀闪跳 */
+  body.hydro-page .hydro-nav.is-nav-morphing {
+    -webkit-backdrop-filter: blur(20px) saturate(155%);
+    backdrop-filter: blur(20px) saturate(155%);
+    box-shadow:
+      inset 0 1px 0 rgb(255 255 255 / calc(var(--hydro-nav-progress, 0) * 92%)),
+      0 14px 36px rgb(0 0 0 / calc(var(--hydro-nav-progress, 0) * 9%));
+  }
+  :root[data-hydro-theme="dark"] body.hydro-page .hydro-nav.is-nav-morphing {
+    background: rgb(20 22 26 / calc(34% + var(--hydro-nav-progress, 0) * 52%));
+    border-color: rgb(255 255 255 / calc(5% + var(--hydro-nav-progress, 0) * 7%));
+    box-shadow:
+      inset 0 1px 0 rgb(255 255 255 / calc(var(--hydro-nav-progress, 0) * 9%)),
+      0 18px 44px rgb(0 0 0 / calc(var(--hydro-nav-progress, 0) * 50%));
+    -webkit-backdrop-filter: blur(20px) saturate(160%);
+    backdrop-filter: blur(20px) saturate(160%);
+  }
+}
+
+/* ===== 2. 全站顶部紧凑比例（与首页 & Steam 页保持同一节奏） ===== */
+body.hydro-page .hydro-list-hero {
+  padding: clamp(5.2rem, 6.6vw, 6.2rem) 0 clamp(1.25rem, 2vw, 1.75rem);
+}
+body.hydro-page .hydro-list-hero .hydro-container {
+  padding-bottom: clamp(1rem, 1.5vw, 1.35rem);
+}
+body.hydro-page .hydro-list-hero p {
+  margin-bottom: 0.45rem;
+  font-size: 0.74rem;
+}
+body.hydro-page .hydro-list-hero h1 {
+  font-size: clamp(1.95rem, 3.8vw, 2.85rem);
+  line-height: 1.08;
+}
+body.hydro-page .hydro-list-hero span {
+  margin-top: 0.52rem;
+  font-size: 0.95rem;
+  line-height: 1.65;
+}
+
+body.hydro-page .hydro-archive-page,
+body.hydro-page .hydro-categories-page,
+body.hydro-page .hydro-tags-page,
+body.hydro-page .hydro-hitokoto-page,
+body.hydro-page .hydro-search-page,
+body.hydro-page .hydro-content-page,
+body.hydro-page .hydro-portfolio-detail-page {
+  padding-top: clamp(5.2rem, 6.6vw, 6.2rem);
+}
+body.hydro-page .hydro-archive-hero,
+body.hydro-page .hydro-categories-hero,
+body.hydro-page .hydro-tags-hero,
+body.hydro-page .hydro-hitokoto-hero,
+body.hydro-page .hydro-search-hero {
+  padding-bottom: clamp(1.15rem, 2vw, 1.6rem);
+  gap: clamp(1.25rem, 3vw, 2.4rem);
+}
+body.hydro-page .hydro-archive-hero h1,
+body.hydro-page .hydro-categories-hero h1,
+body.hydro-page .hydro-tags-hero h1,
+body.hydro-page .hydro-hitokoto-hero h1,
+body.hydro-page .hydro-search-hero h1 {
+  font-size: clamp(2rem, 4.2vw, 3.1rem);
+  line-height: 1.06;
+  letter-spacing: -0.025em;
+}
+body.hydro-page .hydro-archive-hero__kicker,
+body.hydro-page .hydro-categories-hero__copy p,
+body.hydro-page .hydro-tags-hero__copy p,
+body.hydro-page .hydro-hitokoto-hero p,
+body.hydro-page .hydro-search-hero__copy p {
+  margin-bottom: 0.45rem;
+  font-size: 0.74rem;
+}
+body.hydro-page .hydro-archive-hero__copy span,
+body.hydro-page .hydro-categories-hero__copy span,
+body.hydro-page .hydro-tags-hero__copy span,
+body.hydro-page .hydro-hitokoto-hero > span,
+body.hydro-page .hydro-search-hero__copy span {
+  margin-top: 0.52rem;
+  font-size: 0.95rem;
+  line-height: 1.65;
+}
+body.hydro-page .hydro-archive-hero__meta div,
+body.hydro-page .hydro-categories-hero__meta div,
+body.hydro-page .hydro-tags-hero__meta div,
+body.hydro-page .hydro-search-hero__meta div {
+  padding: 0.8rem 0.95rem;
+}
+body.hydro-page .hydro-archive-hero__meta dd,
+body.hydro-page .hydro-categories-hero__meta dd,
+body.hydro-page .hydro-tags-hero__meta dd,
+body.hydro-page .hydro-search-hero__meta dd {
+  font-size: clamp(1.4rem, 2.4vw, 1.95rem);
+}
+
+/* 文章详情页 & 首页顶部紧凑化 */
+body.hydro-page .hydro-post-hero--cover {
+  min-height: clamp(15rem, 35vh, 22rem);
+  padding: clamp(5.2rem, 7vw, 6.3rem) 0 clamp(1.5rem, 2.5vw, 2.1rem);
+}
+body.hydro-page .hydro-post-hero--plain {
+  padding-top: clamp(5.2rem, 6.6vw, 6.2rem);
+}
+body.hydro-page .hydro-post-hero__plain-inner {
+  padding-bottom: 1.4rem;
+}
+body.hydro-page .hydro-post-hero h1 {
+  font-size: clamp(1.75rem, 3.5vw, 2.6rem);
+  line-height: 1.18;
+}
+body.hydro-page .hydro-hero {
+  min-height: auto;
+  padding-top: 4.7rem;
+}
+@media (min-width: 1025px) {
+  body.hydro-page .hydro-hero--with-poster .hydro-hero__stage-grid {
+    height: clamp(22rem, 30vw, 25.5rem);
+    align-items: stretch;
+  }
+  body.hydro-page .hydro-hero--with-poster .hydro-home-poster,
+  body.hydro-page .hydro-hero__stage .hydro-hero__image {
+    height: 100%;
+    min-height: 0;
+  }
+}
+@media (max-width: 1024px) {
+  body.hydro-page .hydro-hero__stage .hydro-hero__image {
+    height: clamp(16rem, 34vh, 21rem);
+    min-height: 15rem;
+  }
+}
+body.hydro-page .hydro-hero__content {
+  padding: clamp(1.4rem, 2.5vw, 2.2rem) 0 clamp(1.6rem, 2.8vw, 2.3rem);
+}
+body.hydro-page .hydro-hero__title {
+  font-size: clamp(2.1rem, 3.6vw, 3rem);
+  line-height: 1.1;
+  max-width: 12ch;
+  margin-bottom: 0.85rem;
+}
+body.hydro-page .hydro-home--without-hero > .hydro-section:first-child {
+  padding-top: 5.5rem;
+}
+
+/* ===== 3. 全站统一「氢·简」首页同源卡片质感（浅色高光描边 + 深色清透层） ===== */
+:root:not([data-hydro-theme="dark"]) body.hydro-page :where(
+  .hydro-page-panel,
+  .hydro-about-page__statement,
+  .hydro-about-page__stats,
+  .hydro-about-link,
+  .hydro-portfolio-overview > div,
+  .hydro-portfolio-featured-card,
+  .hydro-portfolio-filter,
+  .hydro-portfolio-card,
+  .hydro-portfolio-detail-panel,
+  .hydro-portfolio-detail-aside,
+  .hydro-hitokoto-quote,
+  .hydro-hitokoto-builder-fold,
+  .hydro-search-form,
+  .hydro-list-card,
+  .hydro-category-row,
+  .hydro-post-panel,
+  .hydro-post-related-card a
+) {
+  box-shadow:
+    inset 0 1px 0 #ffffffc2,
+    0 0 0 1px rgb(var(--hydro-teal-rgb) / 3%),
+    0 14px 42px rgb(var(--hydro-shadow-rgb) / 4.5%);
+}
+
+/* ===== 4. 自定义单页（用户协议、隐私政策等 page.html）卡片化升级 ===== */
+body.hydro-page .hydro-content-page {
+  padding-bottom: clamp(4rem, 6vw, 5.5rem);
+}
+body.hydro-page .hydro-page-panel {
+  max-width: min(56rem, calc(100% - 2rem));
+  margin: 0.75rem auto 0;
+  padding: clamp(1.5rem, 3.2vw, 2.6rem);
+  border: 1px solid var(--hydro-line);
+  border-radius: 1.15rem;
+  background:
+    radial-gradient(circle at 90% 8%, rgb(var(--hydro-teal-rgb) / 6%), transparent 42%),
+    var(--hydro-surface);
+  position: relative;
+}
+body.hydro-page .hydro-page-panel .hydro-content-header {
+  margin-bottom: 1.75rem;
+  padding-bottom: 1.25rem;
+  border-bottom: 1px solid var(--hydro-line-soft);
+}
+body.hydro-page .hydro-page-panel .hydro-content-kicker {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 0.75rem;
+  margin-bottom: 0.85rem;
+}
+body.hydro-page .hydro-page-eyebrow {
+  border: 1px solid rgb(var(--hydro-ink-rgb) / 10%);
+  color: rgb(var(--hydro-ink-rgb) / 56%);
+  letter-spacing: 0.08em;
+  text-transform: uppercase;
+  border-radius: 999px;
+  padding: 0.26rem 0.68rem;
+  font-size: 0.68rem;
+  font-weight: 700;
+  line-height: 1;
+}
+body.hydro-page .hydro-page-panel .hydro-content-header h1 {
+  font-size: clamp(1.75rem, 3.4vw, 2.45rem);
+  line-height: 1.15;
+  letter-spacing: -0.02em;
+}
+body.hydro-page .hydro-page-footer-nav {
+  margin-top: 2.25rem;
+  padding-top: 1.35rem;
+  border-top: 1px solid var(--hydro-line-soft);
+  display: flex;
+  flex-wrap: wrap;
+  justify-content: space-between;
+  gap: 0.75rem;
+}
+
+/* ===== 5. 关于页（/about page_about.html）对齐首页双栏卡片语言 ===== */
+body.hydro-page .hydro-about-page__body {
+  padding-top: 0.5rem;
+}
+body.hydro-page .hydro-about-page__statement {
+  border: 1px solid var(--hydro-line);
+  border-radius: 1.15rem;
+  padding: clamp(1.35rem, 2.5vw, 2rem);
+  background:
+    radial-gradient(circle at 86% 12%, rgb(var(--hydro-teal-rgb) / 6%), transparent 46%),
+    var(--hydro-surface);
+}
+body.hydro-page .hydro-about-page__stats {
+  border: 1px solid var(--hydro-line);
+  border-radius: 1.15rem;
+  padding: clamp(1.1rem, 2vw, 1.5rem);
+  background: var(--hydro-surface);
+}
+body.hydro-page .hydro-about-link {
+  border-radius: 0.95rem !important;
+  transition: border-color 0.25s var(--hydro-content-ease), transform 0.25s var(--hydro-content-ease) !important;
+}
+body.hydro-page .hydro-about-link:hover {
+  border-color: var(--hydro-highlight-line) !important;
+  transform: translateY(-2px);
+}
+
+/* ===== 6. 项目集（/portfolio）去灰框极简海报卡 & 筛选条升级 ===== */
+body.hydro-page .hydro-portfolio-overview > div {
+  border-radius: 1rem;
+  border: 1px solid var(--hydro-line);
+  background: var(--hydro-surface);
+  padding: 0.95rem 1.15rem;
+}
+body.hydro-page .hydro-portfolio-featured-card {
+  border-radius: 1.05rem;
+  border: 1px solid var(--hydro-line);
+  background:
+    radial-gradient(circle at 90% 14%, rgb(var(--hydro-coral-rgb) / 5%), transparent 48%),
+    var(--hydro-surface);
+  transition: border-color 0.26s var(--hydro-content-ease), transform 0.28s var(--hydro-content-ease);
+}
+body.hydro-page .hydro-portfolio-featured-card:hover {
+  border-color: var(--hydro-highlight-line);
+  transform: translateY(-2px);
+}
+body.hydro-page .hydro-portfolio-filter {
+  border: 1px solid var(--hydro-line);
+  border-radius: 1rem;
+  background: var(--hydro-surface);
+  padding: 0.95rem 1.1rem;
+}
+body.hydro-page .hydro-portfolio-card {
+  border-radius: 1.08rem;
+  border: 1px solid var(--hydro-line);
+  background:
+    radial-gradient(circle at 88% 12%, rgb(var(--hydro-teal-rgb) / 5%), transparent 46%),
+    var(--hydro-surface);
+  transition: border-color 0.28s var(--hydro-content-ease), transform 0.3s var(--hydro-content-ease);
+}
+body.hydro-page .hydro-portfolio-card:hover {
+  border-color: var(--hydro-highlight-line);
+  transform: translateY(-3px);
+}
+body.hydro-page .hydro-portfolio-card--no-cover {
+  padding-top: 2.55rem;
+  display: flex;
+  flex-direction: column;
+}
+body.hydro-page .hydro-portfolio-card--no-cover .hydro-portfolio-card__body {
+  padding-top: 0.35rem;
+  flex: 1;
+}
+body.hydro-page .hydro-portfolio-detail-panel,
+body.hydro-page .hydro-portfolio-detail-aside {
+  border-radius: 1.1rem;
+  border: 1px solid var(--hydro-line);
+  background: var(--hydro-surface);
+}
+
+/* ===== 7. 轻言页（/hitokoto）折叠嵌入生成器 + 卡片高光 ===== */
+body.hydro-page .hydro-hitokoto-quote {
+  border: 1px solid var(--hydro-line);
+  border-radius: 1.2rem;
+  background:
+    radial-gradient(circle at 85% 15%, rgb(var(--hydro-teal-rgb) / 6%), transparent 48%),
+    var(--hydro-surface);
+}
+body.hydro-page .hydro-hitokoto-builder-fold {
+  margin-top: 2rem;
+  border: 1px solid var(--hydro-line);
+  border-radius: 1rem;
+  background: var(--hydro-surface);
+  overflow: hidden;
+}
+body.hydro-page .hydro-hitokoto-builder-fold__trigger {
+  list-style: none;
+  cursor: pointer;
+  padding: 0.9rem 1.2rem;
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 1rem;
+  font-size: 0.84rem;
+  font-weight: 700;
+  color: var(--hydro-ink);
+  user-select: none;
+  transition: background-color 0.2s, color 0.2s;
+}
+body.hydro-page .hydro-hitokoto-builder-fold__trigger::-webkit-details-marker {
+  display: none;
+}
+body.hydro-page .hydro-hitokoto-builder-fold__trigger:hover {
+  background: rgb(var(--hydro-coral-rgb) / 5%);
+  color: var(--hydro-solid);
+}
+body.hydro-page .hydro-hitokoto-builder-fold__hint {
+  border: 1px solid var(--hydro-line);
+  border-radius: 999px;
+  padding: 0.2rem 0.62rem;
+  font-size: 0.72rem;
+  color: var(--hydro-muted);
+}
+body.hydro-page .hydro-hitokoto-builder-fold .hydro-hitokoto-builder {
+  margin-top: 0;
+  border-top: 1px solid var(--hydro-line-soft);
+  padding: 1.25rem;
+}
+
+/* ===== 8. 移动端安全区适配 ===== */
+@media (max-width: 768px) {
+  body.hydro-page .hydro-list-hero,
+  body.hydro-page .hydro-archive-page,
+  body.hydro-page .hydro-categories-page,
+  body.hydro-page .hydro-tags-page,
+  body.hydro-page .hydro-hitokoto-page,
+  body.hydro-page .hydro-search-page,
+  body.hydro-page .hydro-content-page,
+  body.hydro-page .hydro-portfolio-detail-page {
+    padding-top: calc(4.8rem + env(safe-area-inset-top));
+  }
+  body.hydro-page .hydro-list-hero {
+    padding-bottom: 1.1rem;
+  }
+  body.hydro-page .hydro-list-hero h1,
+  body.hydro-page .hydro-archive-hero h1,
+  body.hydro-page .hydro-categories-hero h1,
+  body.hydro-page .hydro-tags-hero h1,
+  body.hydro-page .hydro-hitokoto-hero h1,
+  body.hydro-page .hydro-search-hero h1 {
+    font-size: clamp(1.7rem, 7.6vw, 2.3rem);
+  }
+}
+
+/* ===== 9. 首页右侧个人首卡重构与等距衔接（消除空洞与大裂谷） ===== */
+body.hydro-page .hydro-sidebar-profile--v2 {
+  display: flex;
+  flex-direction: column;
+  justify-content: space-between;
+  gap: 1.05rem;
+  padding: 1.15rem 1.2rem !important;
+}
+body.hydro-page .hydro-sidebar-profile--v2 .hydro-sp2__top {
+  display: flex;
+  flex-direction: column;
+  gap: 0.72rem;
+}
+body.hydro-page .hydro-sidebar-profile--v2 .hydro-sp2__identity h2 {
+  margin: 0.2rem 0 0 !important;
+  font-size: clamp(1.45rem, 2vw, 1.85rem) !important;
+  line-height: 1.12;
+  letter-spacing: -0.025em;
+}
+body.hydro-page .hydro-sidebar-profile--v2 .hydro-sidebar-profile__description {
+  margin: 0.35rem 0 0 !important;
+  font-size: 0.8rem;
+  line-height: 1.6;
+}
+body.hydro-page .hydro-sp2__tags {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 0.36rem;
+}
+body.hydro-page .hydro-sp2__tags span {
+  border: 1px solid var(--hydro-line-soft);
+  background: rgb(var(--hydro-ink-rgb) / 3%);
+  color: var(--hydro-muted);
+  border-radius: 999px;
+  padding: 0.18rem 0.54rem;
+  font-size: 0.68rem;
+  font-weight: 600;
+  line-height: 1.2;
+}
+body.hydro-page .hydro-sp2__bottom {
+  display: flex;
+  flex-direction: column;
+  gap: 0.85rem;
+  margin-top: auto;
+}
+body.hydro-page .hydro-sidebar-profile--v2 .hydro-sidebar-profile__stats {
+  margin: 0 !important;
+  gap: 0.45rem 0.75rem;
+}
+body.hydro-page .hydro-sp2__footer {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 0.6rem;
+  padding-top: 0.7rem;
+  border-top: 1px solid rgb(var(--hydro-ink-rgb) / 8%);
+}
+body.hydro-page .hydro-sp2__socials {
+  display: inline-flex;
+  align-items: center;
+  gap: 0.36rem;
+}
+body.hydro-page .hydro-sp2__social-btn {
+  width: 2rem;
+  height: 2rem;
+  border-radius: 999px;
+  border: 1px solid var(--hydro-line);
+  background: rgb(var(--hydro-paper-rgb) / 48%);
+  color: var(--hydro-ink);
+  display: inline-grid;
+  place-items: center;
+  text-decoration: none;
+  transition: border-color 0.2s, transform 0.2s, color 0.2s;
+}
+body.hydro-page .hydro-sp2__social-btn svg {
+  width: 0.92rem;
+  height: 0.92rem;
+  display: block;
+}
+body.hydro-page .hydro-sp2__social-btn--text {
+  width: auto;
+  padding: 0 0.6rem;
+  font-size: 0.72rem;
+  font-weight: 600;
+  color: var(--hydro-muted);
+}
+body.hydro-page .hydro-sp2__social-btn:hover {
+  border-color: var(--hydro-highlight-line);
+  color: var(--hydro-solid);
+  transform: translateY(-1px);
+}
+body.hydro-page .hydro-sidebar-profile--v2 .hydro-sidebar-profile__action {
+  margin: 0 !important;
+  min-height: 2.05rem;
+  padding: 0.3rem 0.72rem;
+  font-size: 0.74rem;
+}
+@media (min-width: 1025px) {
+  body.hydro-page .hydro-hero__content {
+    padding-bottom: 0.55rem !important;
+  }
+  body.hydro-page .hydro-home-content-grid__sidebar {
+    padding-top: 0.6rem !important;
+  }
+  body.hydro-page .hydro-home-content-grid__latest > .hydro-section {
+    padding-top: 1.5rem;
+  }
+}
+
+/* ===== 10. 全站文字选中分级适配、定制品牌选区色与防图片幽灵拖拽 ===== */
+::selection {
+  background: rgb(var(--hydro-teal-rgb) / 22%);
+  color: var(--hydro-solid);
+}
+:root[data-hydro-theme="dark"] ::selection {
+  background: rgb(var(--hydro-teal-rgb) / 32%);
+  color: #f4fffe;
+}
+
+/* 10A. UI 控件、导航、徽标、卡片列表、统计数字、贴纸墙、按钮与页脚装饰禁用误选 */
+body.hydro-page :where(
+  /* 导航与弹层 */
+  .hydro-nav,
+  .hydro-mobile-menu,
+  .hydro-dropdown__menu,
+  .hydro-guest-menu,
+  .hydro-fab,
+  .hydro-back-to-top,
+  .hydro-notice,
+  .hydro-cursor,
+  .hydro-smart-cursor,
+  /* 首页海报与视觉首屏 */
+  .hydro-home-poster__eyebrow,
+  .hydro-home-poster h2,
+  .hydro-home-poster__actions,
+  .hydro-sticker-v2,
+  .hydro-home-sticker,
+  .hydro-hero__image,
+  .hydro-hero__label,
+  .hydro-hero__title,
+  .hydro-scroll-hint,
+  .hydro-hero-list,
+  /* 首页侧栏控件 */
+  .hydro-sidebar-card__heading,
+  .hydro-sidebar-profile__head,
+  .hydro-sp2__identity h2,
+  .hydro-sp2__tags,
+  .hydro-sidebar-profile__stats,
+  .hydro-sp2__footer,
+  .hydro-sidebar-steam,
+  .hydro-sidebar-hitokoto__index,
+  .hydro-sidebar-hitokoto__actions,
+  .hydro-sidebar-hitokoto__status,
+  .hydro-sidebar-wechat__qr,
+  .hydro-sidebar-wechat > div > span,
+  .hydro-sidebar-recent,
+  .hydro-sidebar-moment time,
+  .hydro-sidebar-card__more,
+  /* 首页文章卡、分类卡、关于统计与页脚装饰 */
+  .hydro-section-title,
+  .hydro-section-action,
+  .hydro-pill-link,
+  .hydro-card,
+  .hydro-category-slice,
+  .hydro-about__eyebrow,
+  .hydro-about__title,
+  .hydro-about__stats,
+  .hydro-socials > a,
+  .hydro-socials .hydro-social-popover__trigger,
+  .hydro-socials .hydro-social-static,
+  .hydro-footer__marquee,
+  .hydro-footer__brand,
+  .hydro-footer h2,
+  .hydro-footer ul > li > a,
+  .hydro-footer .hydro-social-popover__text-trigger,
+  .hydro-footer__bar,
+  /* 全局按钮与子页列表/统计/标签卡 */
+  button,
+  [role="button"],
+  .hydro-icon-button,
+  .hydro-pagination,
+  .hydro-post-meta,
+  .hydro-post-tags,
+  .hydro-post-actions,
+  .hydro-post-toc,
+  .hydro-toc,
+  .hydro-post-nav,
+  .hydro-post-related-card,
+  .hydro-list-card,
+  .hydro-category-row,
+  .hydro-archive__item,
+  .hydro-tag-chip,
+  .hydro-tag-cloud,
+  .hydro-archive-hero__kicker,
+  .hydro-archive-hero__meta,
+  .hydro-categories-hero__meta,
+  .hydro-tags-hero__meta,
+  .hydro-search-hero__meta,
+  .hydro-portfolio-overview,
+  .hydro-portfolio-filter,
+  .hydro-portfolio-featured-card,
+  .hydro-portfolio-card,
+  .hydro-steam-eyebrow,
+  .hydro-steam-metrics,
+  .hydro-steam-heatmap,
+  .hydro-steam-card,
+  .hydro-steam-pill,
+  .hydro-steam-action,
+  .hydro-steam-tabs,
+  .hydro-steam-subtabs,
+  .hydro-gh-card,
+  .hydro-gh-custom-card,
+  .hydro-gh-tabs,
+  .hydro-gh-filter,
+  .hydro-hk-btn,
+  .hydro-hk-filter,
+  .hydro-hk-main-top,
+  .hydro-hk-actions,
+  .hydro-hk-side-head,
+  .hydro-hk-cats,
+  .hydro-hk-cat-btn,
+  .hydro-hk-history,
+  .hydro-hk-history__label,
+  .hydro-hk-block__head,
+  .hydro-hk-card__top,
+  .hydro-hk-card__foot,
+  .hydro-hk-modal,
+  .hydro-hk-toast,
+  .hydro-hitokoto-categories,
+  .hydro-hitokoto-quote__actions,
+  .hydro-about-page__stats,
+  .hydro-about-link,
+  /* 全站弹窗与灯箱非输入区 */
+  .hydro-link-submit-modal__header,
+  .hydro-link-submit-modal__footer,
+  .hydro-post-reward-dialog__panel,
+  .hydro-lightbox,
+  .hydro-moment-poster__dialog,
+  /* 登录与认证界面非输入区 */
+  .hydro-auth-atmosphere,
+  .hydro-auth-tabs,
+  .hydro-auth-brand-top,
+  .hydro-auth-task label,
+  .hydro-auth-strength,
+  .hydro-auth-footer,
+  .hydro-auth-modal__card,
+  /* 公开作者主页非简介区 */
+  .hydro-author-pass__top,
+  .hydro-author-pass__actions,
+  .hydro-author-pass__aside,
+  .hydro-author-quick,
+  .hydro-author-articles-v2__head,
+  .hydro-author-index-list
+) {
+  -webkit-user-select: none;
+  user-select: none;
+  -webkit-touch-callout: none;
+}
+
+/* 10B. 显式保障正文、引言、代码、简介、联系方式弹窗、评论与输入框可自由选中 */
+body.hydro-page :where(
+  .hydro-post-prose,
+  .hydro-post-prose *,
+  .hydro-prose,
+  .hydro-prose *,
+  .hydro-content-prose,
+  .hydro-content-prose *,
+  .hydro-post-hero h1,
+  .hydro-content-header h1,
+  .hydro-portfolio-detail-hero h1,
+  .hydro-post-lead,
+  .hydro-home-poster__description,
+  .hydro-hero__description,
+  .hydro-sidebar-profile__description,
+  .hydro-sidebar-hitokoto blockquote,
+  .hydro-sidebar-hitokoto blockquote *,
+  .hydro-hitokoto-quote blockquote,
+  .hydro-hitokoto-quote blockquote *,
+  .hydro-hk-card blockquote,
+  .hydro-hk-card blockquote *,
+  .hydro-hk-card__quote,
+  .hydro-hk-card__quote *,
+  .hydro-hk-quote-text,
+  .hydro-hk-quote-author,
+  .hydro-hk-quote-author *,
+  .hydro-hk-source-link,
+  .hydro-hk-embed-code,
+  .hydro-hk-embed-code *,
+  .hydro-about__lead,
+  .hydro-about__paragraph,
+  .hydro-about-page__statement,
+  .hydro-about-page__statement *,
+  .hydro-author-pass__identity h1,
+  .hydro-author-pass__bio,
+  .hydro-author-pass__bio *,
+  .hydro-social-popover__bubble,
+  .hydro-social-popover__bubble *,
+  .hydro-footer__description,
+  .hydro-sidebar-moment__content,
+  .hydro-sidebar-wechat strong,
+  .halo-comment-widget,
+  .halo-comment-widget *,
+  .hydro-auth-alert,
+  .hydro-auth-alert *,
+  .halo-alert,
+  .halo-alert *,
+  pre,
+  pre *,
+  code,
+  code *,
+  input,
+  textarea,
+  select,
+  [contenteditable]
+) {
+  -webkit-user-select: text;
+  user-select: text;
+}
+/* 保障正文代码块复制按钮、评论区提交按钮等仍保持不可误选 */
+body.hydro-page :where(button, [role="button"], .hydro-code-copy) {
+  -webkit-user-select: none;
+  user-select: none;
+}
+
+/* 10C. 禁止 UI 卡片、图标墙、徽标与头像出现幽灵拖图 */
+body.hydro-page :where(
+  .hydro-logo img,
+  .hydro-home-sticker img,
+  .hydro-hero__poster,
+  .hydro-card__media img,
+  .hydro-sidebar-card img,
+  .hydro-steam-card img,
+  .hydro-gh-card img,
+  .hydro-gh-custom-card img,
+  .hydro-portfolio-card img,
+  .hydro-user-avatar,
+  .hydro-auth-brand-logo img,
+  .hydro-author-pass__avatar img
+) {
+  -webkit-user-drag: none;
+  user-drag: none;
+}
+
+/* ===== 11. 首页非选中微交互触感样式（个人标签、统计项、眉标、下滑引导、轻言复制） ===== */
+/* 11A. 海报眉标可点击复制站点地址 */
+body.hydro-page .hydro-home-poster__eyebrow {
+  cursor: pointer;
+  transition:
+    color 0.22s ease,
+    border-color 0.22s ease,
+    background-color 0.22s ease,
+    transform 0.24s cubic-bezier(0.22, 1, 0.36, 1),
+    box-shadow 0.24s ease;
+}
+body.hydro-page .hydro-home-poster__eyebrow:hover,
+body.hydro-page .hydro-home-poster__eyebrow:focus-visible {
+  color: var(--hydro-teal);
+  border-color: rgb(var(--hydro-teal-rgb) / 38%);
+  background: rgb(var(--hydro-teal-rgb) / 8%);
+  transform: translateY(-1px);
+  box-shadow: 0 6px 16px rgb(var(--hydro-teal-rgb) / 10%);
+  outline: none;
+}
+body.hydro-page .hydro-home-poster__eyebrow:active {
+  transform: translateY(0) scale(0.97);
+}
+
+/* 11B. Hero 向下滚动提示可点击直达最新文章 */
+body.hydro-page .hydro-scroll-hint {
+  width: fit-content;
+  cursor: pointer;
+  border-radius: 999px;
+  padding: 0.25rem 0.65rem 0.25rem 0.35rem;
+  margin-left: -0.35rem;
+  transition: background-color 0.22s ease, transform 0.24s cubic-bezier(0.22, 1, 0.36, 1);
+}
+body.hydro-page .hydro-scroll-hint span,
+body.hydro-page .hydro-scroll-hint strong {
+  transition: background-color 0.22s ease, color 0.22s ease;
+}
+body.hydro-page .hydro-scroll-hint:hover,
+body.hydro-page .hydro-scroll-hint:focus-visible {
+  background: rgb(var(--hydro-teal-rgb) / 7%);
+  transform: translateY(2px);
+  outline: none;
+}
+body.hydro-page .hydro-scroll-hint:hover span,
+body.hydro-page .hydro-scroll-hint:focus-visible span {
+  background: var(--hydro-teal);
+}
+body.hydro-page .hydro-scroll-hint:hover strong,
+body.hydro-page .hydro-scroll-hint:focus-visible strong {
+  color: var(--hydro-teal);
+}
+
+/* 11C. 侧栏品牌 H 徽标可点击彩蛋 */
+body.hydro-page .hydro-sidebar-profile--v2 .hydro-sidebar-profile__mark {
+  cursor: pointer;
+}
+body.hydro-page .hydro-sidebar-profile--v2 .hydro-sidebar-profile__mark:focus-visible {
+  outline: none;
+  border-color: rgb(var(--hydro-teal-rgb) / 56%);
+  box-shadow: 0 0 0 3px rgb(var(--hydro-teal-rgb) / 18%);
+}
+
+/* 11D. 侧栏个人标签弹簧悬浮与微语触发 */
+body.hydro-page .hydro-sp2__tags span {
+  cursor: pointer;
+  transition:
+    transform 0.24s cubic-bezier(0.22, 1, 0.36, 1),
+    border-color 0.22s ease,
+    background-color 0.22s ease,
+    color 0.22s ease,
+    box-shadow 0.24s ease;
+}
+body.hydro-page .hydro-sp2__tags span:hover,
+body.hydro-page .hydro-sp2__tags span:focus-visible {
+  transform: translateY(-2px);
+  border-color: rgb(var(--hydro-teal-rgb) / 38%);
+  background: rgb(var(--hydro-teal-rgb) / 9%);
+  color: var(--hydro-solid);
+  box-shadow: 0 6px 14px rgb(var(--hydro-teal-rgb) / 11%);
+  outline: none;
+}
+body.hydro-page .hydro-sp2__tags span:active {
+  transform: translateY(0) scale(0.95);
+}
+:root[data-hydro-theme="dark"] body.hydro-page .hydro-sp2__tags span:hover,
+:root[data-hydro-theme="dark"] body.hydro-page .hydro-sp2__tags span:focus-visible {
+  background: rgb(var(--hydro-teal-rgb) / 14%);
+  border-color: rgb(var(--hydro-teal-rgb) / 46%);
+}
+
+/* 11E. 侧栏统计项 & 关于区统计卡片触感交互 */
+body.hydro-page .hydro-sidebar-profile--v2 .hydro-sidebar-profile__stats > div {
+  cursor: pointer;
+  padding: 0.46rem 0.36rem 0.22rem;
+  margin: 0 -0.36rem;
+  border-radius: 0 0 0.5rem 0.5rem;
+  transition:
+    background-color 0.22s ease,
+    border-top-color 0.22s ease,
+    transform 0.22s cubic-bezier(0.22, 1, 0.36, 1);
+}
+body.hydro-page .hydro-sidebar-profile--v2 .hydro-sidebar-profile__stats > div dd {
+  transition: color 0.2s ease, transform 0.22s cubic-bezier(0.22, 1, 0.36, 1);
+}
+body.hydro-page .hydro-sidebar-profile--v2 .hydro-sidebar-profile__stats > div:hover,
+body.hydro-page .hydro-sidebar-profile--v2 .hydro-sidebar-profile__stats > div:focus-visible {
+  border-top-color: rgb(var(--hydro-teal-rgb) / 52%);
+  background: rgb(var(--hydro-teal-rgb) / 6.5%);
+  outline: none;
+}
+body.hydro-page .hydro-sidebar-profile--v2 .hydro-sidebar-profile__stats > div:hover dd,
+body.hydro-page .hydro-sidebar-profile--v2 .hydro-sidebar-profile__stats > div:focus-visible dd {
+  color: var(--hydro-teal);
+  transform: translateY(-1px);
+}
+body.hydro-page .hydro-about__stat {
+  cursor: pointer;
+  transition:
+    transform 0.26s cubic-bezier(0.22, 1, 0.36, 1),
+    border-color 0.24s ease,
+    box-shadow 0.26s ease;
+}
+body.hydro-page .hydro-about__stat strong {
+  transition: color 0.22s ease, transform 0.26s cubic-bezier(0.22, 1, 0.36, 1);
+}
+body.hydro-page .hydro-about__stat:hover,
+body.hydro-page .hydro-about__stat:focus-visible {
+  transform: translateY(-2px);
+  border-color: rgb(var(--hydro-teal-rgb) / 34%);
+  outline: none;
+}
+body.hydro-page .hydro-about__stat:hover strong,
+body.hydro-page .hydro-about__stat:focus-visible strong {
+  color: var(--hydro-teal);
+}
+body.hydro-page .hydro-about__stat--primary:hover,
+body.hydro-page .hydro-about__stat--primary:focus-visible {
+  border-color: rgb(var(--hydro-coral-rgb) / 38%);
+}
+body.hydro-page .hydro-about__stat--primary:hover strong,
+body.hydro-page .hydro-about__stat--primary:focus-visible strong {
+  color: var(--hydro-coral);
+}
+
+/* 11F. 侧栏「此刻轻言」复制按钮组 */
+body.hydro-page .hydro-sidebar-hitokoto__btns {
+  display: inline-flex;
+  align-items: center;
+  gap: 0.42rem;
+}
+body.hydro-page .hydro-sidebar-hitokoto__copy {
+  display: inline-flex;
+  align-items: center;
+  gap: 0.32rem;
+}
+body.hydro-page .hydro-sidebar-hitokoto__copy svg {
+  width: 0.84rem;
+  height: 0.84rem;
+  flex-shrink: 0;
+}
+body.hydro-page .hydro-sidebar-hitokoto__copy .hydro-hk-check-icon {
+  display: none;
+}
+body.hydro-page .hydro-sidebar-hitokoto__copy.is-copied {
+  border-color: rgb(var(--hydro-teal-rgb) / 48%);
+  background: rgb(var(--hydro-teal-rgb) / 11%);
+  color: var(--hydro-teal);
+}
+body.hydro-page .hydro-sidebar-hitokoto__copy.is-copied .hydro-hk-copy-icon {
+  display: none;
+}
+body.hydro-page .hydro-sidebar-hitokoto__copy.is-copied .hydro-hk-check-icon {
+  display: block;
+}
+
+/* 11G. 非外链滚动贴纸卡触感光标 */
+body.hydro-page .hydro-sticker-v2 div.hydro-home-sticker {
+  cursor: pointer;
+}
+
+/* 11H. 保障挂载至 body 的全局弹窗统一位于顶部导航栏与 FAB 之上 */
+body.hydro-page .hydro-link-submit-modal,
+body.hydro-page .hydro-post-reward-dialog,
+body.hydro-page .hydro-lightbox,
+body.hydro-page .hydro-moment-poster {
+  z-index: 2000;
+}
+
+/* ===== 12. 公开作者主页 (/authors/*) 「氢·简」数字通行证重构 ===== */
+body.hydro-page .hydro-author-page.hydro-author-v2 {
+  padding: clamp(5.2rem, 6.6vw, 6.1rem) 0 clamp(4rem, 6vw, 5.5rem);
+  overflow: visible;
+}
+body.hydro-page .hydro-author-page.hydro-author-v2::before,
+body.hydro-page .hydro-author-page.hydro-author-v2::after {
+  display: none;
+}
+body.hydro-page .hydro-author-v2__shell {
+  display: flex;
+  flex-direction: column;
+  gap: clamp(1.15rem, 2.2vw, 1.65rem);
+}
+
+/* 12A. 双栏作者数字通行证主卡 */
+body.hydro-page .hydro-author-pass {
+  position: relative;
+  display: grid;
+  grid-template-columns: minmax(0, 1.45fr) minmax(17.5rem, 0.85fr);
+  gap: clamp(1.3rem, 3vw, 2.4rem);
+  padding: clamp(1.5rem, 2.9vw, 2.35rem);
+  border-radius: 1.25rem;
+  border: 1px solid var(--hydro-line);
+  background:
+    radial-gradient(circle at 86% 14%, rgb(var(--hydro-teal-rgb) / 9%), transparent 46%),
+    radial-gradient(circle at 12% 88%, rgb(var(--hydro-coral-rgb) / 6.5%), transparent 44%),
+    var(--hydro-home-layer, var(--hydro-surface));
+  box-shadow:
+    inset 0 1px 0 rgb(255 255 255 / 88%),
+    0 0 0 1px rgb(var(--hydro-teal-rgb) / 3%),
+    0 18px 54px rgb(var(--hydro-shadow-rgb) / 5.5%);
+  overflow: hidden;
+}
+:root[data-hydro-theme="dark"] body.hydro-page .hydro-author-pass {
+  border-color: rgb(255 255 255 / 11%);
+  background:
+    radial-gradient(circle at 86% 14%, rgb(var(--hydro-teal-rgb) / 14%), transparent 48%),
+    radial-gradient(circle at 12% 88%, rgb(var(--hydro-coral-rgb) / 9%), transparent 46%),
+    rgb(var(--hydro-glass-rgb) / 4.2%);
+  box-shadow:
+    inset 0 1px 0 rgb(255 255 255 / 8%),
+    0 22px 54px rgb(0 0 0 / 38%);
+}
+body.hydro-page .hydro-author-pass__main {
+  display: flex;
+  flex-direction: column;
+  justify-content: space-between;
+  gap: 1.05rem;
+  min-width: 0;
+}
+body.hydro-page .hydro-author-pass__top {
+  display: flex;
+  align-items: center;
+  gap: 0.65rem;
+  flex-wrap: wrap;
+}
+body.hydro-page .hydro-author-pass__eyebrow {
+  display: inline-flex;
+  align-items: center;
+  gap: 0.42rem;
+  border: 1px solid rgb(var(--hydro-ink-rgb) / 10%);
+  background: rgb(var(--hydro-paper-rgb) / 56%);
+  color: rgb(var(--hydro-ink-rgb) / 60%);
+  border-radius: 999px;
+  padding: 0.28rem 0.72rem;
+  font-family: var(--hydro-font-mono);
+  font-size: 0.68rem;
+  font-weight: 700;
+  letter-spacing: 0.08em;
+  cursor: pointer;
+  transition: color 0.22s ease, border-color 0.22s ease, background-color 0.22s ease, transform 0.22s ease;
+}
+body.hydro-page .hydro-author-pass__eyebrow:hover,
+body.hydro-page .hydro-author-pass__eyebrow:focus-visible {
+  color: var(--hydro-teal);
+  border-color: rgb(var(--hydro-teal-rgb) / 40%);
+  background: rgb(var(--hydro-teal-rgb) / 9%);
+  transform: translateY(-1px);
+  outline: none;
+}
+body.hydro-page .hydro-author-pass__dot {
+  width: 0.44rem;
+  height: 0.44rem;
+  border-radius: 50%;
+  background: var(--hydro-teal);
+  box-shadow: 0 0 0 3px rgb(var(--hydro-teal-rgb) / 20%);
+}
+body.hydro-page .hydro-author-pass__handle {
+  font-family: var(--hydro-font-mono);
+  font-size: 0.76rem;
+  color: rgb(var(--hydro-ink-rgb) / 48%);
+  font-weight: 600;
+}
+body.hydro-page .hydro-author-pass__identity h1 {
+  margin: 0;
+  font-size: clamp(2rem, 3.6vw, 2.9rem);
+  font-weight: 800;
+  line-height: 1.1;
+  letter-spacing: -0.028em;
+  color: var(--hydro-solid);
+}
+body.hydro-page .hydro-author-pass__bio {
+  margin-top: 0.65rem;
+  font-size: 0.96rem;
+  line-height: 1.75;
+  color: var(--hydro-muted);
+  max-width: 44ch;
+}
+body.hydro-page .hydro-author-pass__bio p {
+  margin: 0;
+}
+body.hydro-page .hydro-author-pass__tags {
+  margin-top: 0.1rem;
+}
+body.hydro-page .hydro-author-pass__actions {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 0.58rem;
+  padding-top: 0.35rem;
+}
+
+/* 右侧头像舞台 + 统计 */
+body.hydro-page .hydro-author-pass__aside {
+  display: flex;
+  flex-direction: column;
+  justify-content: space-between;
+  align-items: center;
+  gap: 1.15rem;
+  padding: 1.25rem 1.15rem 1.05rem;
+  border-radius: 1rem;
+  border: 1px solid var(--hydro-line-soft);
+  background: rgb(var(--hydro-paper-rgb) / 52%);
+  box-shadow: inset 0 1px 0 rgb(255 255 255 / 72%);
+}
+:root[data-hydro-theme="dark"] body.hydro-page .hydro-author-pass__aside {
+  background: rgb(255 255 255 / 3.5%);
+  border-color: rgb(255 255 255 / 9%);
+  box-shadow: inset 0 1px 0 rgb(255 255 255 / 7%);
+}
+body.hydro-page .hydro-author-pass__avatar-stage {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  gap: 0.78rem;
+  position: relative;
+  padding-top: 0.25rem;
+}
+body.hydro-page .hydro-author-pass__ring {
+  position: absolute;
+  top: -0.15rem;
+  width: 6.8rem;
+  height: 6.8rem;
+  border-radius: 50%;
+  border: 1px dashed rgb(var(--hydro-teal-rgb) / 36%);
+  pointer-events: none;
+  animation: hydro-author-ring-spin 28s linear infinite;
+}
+@keyframes hydro-author-ring-spin {
+  to {
+    transform: rotate(360deg);
+  }
+}
+body.hydro-page .hydro-author-pass__avatar {
+  position: relative;
+  width: 6rem;
+  height: 6rem;
+  border-radius: 50%;
+  overflow: hidden;
+  border: 2px solid rgb(255 255 255 / 90%);
+  background: linear-gradient(155deg, rgb(var(--hydro-teal-rgb) / 14%), rgb(var(--hydro-paper-rgb) / 90%));
+  box-shadow:
+    0 12px 28px rgb(var(--hydro-shadow-rgb) / 11%),
+    0 0 0 4px rgb(var(--hydro-teal-rgb) / 10%);
+  display: grid;
+  place-items: center;
+  font-size: 1.9rem;
+  font-weight: 800;
+  color: var(--hydro-solid);
+}
+:root[data-hydro-theme="dark"] body.hydro-page .hydro-author-pass__avatar {
+  border-color: rgb(255 255 255 / 16%);
+  box-shadow:
+    0 14px 32px rgb(0 0 0 / 42%),
+    0 0 0 4px rgb(var(--hydro-teal-rgb) / 14%);
+}
+body.hydro-page .hydro-author-pass__avatar img {
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+  display: block;
+}
+body.hydro-page .hydro-author-pass__status {
+  font-family: var(--hydro-font-mono);
+  font-size: 0.64rem;
+  font-weight: 700;
+  letter-spacing: 0.1em;
+  color: rgb(var(--hydro-ink-rgb) / 48%);
+}
+body.hydro-page .hydro-author-pass__stats {
+  width: 100%;
+  margin: 0;
+  padding-top: 0.85rem;
+  border-top: 1px solid var(--hydro-line-soft);
+  display: grid;
+  grid-template-columns: repeat(3, minmax(0, 1fr));
+  gap: 0.5rem;
+  text-align: center;
+}
+body.hydro-page .hydro-author-pass__stats > div {
+  display: flex;
+  flex-direction: column-reverse;
+  gap: 0.16rem;
+  min-width: 0;
+}
+body.hydro-page .hydro-author-pass__stats dt {
+  font-size: 0.66rem;
+  color: var(--hydro-muted);
+  font-weight: 600;
+}
+body.hydro-page .hydro-author-pass__stats dd {
+  margin: 0;
+  font-family: var(--hydro-font-mono);
+  font-size: 1.05rem;
+  font-weight: 700;
+  color: var(--hydro-solid);
+  font-variant-numeric: tabular-nums;
+}
+
+/* 12B. 4 列快捷入口卡片 */
+body.hydro-page .hydro-author-quick {
+  display: grid;
+  grid-template-columns: repeat(4, minmax(0, 1fr));
+  gap: 0.85rem;
+}
+body.hydro-page .hydro-author-quick-card {
+  position: relative;
+  display: grid;
+  grid-template-columns: 2.35rem minmax(0, 1fr) auto;
+  align-items: center;
+  gap: 0.72rem;
+  padding: 0.95rem 1rem;
+  border-radius: 1.05rem;
+  border: 1px solid var(--hydro-line);
+  background: var(--hydro-home-layer, var(--hydro-surface));
+  box-shadow:
+    inset 0 1px 0 rgb(255 255 255 / 84%),
+    0 12px 32px rgb(var(--hydro-shadow-rgb) / 4.5%);
+  text-decoration: none;
+  color: inherit;
+  transition: border-color 0.24s ease, box-shadow 0.28s ease;
+}
+:root[data-hydro-theme="dark"] body.hydro-page .hydro-author-quick-card {
+  border-color: rgb(255 255 255 / 10%);
+  background: rgb(var(--hydro-glass-rgb) / 4%);
+  box-shadow:
+    inset 0 1px 0 rgb(255 255 255 / 8%),
+    0 14px 36px rgb(0 0 0 / 32%);
+}
+body.hydro-page .hydro-author-quick-card:hover {
+  border-color: rgb(var(--hydro-teal-rgb) / 36%);
+}
+body.hydro-page .hydro-author-quick-card__icon {
+  width: 2.35rem;
+  height: 2.35rem;
+  border-radius: 0.72rem;
+  border: 1px solid rgb(var(--hydro-teal-rgb) / 22%);
+  background: rgb(var(--hydro-teal-rgb) / 8%);
+  color: var(--hydro-teal);
+  display: grid;
+  place-items: center;
+}
+body.hydro-page .hydro-author-quick-card__icon svg {
+  width: 1.08rem;
+  height: 1.08rem;
+  fill: none;
+  stroke: currentColor;
+  stroke-width: 1.8;
+  stroke-linecap: round;
+  stroke-linejoin: round;
+}
+body.hydro-page .hydro-author-quick-card__copy {
+  min-width: 0;
+  display: flex;
+  flex-direction: column;
+  gap: 0.14rem;
+}
+body.hydro-page .hydro-author-quick-card__copy strong {
+  font-size: 0.88rem;
+  font-weight: 700;
+  color: var(--hydro-solid);
+  line-height: 1.25;
+}
+body.hydro-page .hydro-author-quick-card__copy em {
+  font-style: normal;
+  font-size: 0.72rem;
+  color: var(--hydro-muted);
+  white-space: nowrap;
+  overflow: hidden;
+  text-overflow: ellipsis;
+}
+body.hydro-page .hydro-author-quick-card__arrow {
+  font-size: 0.88rem;
+  color: rgb(var(--hydro-ink-rgb) / 38%);
+  transition: transform 0.24s cubic-bezier(0.22, 1, 0.36, 1), color 0.2s ease;
+}
+body.hydro-page .hydro-author-quick-card:hover .hydro-author-quick-card__arrow {
+  color: var(--hydro-teal);
+  transform: translate(2px, -2px);
+}
+
+/* 12C. 作者文章展示与精简索引表 */
+body.hydro-page .hydro-author-articles-v2 {
+  display: flex;
+  flex-direction: column;
+  gap: 1.15rem;
+  margin-top: 0.65rem;
+}
+body.hydro-page .hydro-author-articles-v2__head {
+  display: flex;
+  align-items: flex-end;
+  justify-content: space-between;
+  gap: 1rem;
+  padding-bottom: 0.75rem;
+  border-bottom: 1px solid var(--hydro-line-soft);
+}
+body.hydro-page .hydro-author-articles-v2__kicker {
+  margin: 0 0 0.28rem;
+  font-family: var(--hydro-font-mono);
+  font-size: 0.68rem;
+  font-weight: 700;
+  letter-spacing: 0.12em;
+  color: rgb(var(--hydro-ink-rgb) / 46%);
+}
+body.hydro-page .hydro-author-articles-v2__head h2 {
+  margin: 0;
+  font-size: clamp(1.3rem, 2.2vw, 1.7rem);
+  font-weight: 700;
+  letter-spacing: -0.02em;
+  color: var(--hydro-solid);
+}
+body.hydro-page .hydro-author-articles-v2__count {
+  border: 1px solid var(--hydro-line);
+  background: var(--hydro-surface-soft);
+  border-radius: 999px;
+  padding: 0.26rem 0.72rem;
+  font-family: var(--hydro-font-mono);
+  font-size: 0.74rem;
+  font-weight: 600;
+  color: var(--hydro-muted);
+}
+body.hydro-page .hydro-author-index-list {
+  position: relative;
+  border: 1px solid var(--hydro-line);
+  border-radius: 1.15rem;
+  background: var(--hydro-home-layer, var(--hydro-surface));
+  box-shadow:
+    inset 0 1px 0 rgb(255 255 255 / 84%),
+    0 14px 40px rgb(var(--hydro-shadow-rgb) / 4.5%);
+  overflow: hidden;
+}
+:root[data-hydro-theme="dark"] body.hydro-page .hydro-author-index-list {
+  border-color: rgb(255 255 255 / 10%);
+  background: rgb(var(--hydro-glass-rgb) / 3.8%);
+  box-shadow:
+    inset 0 1px 0 rgb(255 255 255 / 7%),
+    0 18px 44px rgb(0 0 0 / 34%);
+}
+body.hydro-page .hydro-author-index-row {
+  display: grid;
+  grid-template-columns: 2.2rem minmax(0, 1fr) auto auto 1.4rem;
+  align-items: center;
+  gap: 0.85rem;
+  padding: 0.88rem 1.2rem;
+  text-decoration: none;
+  color: inherit;
+  transition: background-color 0.2s ease, padding-left 0.24s cubic-bezier(0.22, 1, 0.36, 1);
+}
+body.hydro-page .hydro-author-index-row + .hydro-author-index-row {
+  border-top: 1px solid var(--hydro-line-soft);
+}
+body.hydro-page .hydro-author-index-row:hover {
+  background: rgb(var(--hydro-teal-rgb) / 6%);
+  padding-left: 1.4rem;
+}
+body.hydro-page .hydro-author-index-row__num {
+  font-family: var(--hydro-font-mono);
+  font-size: 0.74rem;
+  font-weight: 700;
+  color: rgb(var(--hydro-ink-rgb) / 38%);
+}
+body.hydro-page .hydro-author-index-row__title {
+  font-size: 0.92rem;
+  font-weight: 600;
+  color: var(--hydro-solid);
+  white-space: nowrap;
+  overflow: hidden;
+  text-overflow: ellipsis;
+}
+body.hydro-page .hydro-author-index-row__cat {
+  font-style: normal;
+  font-size: 0.7rem;
+  font-weight: 600;
+  color: var(--hydro-teal);
+  border: 1px solid rgb(var(--hydro-teal-rgb) / 26%);
+  background: rgb(var(--hydro-teal-rgb) / 8%);
+  border-radius: 999px;
+  padding: 0.14rem 0.54rem;
+  white-space: nowrap;
+}
+body.hydro-page .hydro-author-index-row__date {
+  font-family: var(--hydro-font-mono);
+  font-size: 0.74rem;
+  color: var(--hydro-muted);
+  white-space: nowrap;
+}
+body.hydro-page .hydro-author-index-row__arrow {
+  font-size: 0.85rem;
+  color: rgb(var(--hydro-ink-rgb) / 34%);
+  text-align: right;
+  transition: color 0.2s ease, transform 0.22s ease;
+}
+body.hydro-page .hydro-author-index-row:hover .hydro-author-index-row__arrow {
+  color: var(--hydro-teal);
+  transform: translate(2px, -2px);
+}
+
+@media (max-width: 1024px) {
+  body.hydro-page .hydro-author-pass {
+    grid-template-columns: 1fr;
+  }
+  body.hydro-page .hydro-author-quick {
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+  }
+}
+@media (max-width: 640px) {
+  body.hydro-page .hydro-author-page.hydro-author-v2 {
+    padding-top: calc(4.8rem + env(safe-area-inset-top));
+  }
+  body.hydro-page .hydro-author-quick {
+    grid-template-columns: 1fr;
+  }
+  body.hydro-page .hydro-author-index-row {
+    grid-template-columns: 1.8rem minmax(0, 1fr) auto;
+    gap: 0.55rem;
+    padding: 0.8rem 0.9rem;
+  }
+  body.hydro-page .hydro-author-index-row__cat,
+  body.hydro-page .hydro-author-index-row__arrow {
+    display: none;
+  }
+}
+@media (prefers-reduced-motion: reduce) {
+  body.hydro-page .hydro-author-pass__ring {
+    animation: none;
+  }
+}

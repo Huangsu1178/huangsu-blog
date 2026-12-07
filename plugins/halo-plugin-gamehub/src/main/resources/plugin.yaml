@@ -1,0 +1,19 @@
+apiVersion: plugin.halo.run/v1alpha1
+kind: Plugin
+metadata:
+  name: gamehub
+spec:
+  enabled: true
+  requires: ">=2.22.0"
+  author:
+    name: huangsu
+    website: https://huangsu.me
+  logo: logo.svg
+  homepage: https://huangsu.me/steam
+  displayName: "荒溯游戏中心 (GameHub)"
+  description: "聚合非 Steam 游戏数据（暗区突围端游、英雄联盟国服、雀魂麻将及任意自定义游戏），提供跨平台游玩热力图与实时战绩档案。"
+  version: "1.1.0"
+  license:
+    - name: MIT
+  settingName: gamehub-settings
+  configMapName: gamehub-configmap

@@ -1,0 +1,36 @@
+<th:block
+  th:fragment="icon(label, icon, image)"
+  th:with="
+    iconKey=${#strings.toLowerCase(not #strings.isEmpty(icon) ? icon : label)},
+    isInlineSvg=${not #strings.isEmpty(icon) and #strings.startsWith(#strings.trim(icon), '<svg')},
+    knownIconKeys='|stack|code-editor|ai|gamepad|cube|terminal|visualstudiocode|openai|claude|gemini|deepseek|cursor|ollama|nintendoswitch|xbox|minecraft|powershell|halo|thymeleaf|typescript|css|gsap|vite|csharp|kotlin|dotnet|php|laravel|nextdotjs|nuxt|svelte|angular|tailwindcss|mysql|mongodb|elasticsearch|rabbitmq|apachekafka|graphql|fastapi|django|openjdk|springboot|python|javascript|react|vuedotjs|nodedotjs|go|rust|docker|postgresql|redis|intellijidea|androidstudio|obsidian|notion|figma|blender|postman|insomnia|termius|discord|spotify|telegram|pycharm|webstorm|unity|vlcmediaplayer|davinciresolve|github|stackoverflow|mdnwebdocs|bilibili|youtube|reddit|zhihu|juejin|x|gitlab|gitee|leetcode|ycombinator|medium|devdotto|wikipedia|huggingface|steam|epicgames|leagueoflegends|valorant|playstation|dota2|fortnite|pubg|roblox|ea|ubisoft|rockstargames|riotgames|git|kubernetes|cloudflare|vercel|nginx|linux|gnubash|googlechrome|firefoxbrowser|npm|pnpm|yarn|apachemaven|gradle|jenkins|terraform|grafana|',
+    monoDarkKeys='|github|vercel|x|openai|rust|unity|medium|apachekafka|cursor|ollama|devdotto|',
+    isMonoDark=${#strings.contains(monoDarkKeys, '|' + iconKey + '|')},
+    iconAsset=${#strings.contains(knownIconKeys, '|' + iconKey + '|') ? '/icons/tech/' + iconKey + '.svg' : '/icons/tech/stack.svg'}
+  "
+>
+  <span class="hydro-sticker-glyph" th:if="${not #strings.isEmpty(image)}" data-progressive-media>
+    <img th:src="${image}" alt="" loading="lazy" decoding="async" data-progressive-image />
+  </span>
+  <span
+    class="hydro-sticker-glyph hydro-home-sticker__custom-icon"
+    th:if="${#strings.isEmpty(image) and isInlineSvg}"
+    th:utext="${icon}"
+    aria-hidden="true"
+  ></span>
+  <span
+    class="hydro-sticker-glyph hydro-sticker-glyph--builtin"
+    th:unless="${not #strings.isEmpty(image) or isInlineSvg}"
+    th:attr="data-hydro-icon-key=${iconKey},data-hydro-icon-mono=${isMonoDark ? 'true' : null}"
+    aria-hidden="true"
+  >
+    <img
+      class="hydro-home-sticker__builtin-icon no-lightbox no-progressive-image"
+      th:src="${#theme.assets(iconAsset)}"
+      alt=""
+      loading="lazy"
+      decoding="async"
+      aria-hidden="true"
+    />
+  </span>
+</th:block>

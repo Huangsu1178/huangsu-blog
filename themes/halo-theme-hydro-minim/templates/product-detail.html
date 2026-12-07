@@ -1,0 +1,346 @@
+<!doctype html>
+<html
+  th:lang="${#locale.toLanguageTag}"
+  th:style="|--hydro-light-bg:${theme.config.presentation?.color?.background_color ?: '#F3F3F3'}; --hydro-dark-bg:${theme.config.presentation?.color?.dark_background_color ?: '#101112'}; --hydro-coral-light:${theme.config.presentation?.color?.accent_color ?: '#FF6B6B'}; --hydro-coral-dark:${theme.config.presentation?.color?.dark_accent_color ?: theme.config.presentation?.color?.accent_color ?: '#FF8A8A'};|"
+  th:attr="
+    data-theme-default=${theme.config.presentation?.color?.color_scheme ?: 'auto'},
+    data-hydro-smooth-scroll=${theme.config.presentation?.motion == null or theme.config.presentation.motion.smooth_scroll != false},
+    data-hydro-motion=${(theme.config.presentation?.motion == null or theme.config.presentation.motion.enable_motion != false) ? 'on' : 'off'},
+    data-hydro-theme-transition=${theme.config.presentation?.motion == null or theme.config.presentation.motion.enable_theme_transition != false},
+    data-hydro-hero-motion=${theme.config.presentation?.motion == null or theme.config.presentation.motion.enable_hero_motion != false},
+    data-hydro-card-hover=${theme.config.presentation?.motion == null or theme.config.presentation.motion.enable_card_hover != false},
+    data-hydro-lightbox=${theme.config.presentation?.motion == null or theme.config.presentation.motion.enable_lightbox != false},
+    data-hydro-hitokoto-plugin-available=${pluginFinder.available('hitokoto-hub')},
+    data-hydro-hitokoto-embed-enabled=${theme.config.plugins?.hitokoto == null or theme.config.plugins.hitokoto.enable_embed != false}
+  "
+  xmlns:th="http://www.thymeleaf.org"
+>
+  <head>
+    <meta charset="UTF-8" />
+<meta http-equiv="X-UA-Compatible" content="IE=edge" />
+<meta name="viewport" content="width=device-width, initial-scale=1, maximum-scale=2" />
+<meta
+  name="theme-color"
+  media="(prefers-color-scheme: light)"
+  th:content="${theme.config.presentation?.color?.background_color ?: '#F3F3F3'}"
+/>
+<meta
+  name="theme-color"
+  media="(prefers-color-scheme: dark)"
+  th:content="${theme.config.presentation?.color?.dark_background_color ?: '#101112'}"
+/>
+<link
+  rel="icon"
+  type="image/svg+xml"
+  th:with="faviconHref = ${site.favicon ?: (theme.config.identity?.brand == null || #strings.isEmpty(theme.config.identity.brand.logo) ? #theme.assets('/brand/huangsu-station-mark.svg') : theme.config.identity.brand.logo)}"
+  th:href="${faviconHref}"
+/>
+<th:block
+  th:if="${not #strings.isEmpty(theme.config.advanced?.inject?.head_html)}"
+  th:utext="${theme.config.advanced.inject.head_html}"
+/>
+<script th:inline="javascript">
+  (() => {
+    try {
+      if ("scrollRestoration" in window.history) {
+        window.history.scrollRestoration = "manual";
+      }
+    } catch {
+      // Ignore history access failures in embedded browsers.
+    }
+
+    const root = document.documentElement;
+    const defaultMode =
+      root.dataset.themeDefault || /*[[${theme.config.presentation?.color?.color_scheme ?: 'auto'}]]*/ "auto";
+    let storedMode = null;
+    try {
+      storedMode = window.localStorage.getItem("hydro-color-scheme");
+    } catch {
+      storedMode = null;
+    }
+    const validMode = storedMode === "light" || storedMode === "dark" || storedMode === "auto" ? storedMode : null;
+    const requestedMode = validMode || defaultMode || "auto";
+    const prefersDark = window.matchMedia("(prefers-color-scheme: dark)").matches;
+    const resolvedMode = requestedMode === "dark" || (requestedMode === "auto" && prefersDark) ? "dark" : "light";
+    
+    root.dataset.hydroTheme = resolvedMode;
+    root.dataset.theme = resolvedMode;
+    root.dataset.mode = resolvedMode;
+    root.dataset.colorScheme = requestedMode;
+    root.style.colorScheme = resolvedMode;
+    root.classList.toggle("dark", resolvedMode === "dark");
+    root.classList.toggle("light", resolvedMode === "light");
+    root.classList.toggle("color-scheme-dark", requestedMode === "dark");
+    root.classList.toggle("color-scheme-light", requestedMode === "light");
+    root.classList.toggle("color-scheme-auto", requestedMode === "auto");
+    const themeBg = (root.style.getPropertyValue(resolvedMode === "dark" ? "--hydro-dark-bg" : "--hydro-light-bg") || (resolvedMode === "dark" ? "#101112" : "#F3F3F3")).trim();
+    document.querySelectorAll('meta[name="theme-color"]').forEach((m) => { m.removeAttribute("media"); m.setAttribute("content", themeBg); });
+  })();
+</script>
+
+    
+    <title th:text="|${title ?: '产品详情'} - ${site.title}|">产品详情</title>
+  
+    <script type="module" crossorigin src="/themes/halo-theme-hydro-minim/assets/modulepreload-polyfill-BM1gQmJw.js"></script>
+    <script type="module" crossorigin src="/themes/halo-theme-hydro-minim/assets/vendor~archives~author~bangumis~categories~category~doc-catalog~doc~docs~equipments~friends~uezd0z11-CpM0iNKJ.js"></script>
+    <script type="module" crossorigin src="/themes/halo-theme-hydro-minim/assets/main-0gV2zhOT.js?v=32"></script>
+    <link rel="stylesheet" crossorigin href="/themes/halo-theme-hydro-minim/assets/main-CnEKrXZL.css">
+    <th:block th:replace="~{modules/head-enhancements :: head}" />
+  </head>
+  <body
+    class="hydro-page"
+    th:attr="
+      data-smooth-scroll=${theme.config.presentation?.motion == null or theme.config.presentation.motion.smooth_scroll != false},
+      data-enable-motion=${theme.config.presentation?.motion == null or theme.config.presentation.motion.enable_motion != false},
+      data-theme-transition=${theme.config.presentation?.motion == null or theme.config.presentation.motion.enable_theme_transition != false},
+      data-enable-hero-motion=${theme.config.presentation?.motion == null or theme.config.presentation.motion.enable_hero_motion != false},
+      data-enable-card-hover=${theme.config.presentation?.motion == null or theme.config.presentation.motion.enable_card_hover != false},
+      data-enable-lightbox=${theme.config.presentation?.motion == null or theme.config.presentation.motion.enable_lightbox != false},
+      data-theme-to-light-label=${theme.config.presentation?.theme_toggle?.to_light_label ?: '切换为浅色模式'},
+      data-theme-to-dark-label=${theme.config.presentation?.theme_toggle?.to_dark_label ?: '切换为深色模式'},
+      data-allow-color-switch=${theme.config.navigation?.header == null or theme.config.navigation.header.allow_color_switch != false},
+      data-member-plugin-available=${pluginFinder.available('PluginMember')},
+      data-member-authenticated=${#authorization.expression('isAuthenticated()')},
+      data-back-to-top-threshold=${theme.config.navigation?.floating?.back_to_top_threshold ?: 100},
+      data-post-share-copied-text=${theme.config.content?.post?.share_copied_text ?: '已复制'},
+      data-post-share-copy-prompt-title=${theme.config.content?.post?.copy_prompt_title ?: '复制链接'},
+      data-post-upvote-error-text=${theme.config.content?.post?.upvote_error_text ?: '点赞失败，请稍后再试'},
+      data-moment-upvote-error-text=${theme.config.plugins?.moments?.upvote_error_text ?: (theme.config.content?.post?.upvote_error_text ?: '点赞失败，请稍后再试')},
+      data-doc-toc-empty-text=${theme.config.plugins?.docs?.toc_empty_text ?: '无目录'}
+    "
+  >
+    <canvas
+      th:if="${theme.config.presentation?.motion == null or (theme.config.presentation.motion.enable_motion != false and theme.config.presentation.motion.enable_background_particles != false)}"
+      th:attr="
+        data-hydro-particle-desktop-count=${theme.config.presentation?.motion?.background_particle_desktop_count ?: 65},
+        data-hydro-particle-mobile-count=${theme.config.presentation?.motion?.background_particle_mobile_count ?: 24},
+        data-hydro-particle-size=${theme.config.presentation?.motion?.background_particle_size ?: 100},
+        data-hydro-particle-opacity=${theme.config.presentation?.motion?.background_particle_opacity ?: 100},
+        data-hydro-particle-orbits=${theme.config.presentation?.motion == null or theme.config.presentation.motion.background_particle_orbits != false},
+        data-hydro-particle-pointer=${theme.config.presentation?.motion == null or theme.config.presentation.motion.background_particle_pointer != false},
+        data-hydro-particle-pointer-radius=${theme.config.presentation?.motion?.background_particle_pointer_radius ?: 180},
+        data-hydro-particle-pointer-strength=${theme.config.presentation?.motion?.background_particle_pointer_strength ?: 24}
+      "
+      class="hydro-particle-field"
+      data-hydro-background-particles
+      aria-hidden="true"
+    ></canvas>
+
+    <div
+      th:if="${theme.config.presentation?.motion == null or theme.config.presentation.motion.show_grain != false}"
+      class="grain-overlay"
+      aria-hidden="true"
+    ></div>
+
+    <th:block th:replace="~{modules/header}" />
+
+    <main>
+      
+  
+
+  <section
+    class="hydro-portfolio-detail-page hydro-product-detail-page"
+    th:with="
+      hasProductPlugin=${pluginFinder.available('PluginProduct')},
+      showProductVersions=${theme.config.plugins?.product == null or theme.config.plugins.product.show_versions != false},
+      resolvedProductKey=${productKey ?: (product != null ? product.key : '')},
+      productDetail=${hasProductPlugin and themeProductFinder != null and not #strings.isEmpty(resolvedProductKey) ? themeProductFinder.getByKey(resolvedProductKey) : null},
+      hasProductPayload=${productDetail != null},
+      typeName=${hasProductPayload and productDetail.productType != null ? productDetail.productType.name() : ''},
+      typeLabel=${typeName == 'LICENSE' ? '授权产品' : (typeName == 'PHYSICAL' ? '实物商品' : (typeName == 'CARD_KEY' ? '卡密商品' : '产品'))},
+      stockLabel=${hasProductPayload ? (productDetail.stockState == 'SOLD_OUT' ? '已售罄' : (productDetail.stockState == 'AVAILABLE' ? '有库存' : (productDetail.stockState == 'UNLIMITED' ? '不限库存' : (productDetail.stockState == 'UNKNOWN' ? '库存同步中' : '数字交付')))) : ''}"
+  >
+    <div class="hydro-portfolio-detail-shell hydro-product-detail-shell" th:if="${hasProductPayload}">
+      <article class="hydro-portfolio-detail-main">
+        <a class="hydro-portfolio-back" href="/product" data-hydro-product-link>返回商城</a>
+
+        <figure
+          class="hydro-portfolio-detail-cover hydro-product-detail-cover"
+          th:attr="data-media-error-text=${productDetail.name ?: '产品图片暂时不可见'}"
+          data-progressive-media
+        >
+          <img
+            th:if="${not #strings.isEmpty(productDetail.logo)}"
+            th:src="${productDetail.logo}"
+            th:alt="${productDetail.name}"
+            loading="eager"
+            decoding="async"
+            data-progressive-image
+          />
+          <span th:if="${#strings.isEmpty(productDetail.logo)}" class="hydro-plugin-placeholder">PRODUCT</span>
+        </figure>
+
+        <header class="hydro-portfolio-detail-header">
+          <p>Product</p>
+          <h1 th:text="${productDetail.name}">产品名称</h1>
+        </header>
+
+        <div class="hydro-portfolio-detail-meta-grid hydro-product-detail-meta-grid">
+          <div>
+            <span>类型</span>
+            <strong th:text="${typeLabel}">授权产品</strong>
+          </div>
+          <div>
+            <span>价格</span>
+            <strong th:text="${productDetail.displayPrice}">¥0.00</strong>
+          </div>
+          <div>
+            <span>库存</span>
+            <strong th:text="${stockLabel}">数字交付</strong>
+          </div>
+          <div th:if="${not #strings.isEmpty(productDetail.latestVersion)}">
+            <span>版本</span>
+            <strong th:text="${productDetail.latestVersion}">1.0.0</strong>
+          </div>
+        </div>
+
+        <div class="hydro-portfolio-detail-terminal">
+          <span>product dossier</span>
+          <code th:if="${not #strings.isEmpty(productDetail.key)}" th:text="|key: ${productDetail.key}|"
+            >key: demo</code
+          >
+          <code th:if="${not #strings.isEmpty(productDetail.author)}" th:text="|author: ${productDetail.author}|"
+            >author: muyin</code
+          >
+          <code
+            th:if="${not #strings.isEmpty(productDetail.categoryId)}"
+            th:text="|category: ${productDetail.categoryId}|"
+            >category: default</code
+          >
+        </div>
+
+        <section class="hydro-product-price-section" th:if="${not #lists.isEmpty(productDetail.priceItems)}">
+          <div class="hydro-plugin-section__head">
+            <span>Price</span>
+            <h2>价格项</h2>
+          </div>
+          <div class="hydro-product-price-grid">
+            <div class="hydro-product-price-item" th:each="price : ${productDetail.priceItems}">
+              <span th:text="${price.label}">销售价</span>
+              <strong th:text="|¥${price.value}|">¥0.00</strong>
+            </div>
+          </div>
+        </section>
+
+        <article
+          id="content"
+          class="hydro-post-prose hydro-portfolio-content hydro-product-content prose-content"
+          th:if="${not #strings.isEmpty(productDetail.descriptionHtml) or not #strings.isEmpty(productDetail.description)}"
+          th:utext="${#strings.isEmpty(productDetail.descriptionHtml) ? productDetail.description : productDetail.descriptionHtml}"
+        >
+          产品详情
+        </article>
+
+        <div
+          th:if="${#strings.isEmpty(productDetail.descriptionHtml) and #strings.isEmpty(productDetail.description)}"
+          class="hydro-plugin-empty hydro-plugin-empty--small"
+        >
+          <span>Product</span>
+          <strong>暂无产品详情</strong>
+        </div>
+
+        <section
+          class="hydro-product-versions"
+          th:if="${showProductVersions and typeName == 'LICENSE'}"
+          data-hydro-product-versions
+          th:attr="data-product-key=${productDetail.key},data-product-type=${typeName},data-api-token=${publicApiToken ?: ''}"
+        >
+          <div class="hydro-plugin-section__head">
+            <span>Versions</span>
+            <h2>授权版本</h2>
+          </div>
+          <p class="hydro-product-versions__status" data-hydro-product-versions-status>版本加载中</p>
+          <div class="hydro-product-version-list" data-hydro-product-versions-list></div>
+        </section>
+      </article>
+
+      <aside class="hydro-portfolio-detail-aside">
+        <div class="hydro-portfolio-detail-panel hydro-product-action-panel">
+          <span>Purchase</span>
+          <strong class="hydro-product-action-panel__price" th:text="${productDetail.displayPrice}">¥0.00</strong>
+          <a
+            th:if="${productDetail.purchasable == true and not #strings.isEmpty(productDetail.purchaseUrl)}"
+            th:href="@{${productDetail.purchaseUrl}}"
+            data-hydro-product-link
+            th:text="${typeName == 'LICENSE' ? '购买' : '立即购买'}"
+            >立即购买</a
+          >
+          <a
+            th:if="${not #strings.isEmpty(productDetail.docsUrl)}"
+            th:href="@{${productDetail.docsUrl}}"
+            target="_blank"
+            rel="noreferrer noopener"
+            >查看文档</a
+          >
+          <p th:if="${productDetail.purchasable != true or #strings.isEmpty(productDetail.purchaseUrl)}">
+            当前产品暂不可购买。
+          </p>
+        </div>
+
+        <div class="hydro-portfolio-detail-panel">
+          <span>Delivery</span>
+          <p
+            th:if="${typeName == 'LICENSE'}"
+            th:text="${theme.config.plugins?.product?.license_delivery_text ?: '授权产品购买后在用户中心开通授权。'}"
+          >
+            授权产品购买后在用户中心开通授权。
+          </p>
+          <p
+            th:if="${typeName == 'PHYSICAL'}"
+            th:text="${theme.config.plugins?.product?.physical_delivery_text ?: '实物商品购买后进入用户中心完成收货信息和发货流程。'}"
+          >
+            实物商品购买后进入用户中心完成收货信息和发货流程。
+          </p>
+          <p
+            th:if="${typeName == 'CARD_KEY'}"
+            th:text="${theme.config.plugins?.product?.card_delivery_text ?: '卡密商品购买后在用户中心查看交付结果。'}"
+          >
+            卡密商品购买后在用户中心查看交付结果。
+          </p>
+        </div>
+      </aside>
+    </div>
+
+    <article class="hydro-portfolio-detail-empty" th:if="${not hasProductPlugin}">
+      <div class="hydro-plugin-empty hydro-plugin-empty--install">
+        <span>Store</span>
+        <strong>需要安装产品管理插件</strong>
+        <p>安装并启用 PluginProduct 后，产品详情页才能读取公开产品内容。</p>
+        <a
+          class="hydro-plugin-install-link"
+          href="https://auth.muyin.site/product/PluginProduct"
+          target="_blank"
+          rel="noreferrer noopener"
+          >查看插件</a
+        >
+      </div>
+    </article>
+
+    <article class="hydro-portfolio-detail-empty" th:if="${hasProductPlugin and not hasProductPayload}">
+      <div class="hydro-plugin-empty">
+        <span>Product</span>
+        <strong>产品暂时不可用</strong>
+        <p>请确认产品存在、已发布，并且当前路由由产品管理插件正确提供。</p>
+      </div>
+    </article>
+  </section>
+
+    </main>
+
+    <th:block th:replace="~{modules/footer}" />
+
+    <!-- FAB + 返回顶部 -->
+    <th:block th:replace="~{modules/fab}" />
+
+    <halo:footer />
+    <th:block
+      th:if="${not #strings.isEmpty(theme.config.advanced?.inject?.footer_html)}"
+      th:utext="${theme.config.advanced.inject.footer_html}"
+    />
+    <script
+      th:if="${not #strings.isEmpty(theme.config.advanced?.inject?.code_js)}"
+      th:utext="${theme.config.advanced.inject.code_js}"
+    ></script>
+  </body>
+</html>
+

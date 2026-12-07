@@ -1,0 +1,440 @@
+<!doctype html>
+<html
+  th:lang="${#locale.toLanguageTag}"
+  th:style="|--hydro-light-bg:${theme.config.presentation?.color?.background_color ?: '#F3F3F3'}; --hydro-dark-bg:${theme.config.presentation?.color?.dark_background_color ?: '#101112'}; --hydro-coral-light:${theme.config.presentation?.color?.accent_color ?: '#FF6B6B'}; --hydro-coral-dark:${theme.config.presentation?.color?.dark_accent_color ?: theme.config.presentation?.color?.accent_color ?: '#FF8A8A'};|"
+  th:attr="
+    data-theme-default=${theme.config.presentation?.color?.color_scheme ?: 'auto'},
+    data-hydro-smooth-scroll=${theme.config.presentation?.motion == null or theme.config.presentation.motion.smooth_scroll != false},
+    data-hydro-motion=${(theme.config.presentation?.motion == null or theme.config.presentation.motion.enable_motion != false) ? 'on' : 'off'},
+    data-hydro-theme-transition=${theme.config.presentation?.motion == null or theme.config.presentation.motion.enable_theme_transition != false},
+    data-hydro-hero-motion=${theme.config.presentation?.motion == null or theme.config.presentation.motion.enable_hero_motion != false},
+    data-hydro-card-hover=${theme.config.presentation?.motion == null or theme.config.presentation.motion.enable_card_hover != false},
+    data-hydro-lightbox=${theme.config.presentation?.motion == null or theme.config.presentation.motion.enable_lightbox != false},
+    data-hydro-hitokoto-plugin-available=${pluginFinder.available('hitokoto-hub')},
+    data-hydro-hitokoto-embed-enabled=${theme.config.plugins?.hitokoto == null or theme.config.plugins.hitokoto.enable_embed != false}
+  "
+  xmlns:th="http://www.thymeleaf.org"
+>
+  <head>
+    <meta charset="UTF-8" />
+<meta http-equiv="X-UA-Compatible" content="IE=edge" />
+<meta name="viewport" content="width=device-width, initial-scale=1, maximum-scale=2" />
+<meta
+  name="theme-color"
+  media="(prefers-color-scheme: light)"
+  th:content="${theme.config.presentation?.color?.background_color ?: '#F3F3F3'}"
+/>
+<meta
+  name="theme-color"
+  media="(prefers-color-scheme: dark)"
+  th:content="${theme.config.presentation?.color?.dark_background_color ?: '#101112'}"
+/>
+<link
+  rel="icon"
+  type="image/svg+xml"
+  th:with="faviconHref = ${site.favicon ?: (theme.config.identity?.brand == null || #strings.isEmpty(theme.config.identity.brand.logo) ? #theme.assets('/brand/huangsu-station-mark.svg') : theme.config.identity.brand.logo)}"
+  th:href="${faviconHref}"
+/>
+<th:block
+  th:if="${not #strings.isEmpty(theme.config.advanced?.inject?.head_html)}"
+  th:utext="${theme.config.advanced.inject.head_html}"
+/>
+<script th:inline="javascript">
+  (() => {
+    try {
+      if ("scrollRestoration" in window.history) {
+        window.history.scrollRestoration = "manual";
+      }
+    } catch {
+      // Ignore history access failures in embedded browsers.
+    }
+
+    const root = document.documentElement;
+    const defaultMode =
+      root.dataset.themeDefault || /*[[${theme.config.presentation?.color?.color_scheme ?: 'auto'}]]*/ "auto";
+    let storedMode = null;
+    try {
+      storedMode = window.localStorage.getItem("hydro-color-scheme");
+    } catch {
+      storedMode = null;
+    }
+    const validMode = storedMode === "light" || storedMode === "dark" || storedMode === "auto" ? storedMode : null;
+    const requestedMode = validMode || defaultMode || "auto";
+    const prefersDark = window.matchMedia("(prefers-color-scheme: dark)").matches;
+    const resolvedMode = requestedMode === "dark" || (requestedMode === "auto" && prefersDark) ? "dark" : "light";
+    
+    root.dataset.hydroTheme = resolvedMode;
+    root.dataset.theme = resolvedMode;
+    root.dataset.mode = resolvedMode;
+    root.dataset.colorScheme = requestedMode;
+    root.style.colorScheme = resolvedMode;
+    root.classList.toggle("dark", resolvedMode === "dark");
+    root.classList.toggle("light", resolvedMode === "light");
+    root.classList.toggle("color-scheme-dark", requestedMode === "dark");
+    root.classList.toggle("color-scheme-light", requestedMode === "light");
+    root.classList.toggle("color-scheme-auto", requestedMode === "auto");
+    const themeBg = (root.style.getPropertyValue(resolvedMode === "dark" ? "--hydro-dark-bg" : "--hydro-light-bg") || (resolvedMode === "dark" ? "#101112" : "#F3F3F3")).trim();
+    document.querySelectorAll('meta[name="theme-color"]').forEach((m) => { m.removeAttribute("media"); m.setAttribute("content", themeBg); });
+  })();
+</script>
+
+    
+    <title th:text="|${author.spec.displayName} - ${site.title}|">作者</title>
+  
+    <script type="module" crossorigin src="/themes/halo-theme-hydro-minim/assets/modulepreload-polyfill-BM1gQmJw.js"></script>
+    <script type="module" crossorigin src="/themes/halo-theme-hydro-minim/assets/vendor~archives~author~bangumis~categories~category~doc-catalog~doc~docs~equipments~friends~uezd0z11-CpM0iNKJ.js"></script>
+    <script type="module" crossorigin src="/themes/halo-theme-hydro-minim/assets/main-0gV2zhOT.js?v=32"></script>
+    <link rel="stylesheet" crossorigin href="/themes/halo-theme-hydro-minim/assets/main-CnEKrXZL.css">
+    <th:block th:replace="~{modules/head-enhancements :: head}" />
+  </head>
+  <body
+    class="hydro-page"
+    th:attr="
+      data-smooth-scroll=${theme.config.presentation?.motion == null or theme.config.presentation.motion.smooth_scroll != false},
+      data-enable-motion=${theme.config.presentation?.motion == null or theme.config.presentation.motion.enable_motion != false},
+      data-theme-transition=${theme.config.presentation?.motion == null or theme.config.presentation.motion.enable_theme_transition != false},
+      data-enable-hero-motion=${theme.config.presentation?.motion == null or theme.config.presentation.motion.enable_hero_motion != false},
+      data-enable-card-hover=${theme.config.presentation?.motion == null or theme.config.presentation.motion.enable_card_hover != false},
+      data-enable-lightbox=${theme.config.presentation?.motion == null or theme.config.presentation.motion.enable_lightbox != false},
+      data-theme-to-light-label=${theme.config.presentation?.theme_toggle?.to_light_label ?: '切换为浅色模式'},
+      data-theme-to-dark-label=${theme.config.presentation?.theme_toggle?.to_dark_label ?: '切换为深色模式'},
+      data-allow-color-switch=${theme.config.navigation?.header == null or theme.config.navigation.header.allow_color_switch != false},
+      data-member-plugin-available=${pluginFinder.available('PluginMember')},
+      data-member-authenticated=${#authorization.expression('isAuthenticated()')},
+      data-back-to-top-threshold=${theme.config.navigation?.floating?.back_to_top_threshold ?: 100},
+      data-post-share-copied-text=${theme.config.content?.post?.share_copied_text ?: '已复制'},
+      data-post-share-copy-prompt-title=${theme.config.content?.post?.copy_prompt_title ?: '复制链接'},
+      data-post-upvote-error-text=${theme.config.content?.post?.upvote_error_text ?: '点赞失败，请稍后再试'},
+      data-moment-upvote-error-text=${theme.config.plugins?.moments?.upvote_error_text ?: (theme.config.content?.post?.upvote_error_text ?: '点赞失败，请稍后再试')},
+      data-doc-toc-empty-text=${theme.config.plugins?.docs?.toc_empty_text ?: '无目录'}
+    "
+  >
+    <canvas
+      th:if="${theme.config.presentation?.motion == null or (theme.config.presentation.motion.enable_motion != false and theme.config.presentation.motion.enable_background_particles != false)}"
+      th:attr="
+        data-hydro-particle-desktop-count=${theme.config.presentation?.motion?.background_particle_desktop_count ?: 65},
+        data-hydro-particle-mobile-count=${theme.config.presentation?.motion?.background_particle_mobile_count ?: 24},
+        data-hydro-particle-size=${theme.config.presentation?.motion?.background_particle_size ?: 100},
+        data-hydro-particle-opacity=${theme.config.presentation?.motion?.background_particle_opacity ?: 100},
+        data-hydro-particle-orbits=${theme.config.presentation?.motion == null or theme.config.presentation.motion.background_particle_orbits != false},
+        data-hydro-particle-pointer=${theme.config.presentation?.motion == null or theme.config.presentation.motion.background_particle_pointer != false},
+        data-hydro-particle-pointer-radius=${theme.config.presentation?.motion?.background_particle_pointer_radius ?: 180},
+        data-hydro-particle-pointer-strength=${theme.config.presentation?.motion?.background_particle_pointer_strength ?: 24}
+      "
+      class="hydro-particle-field"
+      data-hydro-background-particles
+      aria-hidden="true"
+    ></canvas>
+
+    <div
+      th:if="${theme.config.presentation?.motion == null or theme.config.presentation.motion.show_grain != false}"
+      class="grain-overlay"
+      aria-hidden="true"
+    ></div>
+
+    <th:block th:replace="~{modules/header}" />
+
+    <main>
+      
+  
+
+  <section
+    class="hydro-author-page hydro-author-v2"
+    th:with="
+      authorName=${author.spec.displayName},
+      authorHandle=${author.metadata.name},
+      authorBio=${#strings.isEmpty(author.spec.bio) ? (theme.config.home?.sidebar?.profile_description ?: (site.subtitle ?: '写代码，玩游戏，顺便观察世界。')) : author.spec.bio},
+      authorInitial=${#strings.isEmpty(author.spec.displayName) ? 'H' : #strings.substring(author.spec.displayName, 0, 1)},
+      firstPost=${posts.total gt 0 ? posts.items[0] : null},
+      siteStats=${siteStatsFinder.getStats()},
+      hasSteamPlugin=${pluginFinder.available('steam') or pluginFinder.available('halo-plugin-steam') or pluginFinder.available('PluginSteam')},
+      profileTagsRaw=${theme.config.home?.sidebar?.profile_tags == null ? '独立开发, AI 工作流, 开源折腾, 游戏玩家' : #strings.trim('' + theme.config.home.sidebar.profile_tags)},
+      profileTagsNorm=${#strings.replace(#strings.replace(profileTagsRaw, '，', ','), '、', ',')},
+      profileTagsList=${#strings.isEmpty(profileTagsNorm) ? null : #strings.arraySplit(profileTagsNorm, ',')},
+      brandLightMark=${not #strings.isEmpty(theme.config.identity?.brand?.logo) ? theme.config.identity.brand.logo : site.logo},
+      brandDarkMark=${not #strings.isEmpty(theme.config.identity?.brand?.dark_logo) ? theme.config.identity.brand.dark_logo : brandLightMark}
+    "
+  >
+    <div class="hydro-container hydro-author-v2__shell">
+      <!-- 1. 氢·简 双栏数字通行证作者名片 -->
+      <section class="hydro-author-pass" aria-labelledby="hydro-author-title">
+        <div class="hydro-author-pass__main">
+          <div class="hydro-author-pass__top">
+            <span class="hydro-author-pass__eyebrow" data-hydro-copy-author-url>
+              <i class="hydro-author-pass__dot" aria-hidden="true"></i>
+              <span>AUTHOR / PASS</span>
+            </span>
+            <span class="hydro-author-pass__handle" th:text="|@${authorHandle}|">@huangsu</span>
+          </div>
+
+          <div class="hydro-author-pass__identity">
+            <h1 id="hydro-author-title" th:text="${authorName}">荒溯</h1>
+            <div class="hydro-author-pass__bio hydro-setting-rich-text" th:utext="${authorBio}">
+              写代码，玩游戏，顺便观察世界。
+            </div>
+          </div>
+
+          <div
+            class="hydro-sp2__tags hydro-author-pass__tags"
+            th:if="${profileTagsList != null and #arrays.length(profileTagsList) > 0}"
+            aria-label="个人标签"
+          >
+            <span
+              th:each="tag : ${profileTagsList}"
+              th:with="tagClean=${#strings.trim(tag)}"
+              th:if="${not #strings.isEmpty(tagClean)}"
+              th:text="${tagClean}"
+              >标签</span
+            >
+          </div>
+
+          <div class="hydro-author-pass__actions">
+            <a class="hydro-home-poster__action hydro-home-poster__action--primary" href="#author-articles">
+              <span aria-hidden="true">↓</span>
+              <strong th:text="${theme.config.content?.page?.author_articles_label ?: '浏览文章'}">浏览文章</strong>
+            </a>
+            <a class="hydro-home-poster__action hydro-home-poster__action--secondary" th:href="@{/portfolio}">
+              <span aria-hidden="true">◇</span>
+              <strong>项目集</strong>
+            </a>
+            <a
+              th:if="${hasSteamPlugin}"
+              class="hydro-home-poster__action hydro-home-poster__action--secondary"
+              th:href="@{/steam}"
+            >
+              <span aria-hidden="true">◈</span>
+              <strong>游戏档案</strong>
+            </a>
+            <a
+              sec:authorize="isAuthenticated()"
+              class="hydro-home-poster__action hydro-home-poster__action--secondary"
+              th:href="@{/uc/profile}"
+            >
+              <span aria-hidden="true">✎</span>
+              <strong>个人中心</strong>
+            </a>
+          </div>
+        </div>
+
+        <aside class="hydro-author-pass__aside" aria-label="作者头像与统计">
+          <div class="hydro-author-pass__avatar-stage">
+            <span class="hydro-author-pass__ring" aria-hidden="true"></span>
+            <div class="hydro-author-pass__avatar">
+              <img
+                th:if="${not #strings.isEmpty(author.spec.avatar)}"
+                th:src="${author.spec.avatar}"
+                th:alt="${authorName}"
+                loading="eager"
+              />
+              <th:block th:if="${#strings.isEmpty(author.spec.avatar)}">
+                <img
+                  th:if="${not #strings.isEmpty(brandLightMark)}"
+                  th:src="${brandLightMark}"
+                  class="hydro-sp-mark__img hydro-sp-mark__img--light"
+                  alt=""
+                />
+                <img
+                  th:if="${not #strings.isEmpty(brandDarkMark)}"
+                  th:src="${brandDarkMark}"
+                  class="hydro-sp-mark__img hydro-sp-mark__img--dark"
+                  alt=""
+                />
+                <span th:if="${#strings.isEmpty(brandLightMark)}" th:text="${authorInitial}">H</span>
+              </th:block>
+            </div>
+            <span class="hydro-author-pass__status">ONLINE · STATION</span>
+          </div>
+
+          <dl class="hydro-author-pass__stats" aria-label="作者与站点数据">
+            <div>
+              <dt>文章</dt>
+              <dd th:text="${posts.total}">0</dd>
+            </div>
+            <div>
+              <dt>访问</dt>
+              <dd th:text="${siteStats?.visit ?: 0}">0</dd>
+            </div>
+            <div>
+              <dt>点赞</dt>
+              <dd th:text="${siteStats?.upvote ?: 0}">0</dd>
+            </div>
+          </dl>
+        </aside>
+      </section>
+
+      <!-- 2. 快捷入口卡片 -->
+      <nav class="hydro-author-quick" aria-label="作者页面快捷入口">
+        <a class="hydro-author-quick-card" th:href="@{/archives}">
+          <span class="hydro-author-quick-card__icon" aria-hidden="true">
+            <svg viewBox="0 0 24 24"><path d="M4 6h16M4 12h16M4 18h10"></path></svg>
+          </span>
+          <span class="hydro-author-quick-card__copy">
+            <strong>文章归档</strong>
+            <em>按时间轴回看全部记录</em>
+          </span>
+          <span class="hydro-author-quick-card__arrow" aria-hidden="true">↗</span>
+        </a>
+
+        <a class="hydro-author-quick-card" th:href="@{/categories}">
+          <span class="hydro-author-quick-card__icon" aria-hidden="true">
+            <svg viewBox="0 0 24 24"><rect x="3" y="3" width="7" height="7" rx="1.5"></rect><rect x="14" y="3" width="7" height="7" rx="1.5"></rect><rect x="3" y="14" width="7" height="7" rx="1.5"></rect><rect x="14" y="14" width="7" height="7" rx="1.5"></rect></svg>
+          </span>
+          <span class="hydro-author-quick-card__copy">
+            <strong>主题分类</strong>
+            <em>按领域探索不同专题内容</em>
+          </span>
+          <span class="hydro-author-quick-card__arrow" aria-hidden="true">↗</span>
+        </a>
+
+        <a class="hydro-author-quick-card" th:href="${hasSteamPlugin ? '/steam' : '/about'}">
+          <span class="hydro-author-quick-card__icon" aria-hidden="true">
+            <svg viewBox="0 0 24 24"><circle cx="12" cy="12" r="9"></circle><path d="M9.5 12h5M12 9.5v5"></path></svg>
+          </span>
+          <span class="hydro-author-quick-card__copy">
+            <strong th:text="${hasSteamPlugin ? '游戏档案' : '关于小站'}">游戏档案</strong>
+            <em th:text="${hasSteamPlugin ? 'Steam 与端游游玩热力图' : '了解站点与技术栈故事'}">Steam 与端游游玩热力图</em>
+          </span>
+          <span class="hydro-author-quick-card__arrow" aria-hidden="true">↗</span>
+        </a>
+
+        <a
+          class="hydro-author-quick-card"
+          th:href="${firstPost != null ? firstPost.status.permalink : author.status.permalink}"
+        >
+          <span class="hydro-author-quick-card__icon" aria-hidden="true">
+            <svg viewBox="0 0 24 24"><path d="M5 12h14M13 6l6 6-6 6"></path></svg>
+          </span>
+          <span class="hydro-author-quick-card__copy">
+            <strong>最新发布</strong>
+            <em th:text="${firstPost != null ? firstPost.spec.title : '等待第一篇新文章'}">最新文章</em>
+          </span>
+          <span class="hydro-author-quick-card__arrow" aria-hidden="true">↗</span>
+        </a>
+      </nav>
+
+      <!-- 3. 作者发布文章 -->
+      <section id="author-articles" class="hydro-author-articles-v2" aria-labelledby="hydro-author-articles-title">
+        <div class="hydro-author-articles-v2__head">
+          <div>
+            <p class="hydro-author-articles-v2__kicker">PUBLISHED / INDEX</p>
+            <h2
+              id="hydro-author-articles-title"
+              th:text="${theme.config.content?.page?.author_articles_label ?: '最新文章'}"
+            >
+              最新文章
+            </h2>
+          </div>
+          <span
+            class="hydro-author-articles-v2__count"
+            th:text="|${theme.config.content?.page?.author_count_prefix ?: '共'} ${posts.total} ${theme.config.content?.page?.author_count_suffix ?: '篇'}|"
+            >共 0 篇</span
+          >
+        </div>
+
+        <div class="hydro-article-grid hydro-author-featured-v2" th:if="${posts.total gt 0}">
+          <article
+            th:each="post,stat : ${posts.items}"
+            th:if="${stat.index lt 3}"
+            class="hydro-card"
+            data-tilt-card
+            th:with="
+              rawFallbackCover=${stat.index % 3 == 0 ? theme.config.identity?.defaults?.article_cover_1 : (stat.index % 3 == 1 ? theme.config.identity?.defaults?.article_cover_2 : theme.config.identity?.defaults?.article_cover_3)},
+              fallbackCover=${#strings.isEmpty(rawFallbackCover) ? #theme.assets('/images/article-1.jpg') : rawFallbackCover},
+              cover=${#strings.isEmpty(post.spec.cover) ? fallbackCover : post.spec.cover}
+            "
+          >
+            <a th:href="@{${post.status.permalink}}">
+              <div class="hydro-card__media" data-progressive-media>
+                <img
+                  th:src="${cover}"
+                  th:alt="${post.spec.title}"
+                  width="960"
+                  height="640"
+                  loading="lazy"
+                  decoding="async"
+                  data-progressive-image
+                  th:attr="data-fallback-cover=${fallbackCover}"
+                />
+                <div class="hydro-card__shade" aria-hidden="true"></div>
+                <span
+                  class="hydro-card__badge"
+                  th:text="${not #lists.isEmpty(post.categories) ? post.categories[0].spec.displayName : '文章'}"
+                >
+                  文章
+                </span>
+                <time
+                  class="hydro-card__date"
+                  th:datetime="${#dates.format(post.spec.publishTime, 'yyyy-MM-dd')}"
+                  th:text="${#dates.format(post.spec.publishTime, 'yyyy.MM.dd')}"
+                  >2026.01.01</time
+                >
+                <span class="hydro-card__arrow" aria-hidden="true">
+                  <svg viewBox="0 0 24 24"><path d="M7 17 17 7M8 7h9v9"></path></svg>
+                </span>
+              </div>
+              <div class="hydro-card__body">
+                <h3 th:text="${post.spec.title}">文章标题</h3>
+                <p th:text="${post.status.excerpt}">文章摘要</p>
+              </div>
+            </a>
+          </article>
+        </div>
+
+        <div class="hydro-author-index-list" th:if="${posts.total gt 0}">
+          <a
+            th:each="post,stat : ${posts.items}"
+            th:href="@{${post.status.permalink}}"
+            class="hydro-author-index-row"
+          >
+            <span class="hydro-author-index-row__num" th:text="${#numbers.formatInteger(stat.count, 2)}">01</span>
+            <strong class="hydro-author-index-row__title" th:text="${post.spec.title}">文章标题</strong>
+            <em
+              class="hydro-author-index-row__cat"
+              th:if="${not #lists.isEmpty(post.categories)}"
+              th:text="${post.categories[0].spec.displayName}"
+              >分类</em
+            >
+            <time
+              class="hydro-author-index-row__date"
+              th:datetime="${#dates.format(post.spec.publishTime, 'yyyy-MM-dd')}"
+              th:text="${#dates.format(post.spec.publishTime, 'yyyy.MM.dd')}"
+              >2026.01.01</time
+            >
+            <span class="hydro-author-index-row__arrow" aria-hidden="true">↗</span>
+          </a>
+        </div>
+
+        <div
+          th:if="${posts.total == 0}"
+          class="hydro-empty"
+          th:text="${theme.config.content?.page?.author_empty_text ?: '这位作者还没有文章。'}"
+        >
+          这位作者还没有文章。
+        </div>
+
+        <th:block
+          th:replace="~{modules/pagination :: pagination(${posts.prevUrl},${posts.nextUrl},${posts.totalPages},${posts.page},${posts.hasPrevious()},${posts.hasNext()})}"
+        />
+      </section>
+    </div>
+  </section>
+
+    </main>
+
+    <th:block th:replace="~{modules/footer}" />
+
+    <!-- FAB + 返回顶部 -->
+    <th:block th:replace="~{modules/fab}" />
+
+    <halo:footer />
+    <th:block
+      th:if="${not #strings.isEmpty(theme.config.advanced?.inject?.footer_html)}"
+      th:utext="${theme.config.advanced.inject.footer_html}"
+    />
+    <script
+      th:if="${not #strings.isEmpty(theme.config.advanced?.inject?.code_js)}"
+      th:utext="${theme.config.advanced.inject.code_js}"
+    ></script>
+  </body>
+</html>
+

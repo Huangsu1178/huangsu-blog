@@ -1,0 +1,59 @@
+apiVersion: theme.halo.run/v1alpha1
+kind: Theme
+metadata:
+  name: halo-theme-hydro-minim
+spec:
+  displayName: 氢·简 · 荒溯定制版
+  author:
+    name: 荒溯
+    website: https://huangsu.me
+  description: Hydro-Minim 荒溯定制版：以清透描边材质、可交互氢粒子、首页贴纸与内容侧栏构成的极简 Halo 主题。
+  logo: /themes/halo-theme-hydro-minim/assets/brand/huangsu-station-mark.svg
+  homepage: https://huangsu.me
+  repo: https://github.com/Huangsu1178/halo-theme-hydro-minim
+  issues: https://github.com/Huangsu1178/halo-theme-hydro-minim/issues
+  settingName: halo-theme-hydro-minim-setting
+  configMapName: halo-theme-hydro-minim-configMap
+  version: 1.0.1-huangsu.36
+  requires: '>=2.25.0'
+  customTemplates:
+    page:
+    - name: 氢·简 关于页
+      description: 氢风格关于页，展示站点统计、正文和社交链接
+      file: page_about.html
+    - name: 氢·简 Steam 页
+      description: Steam 插件页面模板；未安装插件时显示安装提示
+      file: steam.html
+    - name: 氢·简 轻言页
+      description: 轻言插件适配页面；支持分类切换、随机换句、点赞和声明式内容嵌入说明
+      file: hitokoto.html
+    - name: 氢·简 项目集
+      description: 项目集插件页面模板；未安装插件时显示安装提示
+      file: portfolio.html
+    - name: 氢·简 留言页
+      description: 留言板自定义页面模板；使用独立页面评论组件承载访客留言
+      file: guestbook.html
+    - name: 氢·简 友链页
+      description: 友链页面模板；支持站点信息、友链列表、申请说明和在线提交入口
+      file: links.html
+    - name: 氢·简 追番页
+      description: 追番插件页面模板；未安装插件时显示安装提示
+      file: bangumis.html
+    - name: 氢·简 文档中心
+      description: Docsme 文档中心入口模板；文档详情仍由 Docsme 路由提供
+      file: docs.html
+    - name: 氢·简 装备页
+      description: 装备插件页面模板；未安装插件时显示安装提示
+      file: equipments.html
+    - name: 氢·简 朋友圈页
+      description: 朋友圈插件页面模板；未安装插件时显示安装提示
+      file: friends.html
+    - name: 氢·简 瞬间页
+      description: 瞬间插件页面模板；未安装插件时显示安装提示
+      file: moments.html
+    - name: 氢·简 图库页
+      description: 图库插件页面模板；未安装插件时显示安装提示
+      file: photos.html
+  license:
+  - name: GPL-3.0
+    url: https://www.gnu.org/licenses/gpl-3.0.html

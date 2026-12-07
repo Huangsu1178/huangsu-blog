@@ -1,0 +1,3741 @@
+<!doctype html>
+<html
+  th:lang="${#locale.toLanguageTag}"
+  th:style="|--hydro-light-bg:${theme.config.presentation?.color?.background_color ?: '#F3F3F3'}; --hydro-dark-bg:${theme.config.presentation?.color?.dark_background_color ?: '#101112'}; --hydro-coral-light:${theme.config.presentation?.color?.accent_color ?: '#FF6B6B'}; --hydro-coral-dark:${theme.config.presentation?.color?.dark_accent_color ?: theme.config.presentation?.color?.accent_color ?: '#FF8A8A'};|"
+  th:attr="
+    data-theme-default=${theme.config.presentation?.color?.color_scheme ?: 'auto'},
+    data-hydro-smooth-scroll=${theme.config.presentation?.motion == null or theme.config.presentation.motion.smooth_scroll != false},
+    data-hydro-motion=${(theme.config.presentation?.motion == null or theme.config.presentation.motion.enable_motion != false) ? 'on' : 'off'},
+    data-hydro-theme-transition=${theme.config.presentation?.motion == null or theme.config.presentation.motion.enable_theme_transition != false},
+    data-hydro-hero-motion=${theme.config.presentation?.motion == null or theme.config.presentation.motion.enable_hero_motion != false},
+    data-hydro-card-hover=${theme.config.presentation?.motion == null or theme.config.presentation.motion.enable_card_hover != false},
+    data-hydro-lightbox=${theme.config.presentation?.motion == null or theme.config.presentation.motion.enable_lightbox != false},
+    data-hydro-hitokoto-plugin-available=${pluginFinder.available('hitokoto-hub')},
+    data-hydro-hitokoto-embed-enabled=${theme.config.plugins?.hitokoto == null or theme.config.plugins.hitokoto.enable_embed != false}
+  "
+  xmlns:th="http://www.thymeleaf.org"
+>
+  <head>
+    <meta charset="UTF-8" />
+<meta http-equiv="X-UA-Compatible" content="IE=edge" />
+<meta name="viewport" content="width=device-width, initial-scale=1, maximum-scale=2" />
+<meta
+  name="theme-color"
+  media="(prefers-color-scheme: light)"
+  th:content="${theme.config.presentation?.color?.background_color ?: '#F3F3F3'}"
+/>
+<meta
+  name="theme-color"
+  media="(prefers-color-scheme: dark)"
+  th:content="${theme.config.presentation?.color?.dark_background_color ?: '#101112'}"
+/>
+<link
+  rel="icon"
+  type="image/svg+xml"
+  th:with="faviconHref = ${site.favicon ?: (theme.config.identity?.brand == null || #strings.isEmpty(theme.config.identity.brand.logo) ? #theme.assets('/brand/huangsu-station-mark.svg') : theme.config.identity.brand.logo)}"
+  th:href="${faviconHref}"
+/>
+<th:block
+  th:if="${not #strings.isEmpty(theme.config.advanced?.inject?.head_html)}"
+  th:utext="${theme.config.advanced.inject.head_html}"
+/>
+<script th:inline="javascript">
+  (() => {
+    try {
+      if ("scrollRestoration" in window.history) {
+        window.history.scrollRestoration = "manual";
+      }
+    } catch {
+      // Ignore history access failures in embedded browsers.
+    }
+
+    const root = document.documentElement;
+    const defaultMode =
+      root.dataset.themeDefault || /*[[${theme.config.presentation?.color?.color_scheme ?: 'auto'}]]*/ "auto";
+    let storedMode = null;
+    try {
+      storedMode = window.localStorage.getItem("hydro-color-scheme");
+    } catch {
+      storedMode = null;
+    }
+    const validMode = storedMode === "light" || storedMode === "dark" || storedMode === "auto" ? storedMode : null;
+    const requestedMode = validMode || defaultMode || "auto";
+    const prefersDark = window.matchMedia("(prefers-color-scheme: dark)").matches;
+    const resolvedMode = requestedMode === "dark" || (requestedMode === "auto" && prefersDark) ? "dark" : "light";
+    
+    root.dataset.hydroTheme = resolvedMode;
+    root.dataset.theme = resolvedMode;
+    root.dataset.mode = resolvedMode;
+    root.dataset.colorScheme = requestedMode;
+    root.style.colorScheme = resolvedMode;
+    root.classList.toggle("dark", resolvedMode === "dark");
+    root.classList.toggle("light", resolvedMode === "light");
+    root.classList.toggle("color-scheme-dark", requestedMode === "dark");
+    root.classList.toggle("color-scheme-light", requestedMode === "light");
+    root.classList.toggle("color-scheme-auto", requestedMode === "auto");
+    const themeBg = (root.style.getPropertyValue(resolvedMode === "dark" ? "--hydro-dark-bg" : "--hydro-light-bg") || (resolvedMode === "dark" ? "#101112" : "#F3F3F3")).trim();
+    document.querySelectorAll('meta[name="theme-color"]').forEach((m) => { m.removeAttribute("media"); m.setAttribute("content", themeBg); });
+  })();
+</script>
+
+    
+    <title th:text="|${theme.config.plugins?.steam?.title ?: 'Steam 游戏库'} - ${site.title}|">Steam 游戏库</title>
+  
+    <script type="module" crossorigin src="/themes/halo-theme-hydro-minim/assets/modulepreload-polyfill-BM1gQmJw.js"></script>
+    <script type="module" crossorigin src="/themes/halo-theme-hydro-minim/assets/vendor~archives~author~bangumis~categories~category~doc-catalog~doc~docs~equipments~friends~uezd0z11-CpM0iNKJ.js"></script>
+    <script type="module" crossorigin src="/themes/halo-theme-hydro-minim/assets/main-0gV2zhOT.js?v=32"></script>
+    <link rel="stylesheet" crossorigin href="/themes/halo-theme-hydro-minim/assets/main-CnEKrXZL.css">
+    <th:block th:replace="~{modules/head-enhancements :: head}" />
+  </head>
+  <body
+    class="hydro-page"
+    th:attr="
+      data-smooth-scroll=${theme.config.presentation?.motion == null or theme.config.presentation.motion.smooth_scroll != false},
+      data-enable-motion=${theme.config.presentation?.motion == null or theme.config.presentation.motion.enable_motion != false},
+      data-theme-transition=${theme.config.presentation?.motion == null or theme.config.presentation.motion.enable_theme_transition != false},
+      data-enable-hero-motion=${theme.config.presentation?.motion == null or theme.config.presentation.motion.enable_hero_motion != false},
+      data-enable-card-hover=${theme.config.presentation?.motion == null or theme.config.presentation.motion.enable_card_hover != false},
+      data-enable-lightbox=${theme.config.presentation?.motion == null or theme.config.presentation.motion.enable_lightbox != false},
+      data-theme-to-light-label=${theme.config.presentation?.theme_toggle?.to_light_label ?: '切换为浅色模式'},
+      data-theme-to-dark-label=${theme.config.presentation?.theme_toggle?.to_dark_label ?: '切换为深色模式'},
+      data-allow-color-switch=${theme.config.navigation?.header == null or theme.config.navigation.header.allow_color_switch != false},
+      data-member-plugin-available=${pluginFinder.available('PluginMember')},
+      data-member-authenticated=${#authorization.expression('isAuthenticated()')},
+      data-back-to-top-threshold=${theme.config.navigation?.floating?.back_to_top_threshold ?: 100},
+      data-post-share-copied-text=${theme.config.content?.post?.share_copied_text ?: '已复制'},
+      data-post-share-copy-prompt-title=${theme.config.content?.post?.copy_prompt_title ?: '复制链接'},
+      data-post-upvote-error-text=${theme.config.content?.post?.upvote_error_text ?: '点赞失败，请稍后再试'},
+      data-moment-upvote-error-text=${theme.config.plugins?.moments?.upvote_error_text ?: (theme.config.content?.post?.upvote_error_text ?: '点赞失败，请稍后再试')},
+      data-doc-toc-empty-text=${theme.config.plugins?.docs?.toc_empty_text ?: '无目录'}
+    "
+  >
+    <canvas
+      th:if="${theme.config.presentation?.motion == null or (theme.config.presentation.motion.enable_motion != false and theme.config.presentation.motion.enable_background_particles != false)}"
+      th:attr="
+        data-hydro-particle-desktop-count=${theme.config.presentation?.motion?.background_particle_desktop_count ?: 65},
+        data-hydro-particle-mobile-count=${theme.config.presentation?.motion?.background_particle_mobile_count ?: 24},
+        data-hydro-particle-size=${theme.config.presentation?.motion?.background_particle_size ?: 100},
+        data-hydro-particle-opacity=${theme.config.presentation?.motion?.background_particle_opacity ?: 100},
+        data-hydro-particle-orbits=${theme.config.presentation?.motion == null or theme.config.presentation.motion.background_particle_orbits != false},
+        data-hydro-particle-pointer=${theme.config.presentation?.motion == null or theme.config.presentation.motion.background_particle_pointer != false},
+        data-hydro-particle-pointer-radius=${theme.config.presentation?.motion?.background_particle_pointer_radius ?: 180},
+        data-hydro-particle-pointer-strength=${theme.config.presentation?.motion?.background_particle_pointer_strength ?: 24}
+      "
+      class="hydro-particle-field"
+      data-hydro-background-particles
+      aria-hidden="true"
+    ></canvas>
+
+    <div
+      th:if="${theme.config.presentation?.motion == null or theme.config.presentation.motion.show_grain != false}"
+      class="grain-overlay"
+      aria-hidden="true"
+    ></div>
+
+    <th:block th:replace="~{modules/header}" />
+
+    <main>
+      <style>
+        .hydro-steam-v2 {
+          --steam-layer: var(--hydro-home-layer, var(--hydro-surface));
+          --steam-layer-soft: var(--hydro-home-layer-soft, var(--hydro-surface-soft));
+          padding: clamp(5.2rem, 6.6vw, 6.1rem) 0 clamp(4rem, 6vw, 5.5rem);
+          position: relative;
+        }
+        :root[data-hydro-theme="dark"] .hydro-steam-v2 {
+          --steam-layer: rgb(var(--hydro-glass-rgb) / 4.2%);
+          --steam-layer-soft: rgb(var(--hydro-glass-rgb) / 2%);
+        }
+
+        /* 首页同款清透描边卡片表面 */
+        .hydro-steam-surface {
+          --hydro-glass-pointer-x: 50%;
+          --hydro-glass-pointer-y: 50%;
+          border: 1px solid var(--hydro-line);
+          border-radius: 1.15rem;
+          background:
+            radial-gradient(
+              circle 16rem at var(--hydro-glass-pointer-x) var(--hydro-glass-pointer-y),
+              rgb(var(--hydro-coral-rgb) / var(--hydro-glass-spotlight-alpha, 9%)),
+              transparent 62%
+            ),
+            var(--steam-layer);
+          box-shadow: var(--hydro-glass-highlight), var(--hydro-content-shadow);
+          position: relative;
+          overflow: hidden;
+          transition:
+            border-color 0.28s var(--hydro-content-ease),
+            transform 0.32s var(--hydro-content-ease),
+            box-shadow 0.32s var(--hydro-content-ease);
+        }
+        :root:not([data-hydro-theme="dark"]) .hydro-steam-surface {
+          box-shadow:
+            inset 0 1px 0 #ffffffc2,
+            0 0 0 1px rgb(var(--hydro-teal-rgb) / 3%),
+            0 18px 56px rgb(var(--hydro-shadow-rgb) / 5%);
+        }
+        :root[data-hydro-theme="dark"] .hydro-steam-surface {
+          border-color: rgb(255 255 255 / 11%);
+          box-shadow:
+            inset 0 1px 0 rgb(255 255 255 / 7.5%),
+            0 18px 48px rgb(0 0 0 / 34%);
+        }
+
+        /* 首屏双栏舞台（复刻首页 hydro-hero__stage + hydro-home-poster + hydro-sidebar-card） */
+        .hydro-steam-stage {
+          display: grid;
+          grid-template-columns: minmax(0, 1.16fr) minmax(21rem, 0.84fr);
+          gap: clamp(1rem, 2vw, 1.45rem);
+          align-items: stretch;
+        }
+
+        /* 左卡：海报式玩家卡片 */
+        .hydro-steam-poster {
+          padding: clamp(1.35rem, 2.6vw, 2rem);
+          display: flex;
+          flex-direction: column;
+          justify-content: space-between;
+          gap: 1.35rem;
+          background:
+            radial-gradient(circle at 86% 14%, rgb(var(--hydro-teal-rgb) / 7%), transparent 46%),
+            radial-gradient(
+              circle 16rem at var(--hydro-glass-pointer-x) var(--hydro-glass-pointer-y),
+              rgb(var(--hydro-coral-rgb) / var(--hydro-glass-spotlight-alpha, 9%)),
+              transparent 62%
+            ),
+            var(--steam-layer);
+        }
+        .hydro-steam-poster::before {
+          content: "";
+          position: absolute;
+          right: -2.5rem;
+          bottom: -3.5rem;
+          width: 13rem;
+          height: 13rem;
+          border-radius: 50%;
+          border: 1px solid rgb(var(--hydro-teal-rgb) / 16%);
+          pointer-events: none;
+        }
+        .hydro-steam-poster::after {
+          content: "";
+          position: absolute;
+          right: 1.5rem;
+          bottom: -1.5rem;
+          width: 7.5rem;
+          height: 7.5rem;
+          border-radius: 50%;
+          border: 1px solid rgb(var(--hydro-coral-rgb) / 12%);
+          pointer-events: none;
+        }
+
+        .hydro-steam-poster__top {
+          display: flex;
+          align-items: center;
+          justify-content: space-between;
+          gap: 0.75rem;
+          flex-wrap: wrap;
+        }
+        .hydro-steam-eyebrow {
+          border: 1px solid rgb(var(--hydro-ink-rgb) / 10%);
+          color: rgb(var(--hydro-ink-rgb) / 56%);
+          letter-spacing: 0.08em;
+          text-transform: uppercase;
+          border-radius: 999px;
+          padding: 0.3rem 0.72rem;
+          font-size: 0.68rem;
+          font-weight: 700;
+          line-height: 1;
+          display: inline-flex;
+          align-items: center;
+          gap: 0.4rem;
+        }
+        .hydro-steam-status-pill {
+          border: 1px solid var(--hydro-line);
+          background: var(--steam-layer-soft);
+          color: rgb(var(--hydro-ink-rgb) / 70%);
+          border-radius: 999px;
+          padding: 0.3rem 0.72rem;
+          font-size: 0.72rem;
+          font-weight: 600;
+          display: inline-flex;
+          align-items: center;
+          gap: 0.42rem;
+          line-height: 1;
+        }
+        .hydro-steam-status-dot {
+          width: 0.46rem;
+          height: 0.46rem;
+          border-radius: 50%;
+          background: rgb(var(--hydro-ink-rgb) / 34%);
+          flex-shrink: 0;
+        }
+        .hydro-steam-status-pill[data-state="online"] .hydro-steam-status-dot {
+          background: var(--hydro-teal);
+          box-shadow: 0 0 0 3px rgb(var(--hydro-teal-rgb) / 22%);
+        }
+        .hydro-steam-status-pill[data-state="playing"] .hydro-steam-status-dot {
+          background: var(--hydro-coral);
+          box-shadow: 0 0 0 3px rgb(var(--hydro-coral-rgb) / 22%);
+        }
+
+        .hydro-steam-identity {
+          display: grid;
+          grid-template-columns: auto minmax(0, 1fr);
+          gap: 1.15rem;
+          align-items: center;
+          position: relative;
+          z-index: 1;
+        }
+        .hydro-steam-avatar {
+          width: 4.75rem;
+          height: 4.75rem;
+          border-radius: 1rem;
+          border: 1px solid var(--hydro-line);
+          background: var(--steam-layer-soft);
+          overflow: hidden;
+          display: grid;
+          place-items: center;
+          font-weight: 700;
+          font-size: 1.15rem;
+          color: rgb(var(--hydro-ink-rgb) / 55%);
+          box-shadow: 0 10px 24px rgb(var(--hydro-shadow-rgb) / 8%);
+          flex-shrink: 0;
+        }
+        .hydro-steam-avatar img {
+          width: 100%;
+          height: 100%;
+          object-fit: cover;
+          display: block;
+          transition: transform 0.55s var(--hydro-content-ease);
+        }
+        .hydro-steam-poster:hover .hydro-steam-avatar img {
+          transform: scale(1.05);
+        }
+        .hydro-steam-identity__copy {
+          min-width: 0;
+        }
+        .hydro-steam-identity__title-row {
+          display: flex;
+          align-items: baseline;
+          gap: 0.65rem;
+          flex-wrap: wrap;
+        }
+        .hydro-steam-identity h1 {
+          margin: 0;
+          font-size: clamp(1.65rem, 3vw, 2.35rem);
+          font-weight: 700;
+          letter-spacing: -0.03em;
+          line-height: 1.1;
+        }
+        .hydro-steam-level-chip {
+          border: 1px solid rgb(var(--hydro-coral-rgb) / 30%);
+          background: rgb(var(--hydro-coral-rgb) / 8%);
+          color: var(--hydro-coral);
+          border-radius: 999px;
+          padding: 0.2rem 0.58rem;
+          font-size: 0.72rem;
+          font-weight: 700;
+          letter-spacing: 0.04em;
+        }
+        .hydro-steam-identity__desc {
+          margin: 0.5rem 0 0;
+          color: var(--hydro-muted);
+          font-size: 0.9rem;
+          line-height: 1.65;
+          max-width: 34rem;
+        }
+
+        /* Steam 等级 XP 进度条 */
+        .hydro-steam-xp {
+          position: relative;
+          z-index: 1;
+          border: 1px solid var(--hydro-line-soft);
+          background: var(--steam-layer-soft);
+          border-radius: 0.78rem;
+          padding: 0.72rem 0.9rem;
+          display: grid;
+          gap: 0.48rem;
+        }
+        .hydro-steam-xp__row {
+          display: flex;
+          align-items: center;
+          justify-content: space-between;
+          gap: 0.75rem;
+          font-size: 0.74rem;
+          color: var(--hydro-muted);
+          flex-wrap: wrap;
+        }
+        .hydro-steam-xp__row strong {
+          color: var(--hydro-solid);
+          font-weight: 700;
+        }
+        .hydro-steam-xp__track {
+          height: 0.34rem;
+          border-radius: 999px;
+          background: rgb(var(--hydro-ink-rgb) / 8%);
+          overflow: hidden;
+        }
+        .hydro-steam-xp__fill {
+          height: 100%;
+          width: 0%;
+          border-radius: inherit;
+          background: linear-gradient(90deg, var(--hydro-coral), var(--hydro-teal));
+          transition: width 0.8s var(--hydro-content-ease);
+        }
+
+        .hydro-steam-actions {
+          position: relative;
+          z-index: 1;
+          display: flex;
+          flex-wrap: wrap;
+          gap: 0.65rem;
+          align-items: center;
+        }
+        .hydro-steam-action {
+          border: 1px solid rgb(var(--hydro-ink-rgb) / 12%);
+          border-radius: 999px;
+          min-height: 2.38rem;
+          padding: 0.42rem 0.92rem;
+          font-size: 0.82rem;
+          font-weight: 600;
+          display: inline-flex;
+          align-items: center;
+          gap: 0.45rem;
+          background: linear-gradient(145deg, rgb(var(--hydro-glass-rgb) / 2%), transparent), var(--steam-layer);
+          box-shadow: inset 0 1px 0 rgb(var(--hydro-glass-rgb) / 9%);
+          color: var(--hydro-solid);
+          text-decoration: none;
+          cursor: pointer;
+          transition:
+            border-color 0.24s var(--hydro-content-ease),
+            transform 0.24s var(--hydro-content-ease),
+            background-color 0.24s var(--hydro-content-ease);
+        }
+        .hydro-steam-action--primary {
+          background: linear-gradient(145deg, rgb(var(--hydro-coral-rgb) / 8%), transparent), var(--steam-layer);
+          border-color: rgb(var(--hydro-coral-rgb) / 26%);
+        }
+        .hydro-steam-action--secondary {
+          background: linear-gradient(145deg, rgb(var(--hydro-teal-rgb) / 8%), transparent), var(--steam-layer);
+          border-color: rgb(var(--hydro-teal-rgb) / 26%);
+        }
+        .hydro-steam-action:hover {
+          transform: translateY(-1px);
+          border-color: var(--hydro-line-strong);
+        }
+        .hydro-steam-action[aria-disabled="true"] {
+          opacity: 0.55;
+          pointer-events: none;
+        }
+
+        /* 右卡：游玩概览 + 近期焦点列表（复刻首页 hydro-sidebar-card + hydro-hero-list） */
+        .hydro-steam-overview {
+          display: flex;
+          flex-direction: column;
+        }
+        .hydro-steam-overview__head {
+          border-bottom: 1px solid rgb(var(--hydro-ink-rgb) / 9%);
+          padding: 0.88rem 1.1rem;
+          display: flex;
+          align-items: center;
+          gap: 0.55rem;
+        }
+        .hydro-steam-overview__head > span {
+          color: var(--hydro-coral);
+          font-size: 0.85rem;
+        }
+        .hydro-steam-overview__head h2 {
+          margin: 0;
+          font-size: 0.92rem;
+          font-weight: 700;
+          flex: 1;
+        }
+        .hydro-steam-refresh {
+          border: 1px solid var(--hydro-line-soft);
+          background: var(--steam-layer-soft);
+          color: var(--hydro-muted);
+          border-radius: 999px;
+          padding: 0.24rem 0.62rem;
+          font-size: 0.7rem;
+          font-weight: 600;
+          display: inline-flex;
+          align-items: center;
+          gap: 0.32rem;
+          cursor: pointer;
+          transition: color 0.2s, border-color 0.2s;
+        }
+        .hydro-steam-refresh:hover {
+          color: var(--hydro-solid);
+          border-color: var(--hydro-line-strong);
+        }
+        .hydro-steam-refresh svg {
+          width: 0.78rem;
+          height: 0.78rem;
+          fill: none;
+          stroke: currentColor;
+          stroke-width: 2;
+          stroke-linecap: round;
+          stroke-linejoin: round;
+        }
+        .hydro-steam-refresh.is-spinning svg {
+          animation: hydro-steam-spin 0.85s linear infinite;
+        }
+        @keyframes hydro-steam-spin {
+          to {
+            transform: rotate(360deg);
+          }
+        }
+
+        .hydro-steam-overview__body {
+          padding: 1rem 1.1rem 1.05rem;
+          display: flex;
+          flex-direction: column;
+          gap: 1rem;
+          flex: 1;
+        }
+        .hydro-steam-metrics {
+          display: grid;
+          grid-template-columns: repeat(2, minmax(0, 1fr));
+          gap: 0.6rem 0.9rem;
+          margin: 0;
+        }
+        .hydro-steam-metrics div {
+          border-top: 1px solid rgb(var(--hydro-ink-rgb) / 10%);
+          padding-top: 0.48rem;
+          display: flex;
+          align-items: baseline;
+          justify-content: space-between;
+          gap: 0.45rem;
+          min-width: 0;
+        }
+        .hydro-steam-metrics dt {
+          color: rgb(var(--hydro-ink-rgb) / 48%);
+          font-size: 0.72rem;
+          font-weight: 600;
+          white-space: nowrap;
+        }
+        .hydro-steam-metrics dd {
+          margin: 0;
+          font-size: 0.96rem;
+          font-weight: 700;
+          color: var(--hydro-solid);
+          white-space: nowrap;
+          overflow: hidden;
+          text-overflow: ellipsis;
+        }
+
+        /* 近期常玩编号清单（首页 hydro-hero-list 同源交互） */
+        .hydro-steam-spotlight__label {
+          font-size: 0.68rem;
+          font-weight: 700;
+          letter-spacing: 0.12em;
+          text-transform: uppercase;
+          color: rgb(var(--hydro-ink-rgb) / 44%);
+          margin: 0 0 0.4rem;
+        }
+        .hydro-steam-spotlight {
+          list-style: none;
+          margin: 0;
+          padding: 0;
+          border: 1px solid var(--hydro-line-soft);
+          border-radius: 0.78rem;
+          background: var(--steam-layer-soft);
+          overflow: hidden;
+        }
+        .hydro-steam-spotlight li + li {
+          border-top: 1px solid var(--hydro-line-soft);
+        }
+        .hydro-steam-spotlight a {
+          display: grid;
+          grid-template-columns: 1.5rem 3.4rem minmax(0, 1fr) auto;
+          align-items: center;
+          gap: 0.65rem;
+          padding: 0.55rem 0.72rem;
+          text-decoration: none;
+          color: inherit;
+          transition:
+            opacity 0.32s var(--hydro-content-ease),
+            background-color 0.24s var(--hydro-content-ease);
+        }
+        .hydro-steam-spotlight:hover a {
+          opacity: 0.42;
+        }
+        .hydro-steam-spotlight a:hover {
+          opacity: 1;
+          background: rgb(var(--hydro-coral-rgb) / 5%);
+        }
+        .hydro-steam-spotlight__idx {
+          font-family: var(--hydro-font-mono);
+          font-size: 0.72rem;
+          color: rgb(var(--hydro-ink-rgb) / 42%);
+          font-weight: 700;
+        }
+        .hydro-steam-spotlight__thumb {
+          width: 3.4rem;
+          aspect-ratio: 460 / 215;
+          border-radius: 0.36rem;
+          border: 1px solid var(--hydro-line-soft);
+          object-fit: cover;
+          display: block;
+          background: rgb(var(--hydro-ink-rgb) / 6%);
+        }
+        .hydro-steam-spotlight__info {
+          min-width: 0;
+          display: grid;
+          gap: 0.12rem;
+        }
+        .hydro-steam-spotlight__info strong {
+          font-size: 0.84rem;
+          font-weight: 700;
+          white-space: nowrap;
+          overflow: hidden;
+          text-overflow: ellipsis;
+          transition: transform 0.3s var(--hydro-content-ease);
+        }
+        .hydro-steam-spotlight a:hover .hydro-steam-spotlight__info strong {
+          transform: translateX(0.2rem);
+        }
+        .hydro-steam-spotlight__info span {
+          font-size: 0.7rem;
+          color: var(--hydro-muted);
+        }
+        .hydro-steam-spotlight__arrow {
+          width: 0.95rem;
+          height: 0.95rem;
+          fill: none;
+          stroke: var(--hydro-coral);
+          stroke-width: 2;
+          stroke-linecap: round;
+          stroke-linejoin: round;
+          opacity: 0;
+          transform: translateX(-0.35rem);
+          transition:
+            opacity 0.25s var(--hydro-content-ease),
+            transform 0.25s var(--hydro-content-ease);
+        }
+        .hydro-steam-spotlight a:hover .hydro-steam-spotlight__arrow {
+          opacity: 1;
+          transform: translateX(0);
+        }
+
+        /* 热力图模块 v3（标准等比方块 · 单色青碧阶梯 · 双模式同源 + 封面视觉面板） */
+        .hydro-steam-heatmap {
+          --hm-bg-0: rgb(15 23 42 / 4.2%);
+          --hm-bd-0: rgb(15 23 42 / 7%);
+          --hm-bg-1: #d0efe9;
+          --hm-bd-1: rgb(18 157 148 / 24%);
+          --hm-bg-2: #7ad5ca;
+          --hm-bd-2: rgb(18 157 148 / 38%);
+          --hm-bg-3: #2eb2a6;
+          --hm-bd-3: rgb(14 134 124 / 48%);
+          --hm-bg-4: #0e7c74;
+          --hm-bd-4: rgb(9 98 92 / 64%);
+          --hm-glow-3: none;
+          --hm-glow-4: none;
+          --hm-cell: 20px;
+          --hm-gap: 5px;
+          --hm-radius: 5px;
+          margin-top: clamp(1.1rem, 2vw, 1.5rem);
+          padding: clamp(1.1rem, 2vw, 1.45rem);
+          display: flex;
+          flex-direction: column;
+          gap: 1rem;
+          overflow: visible;
+        }
+        :root[data-hydro-theme="dark"] .hydro-steam-heatmap {
+          --hm-bg-0: rgb(255 255 255 / 4.5%);
+          --hm-bd-0: rgb(255 255 255 / 8%);
+          --hm-bg-1: rgb(42 152 144 / 28%);
+          --hm-bd-1: rgb(78 205 196 / 26%);
+          --hm-bg-2: rgb(52 184 174 / 50%);
+          --hm-bd-2: rgb(104 222 213 / 44%);
+          --hm-bg-3: rgb(78 214 204 / 74%);
+          --hm-bd-3: rgb(142 238 230 / 64%);
+          --hm-bg-4: #84f2e8;
+          --hm-bd-4: rgb(192 254 248 / 88%);
+          --hm-glow-3: 0 0 6px rgb(78 205 196 / 18%);
+          --hm-glow-4: 0 0 10px rgb(120 240 230 / 32%);
+        }
+        .hydro-steam-heatmap__head {
+          display: flex;
+          align-items: center;
+          justify-content: space-between;
+          gap: 0.75rem;
+          flex-wrap: wrap;
+        }
+        .hydro-steam-heatmap__title-group {
+          display: flex;
+          align-items: center;
+          gap: 0.75rem;
+          flex-wrap: wrap;
+        }
+        .hydro-steam-heatmap__title {
+          display: inline-flex;
+          align-items: center;
+          gap: 0.45rem;
+          margin: 0;
+          font-size: 0.96rem;
+          font-weight: 700;
+          color: var(--hydro-solid);
+        }
+        .hydro-steam-heatmap__title > span {
+          color: var(--hydro-teal);
+        }
+        .hydro-steam-heatmap__chips {
+          display: inline-flex;
+          align-items: center;
+          gap: 0.42rem;
+          flex-wrap: wrap;
+        }
+        .hydro-steam-heatmap__chip {
+          border: 1px solid var(--hydro-line-soft);
+          background: var(--steam-layer-soft);
+          border-radius: 999px;
+          padding: 0.22rem 0.62rem;
+          font-size: 0.72rem;
+          color: var(--hydro-muted);
+          display: inline-flex;
+          align-items: center;
+          gap: 0.3rem;
+        }
+        .hydro-steam-heatmap__chip strong {
+          color: var(--hydro-solid);
+          font-family: var(--hydro-font-mono);
+          font-weight: 700;
+        }
+        .hydro-steam-heatmap__range {
+          display: inline-flex;
+          align-items: center;
+          gap: 0.32rem;
+        }
+        .hydro-steam-heatmap__range .hydro-steam-pill {
+          height: 1.9rem;
+          padding: 0 0.68rem;
+          font-size: 0.72rem;
+        }
+
+        /* 180 天采用 62:38 左右双栏（左标准大号方块网格 + 右紧凑封面视觉面板）；365 天上下铺满 */
+        .hydro-hm-body {
+          display: grid;
+          grid-template-columns: auto minmax(18rem, 1fr);
+          gap: 1.25rem;
+          align-items: stretch;
+        }
+        .hydro-hm-body[data-days="365"] {
+          grid-template-columns: 1fr;
+          gap: 0.95rem;
+          --hm-cell: 15.5px;
+          --hm-gap: 3.5px;
+          --hm-radius: 3.5px;
+        }
+        @media (max-width: 1260px) {
+          .hydro-steam-heatmap {
+            --hm-cell: 17px;
+            --hm-gap: 4px;
+            --hm-radius: 4px;
+          }
+        }
+        @media (max-width: 1040px) {
+          .hydro-hm-body {
+            grid-template-columns: 1fr;
+          }
+        }
+        @media (max-width: 720px) {
+          .hydro-steam-heatmap,
+          .hydro-hm-body[data-days="365"] {
+            --hm-cell: 13px;
+            --hm-gap: 3px;
+            --hm-radius: 3px;
+          }
+        }
+
+        .hydro-hm-grid-pane {
+          min-width: 0;
+          display: flex;
+          flex-direction: column;
+          justify-content: space-between;
+          gap: 0.72rem;
+        }
+        .hydro-steam-heatmap__scroll {
+          overflow-x: auto;
+          overflow-y: visible;
+          padding: 3px 3px 5px;
+          scrollbar-width: thin;
+        }
+        .hydro-steam-heatmap__canvas {
+          display: grid;
+          grid-template-columns: 1.5rem auto;
+          gap: 0.42rem 0.48rem;
+          padding-right: 1.35rem;
+          width: max-content;
+        }
+        .hydro-steam-heatmap__months {
+          grid-column: 2;
+          display: grid;
+          grid-template-columns: repeat(var(--hm-weeks, 26), var(--hm-cell));
+          column-gap: var(--hm-gap);
+          font-size: 0.68rem;
+          color: rgb(var(--hydro-ink-rgb) / 52%);
+          line-height: 1;
+          min-height: 0.9rem;
+          align-items: end;
+        }
+        .hydro-steam-heatmap__months span {
+          white-space: nowrap;
+          overflow: visible;
+        }
+        .hydro-steam-heatmap__weekdays {
+          grid-column: 1;
+          display: grid;
+          grid-template-rows: repeat(7, var(--hm-cell));
+          row-gap: var(--hm-gap);
+          font-size: 0.64rem;
+          color: rgb(var(--hydro-ink-rgb) / 48%);
+          align-items: center;
+          justify-items: end;
+          padding-right: 0.1rem;
+        }
+        .hydro-steam-heatmap__cells {
+          grid-column: 2;
+          display: grid;
+          grid-template-rows: repeat(7, var(--hm-cell));
+          grid-template-columns: repeat(var(--hm-weeks, 26), var(--hm-cell));
+          grid-auto-flow: column;
+          gap: var(--hm-gap);
+        }
+        .hydro-hm-cell {
+          width: var(--hm-cell);
+          height: var(--hm-cell);
+          border-radius: var(--hm-radius);
+          border: 1px solid var(--hm-bd-0);
+          background: var(--hm-bg-0);
+          padding: 0;
+          cursor: pointer;
+          transition:
+            transform 0.16s var(--hydro-content-ease),
+            outline-color 0.16s,
+            box-shadow 0.16s;
+        }
+        .hydro-hm-cell.is-pad {
+          visibility: hidden;
+          pointer-events: none;
+        }
+        .hydro-hm-cell[data-lv="1"] {
+          background: var(--hm-bg-1);
+          border-color: var(--hm-bd-1);
+        }
+        .hydro-hm-cell[data-lv="2"] {
+          background: var(--hm-bg-2);
+          border-color: var(--hm-bd-2);
+        }
+        .hydro-hm-cell[data-lv="3"] {
+          background: var(--hm-bg-3);
+          border-color: var(--hm-bd-3);
+          box-shadow: var(--hm-glow-3);
+        }
+        .hydro-hm-cell[data-lv="4"] {
+          background: var(--hm-bg-4);
+          border-color: var(--hm-bd-4);
+          box-shadow: var(--hm-glow-4);
+        }
+        .hydro-hm-cell:hover,
+        .hydro-hm-cell.is-selected {
+          transform: scale(1.1);
+          box-shadow:
+            0 0 0 1.5px rgb(var(--hydro-paper-rgb) / 96%),
+            0 0 0 3px #0e7c74;
+          z-index: 3;
+          position: relative;
+        }
+        :root[data-hydro-theme="dark"] .hydro-hm-cell:hover,
+        :root[data-hydro-theme="dark"] .hydro-hm-cell.is-selected {
+          box-shadow:
+            0 0 0 1.5px #14161a,
+            0 0 0 3px #84f2e8;
+        }
+
+        .hydro-hm-grid-foot {
+          display: flex;
+          align-items: center;
+          justify-content: space-between;
+          gap: 0.75rem;
+          flex-wrap: wrap;
+          font-size: 0.7rem;
+          color: rgb(var(--hydro-ink-rgb) / 48%);
+        }
+        .hydro-steam-heatmap__legend {
+          display: inline-flex;
+          align-items: center;
+          gap: 0.28rem;
+          font-size: 0.7rem;
+          color: rgb(var(--hydro-ink-rgb) / 48%);
+          flex-shrink: 0;
+        }
+        .hydro-steam-heatmap__legend i {
+          width: 11px;
+          height: 11px;
+          border-radius: 3px;
+          display: inline-block;
+          border: 1px solid rgb(var(--hydro-ink-rgb) / 8%);
+        }
+        .hydro-steam-heatmap__legend i[data-lv="0"] { background: var(--hm-bg-0); border-color: var(--hm-bd-0); }
+        .hydro-steam-heatmap__legend i[data-lv="1"] { background: var(--hm-bg-1); border-color: var(--hm-bd-1); }
+        .hydro-steam-heatmap__legend i[data-lv="2"] { background: var(--hm-bg-2); border-color: var(--hm-bd-2); }
+        .hydro-steam-heatmap__legend i[data-lv="3"] { background: var(--hm-bg-3); border-color: var(--hm-bd-3); }
+        .hydro-steam-heatmap__legend i[data-lv="4"] { background: var(--hm-bg-4); border-color: var(--hm-bd-4); }
+
+        /* 当日游玩封面视觉面板 */
+        .hydro-hm-inspector {
+          min-width: 0;
+          border: 1px solid var(--hydro-line-soft);
+          border-radius: 0.92rem;
+          background: var(--steam-layer-soft);
+          padding: 0.8rem 0.88rem;
+          display: flex;
+          flex-direction: column;
+          gap: 0.65rem;
+        }
+        :root[data-hydro-theme="dark"] .hydro-hm-inspector {
+          background: rgb(255 255 255 / 3%);
+          border-color: rgb(255 255 255 / 9%);
+        }
+        .hydro-hm-inspector__head {
+          display: flex;
+          align-items: center;
+          justify-content: space-between;
+          gap: 0.5rem;
+          padding-bottom: 0.48rem;
+          border-bottom: 1px solid var(--hydro-line-soft);
+        }
+        .hydro-hm-inspector__date {
+          display: inline-flex;
+          align-items: baseline;
+          gap: 0.38rem;
+          min-width: 0;
+        }
+        .hydro-hm-inspector__date strong {
+          font-family: var(--hydro-font-mono);
+          font-size: 0.82rem;
+          font-weight: 600;
+          color: var(--hydro-solid);
+        }
+        .hydro-hm-inspector__date span {
+          font-size: 0.68rem;
+          color: var(--hydro-muted);
+          white-space: nowrap;
+        }
+        .hydro-hm-inspector__tools {
+          display: inline-flex;
+          align-items: center;
+          gap: 0.32rem;
+          flex-shrink: 0;
+        }
+        .hydro-hm-nav-btn {
+          width: 1.48rem;
+          height: 1.48rem;
+          border-radius: 999px;
+          border: 1px solid var(--hydro-line);
+          background: var(--steam-layer);
+          color: var(--hydro-muted);
+          display: grid;
+          place-items: center;
+          padding: 0;
+          font-size: 0.82rem;
+          line-height: 1;
+          cursor: pointer;
+          transition: border-color 0.18s ease, color 0.18s ease, background-color 0.18s ease;
+        }
+        .hydro-hm-nav-btn:hover:not(:disabled) {
+          border-color: rgb(18 157 148 / 48%);
+          color: var(--hydro-solid);
+        }
+        .hydro-hm-nav-btn:disabled {
+          opacity: 0.34;
+          cursor: not-allowed;
+        }
+        .hydro-hm-inspector__total {
+          font-family: var(--hydro-font-mono);
+          font-size: 0.7rem;
+          font-weight: 600;
+          color: #0e7c74;
+          background: rgb(18 157 148 / 11%);
+          border: 1px solid rgb(18 157 148 / 22%);
+          border-radius: 999px;
+          padding: 0.12rem 0.5rem;
+          white-space: nowrap;
+        }
+        :root[data-hydro-theme="dark"] .hydro-hm-inspector__total {
+          color: #84f2e8;
+          background: rgb(78 205 196 / 14%);
+          border-color: rgb(78 205 196 / 28%);
+        }
+
+        /* 单游戏宽幅封面海报模式（填满右侧空间，避免狭长空洞） */
+        .hydro-hm-hero-card {
+          position: relative;
+          flex: 1;
+          min-height: 8.6rem;
+          border-radius: 0.72rem;
+          overflow: hidden;
+          display: block;
+          text-decoration: none;
+          border: 1px solid rgb(var(--hydro-ink-rgb) / 10%);
+          background: #181b20;
+          transition: transform 0.24s var(--hydro-content-ease), box-shadow 0.24s ease, border-color 0.24s ease;
+        }
+        .hydro-hm-body[data-days="365"] .hydro-hm-hero-card {
+          max-width: 23rem;
+          min-height: 7.4rem;
+        }
+        .hydro-hm-hero-card:hover {
+          transform: translateY(-2px);
+          border-color: rgb(18 157 148 / 50%);
+          box-shadow: 0 12px 26px rgb(var(--hydro-shadow-rgb) / 14%);
+        }
+        .hydro-hm-hero-card__img {
+          position: absolute;
+          inset: 0;
+          width: 100%;
+          height: 100%;
+          object-fit: cover;
+          display: block;
+          transition: transform 0.42s var(--hydro-content-ease);
+        }
+        .hydro-hm-hero-card:hover .hydro-hm-hero-card__img {
+          transform: scale(1.045);
+        }
+        .hydro-hm-hero-card__scrim {
+          position: absolute;
+          inset: 0;
+          background: linear-gradient(
+            180deg,
+            rgb(10 12 16 / 10%) 0%,
+            rgb(10 12 16 / 22%) 42%,
+            rgb(10 12 16 / 84%) 100%
+          );
+        }
+        .hydro-hm-hero-card__arrow {
+          position: absolute;
+          top: 0.52rem;
+          right: 0.52rem;
+          width: 1.55rem;
+          height: 1.55rem;
+          border-radius: 999px;
+          background: rgb(16 18 22 / 62%);
+          border: 1px solid rgb(255 255 255 / 20%);
+          backdrop-filter: blur(8px);
+          color: #fff;
+          display: grid;
+          place-items: center;
+          font-size: 0.72rem;
+          opacity: 0.85;
+          transition: transform 0.2s ease, opacity 0.2s ease;
+        }
+        .hydro-hm-hero-card:hover .hydro-hm-hero-card__arrow {
+          opacity: 1;
+          transform: translate(1px, -1px);
+        }
+        .hydro-hm-hero-card__overlay {
+          position: absolute;
+          left: 0;
+          right: 0;
+          bottom: 0;
+          padding: 0.68rem 0.78rem;
+          display: flex;
+          align-items: flex-end;
+          justify-content: space-between;
+          gap: 0.6rem;
+        }
+        .hydro-hm-hero-card__meta {
+          min-width: 0;
+          display: flex;
+          flex-direction: column;
+          gap: 0.16rem;
+        }
+        .hydro-hm-hero-card__title {
+          font-size: 0.9rem;
+          font-weight: 560;
+          color: #f8fafc;
+          text-shadow: 0 1px 6px rgb(0 0 0 / 45%);
+          white-space: nowrap;
+          overflow: hidden;
+          text-overflow: ellipsis;
+          line-height: 1.25;
+        }
+        .hydro-hm-hero-card__sub {
+          font-size: 0.68rem;
+          color: rgb(241 245 249 / 78%);
+          white-space: nowrap;
+          overflow: hidden;
+          text-overflow: ellipsis;
+        }
+        .hydro-hm-hero-card__pill {
+          font-family: var(--hydro-font-mono);
+          font-size: 0.72rem;
+          font-weight: 600;
+          color: #e6fffb;
+          background: rgb(14 124 116 / 84%);
+          border: 1px solid rgb(132 242 232 / 36%);
+          backdrop-filter: blur(8px);
+          border-radius: 999px;
+          padding: 0.16rem 0.56rem;
+          white-space: nowrap;
+          flex-shrink: 0;
+        }
+
+        /* 多游戏紧凑列表模式 */
+        .hydro-hm-inspector__games {
+          display: grid;
+          grid-template-columns: 1fr;
+          gap: 0.48rem;
+          max-height: 10.6rem;
+          overflow-y: auto;
+          padding-right: 0.15rem;
+          scrollbar-width: thin;
+        }
+        .hydro-hm-body[data-days="365"] .hydro-hm-inspector__games {
+          grid-template-columns: repeat(auto-fill, minmax(16rem, 22rem));
+          gap: 0.6rem;
+          max-height: none;
+          overflow: visible;
+        }
+        .hydro-hm-game-card {
+          display: grid;
+          grid-template-columns: 5.5rem minmax(0, 1fr) auto;
+          align-items: center;
+          gap: 0.58rem;
+          padding: 0.36rem 0.56rem 0.36rem 0.36rem;
+          border-radius: 0.64rem;
+          border: 1px solid var(--hydro-line-soft);
+          background: var(--steam-layer);
+          text-decoration: none;
+          color: inherit;
+          transition:
+            border-color 0.2s ease,
+            transform 0.2s var(--hydro-content-ease),
+            box-shadow 0.2s ease;
+        }
+        .hydro-hm-game-card:hover {
+          border-color: rgb(18 157 148 / 42%);
+          transform: translateY(-1px);
+          box-shadow: 0 6px 16px rgb(var(--hydro-shadow-rgb) / 8%);
+        }
+        :root[data-hydro-theme="dark"] .hydro-hm-game-card {
+          background: rgb(255 255 255 / 4%);
+          border-color: rgb(255 255 255 / 9%);
+        }
+        :root[data-hydro-theme="dark"] .hydro-hm-game-card:hover {
+          border-color: rgb(78 205 196 / 44%);
+          background: rgb(255 255 255 / 6.5%);
+        }
+        .hydro-hm-game-card__thumb {
+          width: 5.5rem;
+          aspect-ratio: 460 / 215;
+          border-radius: 0.42rem;
+          object-fit: cover;
+          display: block;
+          border: 1px solid rgb(var(--hydro-ink-rgb) / 8%);
+          background: rgb(var(--hydro-ink-rgb) / 6%);
+        }
+        .hydro-hm-game-card__info {
+          min-width: 0;
+          display: flex;
+          flex-direction: column;
+          gap: 0.28rem;
+        }
+        .hydro-hm-game-card__name {
+          font-size: 0.8rem;
+          font-weight: 560;
+          color: var(--hydro-solid);
+          white-space: nowrap;
+          overflow: hidden;
+          text-overflow: ellipsis;
+          line-height: 1.2;
+        }
+        .hydro-hm-game-card__bar {
+          height: 3.5px;
+          border-radius: 999px;
+          background: rgb(var(--hydro-ink-rgb) / 8%);
+          overflow: hidden;
+        }
+        :root[data-hydro-theme="dark"] .hydro-hm-game-card__bar {
+          background: rgb(255 255 255 / 9%);
+        }
+        .hydro-hm-game-card__bar i {
+          display: block;
+          height: 100%;
+          border-radius: inherit;
+          background: linear-gradient(90deg, var(--hm-bg-2), var(--hm-bg-4));
+        }
+        .hydro-hm-game-card__time {
+          font-family: var(--hydro-font-mono);
+          font-size: 0.72rem;
+          font-weight: 600;
+          color: var(--hydro-muted);
+          white-space: nowrap;
+        }
+        .hydro-hm-inspector__empty {
+          margin: auto 0;
+          padding: 0.85rem 0.25rem;
+          font-size: 0.76rem;
+          color: var(--hydro-muted);
+          text-align: center;
+        }
+
+        /* 悬浮 Tooltip（带游戏封面缩略图 + 时长占比条） */
+        .hydro-hm-tip {
+          position: fixed;
+          z-index: 90;
+          pointer-events: none;
+          min-width: 15.5rem;
+          max-width: 21.5rem;
+          padding: 0.72rem 0.82rem;
+          border-radius: 0.9rem;
+          border: 1px solid rgb(0 0 0 / 10%);
+          background: rgb(255 255 255 / 92%);
+          backdrop-filter: blur(20px) saturate(155%);
+          -webkit-backdrop-filter: blur(20px) saturate(155%);
+          box-shadow:
+            inset 0 1px 0 rgb(255 255 255 / 92%),
+            0 16px 40px rgb(0 0 0 / 13%);
+          font-size: 0.74rem;
+          line-height: 1.4;
+          color: var(--hydro-ink);
+          opacity: 0;
+          transform: translateY(4px) scale(0.985);
+          transition: opacity 0.14s ease, transform 0.14s ease;
+        }
+        :root[data-hydro-theme="dark"] .hydro-hm-tip {
+          background: rgb(20 22 26 / 94%);
+          border-color: rgb(255 255 255 / 13%);
+          box-shadow:
+            inset 0 1px 0 rgb(255 255 255 / 8%),
+            0 18px 44px rgb(0 0 0 / 56%);
+        }
+        .hydro-hm-tip.is-show {
+          opacity: 1;
+          transform: translateY(0) scale(1);
+        }
+        .hydro-hm-tip__date {
+          font-family: var(--hydro-font-mono);
+          font-weight: 600;
+          color: var(--hydro-solid);
+          display: flex;
+          align-items: center;
+          justify-content: space-between;
+          gap: 0.75rem;
+        }
+        .hydro-hm-tip__badge {
+          font-family: var(--hydro-font-mono);
+          font-size: 0.7rem;
+          font-weight: 600;
+          color: #0e7c74;
+          background: rgb(18 157 148 / 12%);
+          border-radius: 999px;
+          padding: 0.1rem 0.48rem;
+        }
+        :root[data-hydro-theme="dark"] .hydro-hm-tip__badge {
+          color: #84f2e8;
+          background: rgb(78 205 196 / 16%);
+        }
+        .hydro-hm-tip__badge--muted {
+          color: var(--hydro-muted);
+          background: rgb(var(--hydro-ink-rgb) / 6%);
+        }
+        .hydro-hm-tip__list {
+          margin: 0.55rem 0 0;
+          padding: 0.55rem 0 0;
+          border-top: 1px solid var(--hydro-line-soft);
+          list-style: none;
+          display: grid;
+          gap: 0.45rem;
+        }
+        .hydro-hm-tip__list li {
+          display: grid;
+          grid-template-columns: 4.1rem minmax(0, 1fr) auto;
+          align-items: center;
+          gap: 0.52rem;
+        }
+        .hydro-hm-tip__thumb {
+          width: 4.1rem;
+          aspect-ratio: 460 / 215;
+          border-radius: 0.34rem;
+          object-fit: cover;
+          display: block;
+          border: 1px solid rgb(var(--hydro-ink-rgb) / 9%);
+          background: rgb(var(--hydro-ink-rgb) / 6%);
+        }
+        .hydro-hm-tip__meta {
+          min-width: 0;
+          display: flex;
+          flex-direction: column;
+          gap: 0.22rem;
+        }
+        .hydro-hm-tip__meta strong {
+          color: var(--hydro-solid);
+          font-weight: 560;
+          font-size: 0.75rem;
+          overflow: hidden;
+          text-overflow: ellipsis;
+          white-space: nowrap;
+        }
+        .hydro-hm-tip__bar {
+          height: 3px;
+          border-radius: 999px;
+          background: rgb(var(--hydro-ink-rgb) / 8%);
+          overflow: hidden;
+        }
+        :root[data-hydro-theme="dark"] .hydro-hm-tip__bar {
+          background: rgb(255 255 255 / 10%);
+        }
+        .hydro-hm-tip__bar i {
+          display: block;
+          height: 100%;
+          border-radius: inherit;
+          background: linear-gradient(90deg, #52c6bc, #0e7c74);
+        }
+        :root[data-hydro-theme="dark"] .hydro-hm-tip__bar i {
+          background: linear-gradient(90deg, #4ecdc4, #84f2e8);
+        }
+        .hydro-hm-tip__dur {
+          font-family: var(--hydro-font-mono);
+          font-size: 0.7rem;
+          color: var(--hydro-muted);
+          white-space: nowrap;
+        }
+
+        /* 错误提示栏 */
+        .hydro-steam-banner {
+          margin-top: 1rem;
+          padding: 0.78rem 1rem;
+          border-radius: 0.85rem;
+          border: 1px solid rgb(var(--hydro-coral-rgb) / 30%);
+          background: rgb(var(--hydro-coral-rgb) / 7%);
+          display: flex;
+          align-items: center;
+          justify-content: space-between;
+          gap: 1rem;
+          font-size: 0.84rem;
+        }
+        .hydro-steam-banner[hidden] {
+          display: none;
+        }
+
+        /* 分区标题（对齐首页 .hydro-section-heading） */
+        .hydro-steam-block {
+          margin-top: clamp(2rem, 4vw, 3rem);
+        }
+        .hydro-steam-block__head {
+          display: flex;
+          align-items: flex-end;
+          justify-content: space-between;
+          gap: 1rem;
+          flex-wrap: wrap;
+          margin-bottom: 1.15rem;
+          padding-bottom: 0.75rem;
+          border-bottom: 1px solid var(--hydro-line-soft);
+        }
+        .hydro-steam-block__title-wrap {
+          display: flex;
+          align-items: baseline;
+          gap: 0.7rem;
+          flex-wrap: wrap;
+        }
+        .hydro-steam-block__title {
+          margin: 0;
+          font-size: clamp(1.3rem, 2.2vw, 1.7rem);
+          font-weight: 700;
+          letter-spacing: -0.025em;
+          line-height: 1.15;
+        }
+        .hydro-steam-block__sub {
+          font-size: 0.74rem;
+          font-weight: 700;
+          letter-spacing: 0.1em;
+          text-transform: uppercase;
+          color: rgb(var(--hydro-ink-rgb) / 44%);
+        }
+
+        /* 游戏库搜索/排序/筛选工具条 */
+        .hydro-steam-toolbar {
+          display: flex;
+          align-items: center;
+          gap: 0.55rem;
+          flex-wrap: wrap;
+        }
+        .hydro-steam-search {
+          position: relative;
+          display: inline-flex;
+          align-items: center;
+        }
+        .hydro-steam-search svg {
+          position: absolute;
+          left: 0.72rem;
+          width: 0.88rem;
+          height: 0.88rem;
+          fill: none;
+          stroke: rgb(var(--hydro-ink-rgb) / 44%);
+          stroke-width: 2;
+          pointer-events: none;
+        }
+        .hydro-steam-search input {
+          width: clamp(11rem, 18vw, 15.5rem);
+          height: 2.15rem;
+          border-radius: 999px;
+          border: 1px solid var(--hydro-form-border, var(--hydro-line));
+          background: var(--hydro-form-bg, var(--steam-layer));
+          color: var(--hydro-solid);
+          padding: 0 1.8rem 0 2.05rem;
+          font-size: 0.8rem;
+          outline: none;
+          transition:
+            border-color 0.2s,
+            box-shadow 0.2s,
+            background-color 0.2s;
+        }
+        .hydro-steam-search input:focus {
+          border-color: var(--hydro-focus-border);
+          box-shadow: var(--hydro-focus-shadow);
+          background: var(--hydro-form-bg-focus, var(--steam-layer));
+        }
+        .hydro-steam-search__clear {
+          position: absolute;
+          right: 0.45rem;
+          width: 1.35rem;
+          height: 1.35rem;
+          border: 0;
+          border-radius: 50%;
+          background: rgb(var(--hydro-ink-rgb) / 9%);
+          color: var(--hydro-solid);
+          font-size: 0.75rem;
+          line-height: 1;
+          cursor: pointer;
+          display: grid;
+          place-items: center;
+        }
+        .hydro-steam-search__clear[hidden] {
+          display: none;
+        }
+
+        .hydro-steam-pills {
+          display: inline-flex;
+          align-items: center;
+          gap: 0.35rem;
+          flex-wrap: wrap;
+        }
+        .hydro-steam-pill {
+          height: 2.15rem;
+          padding: 0 0.78rem;
+          border-radius: 999px;
+          border: 1px solid var(--hydro-line);
+          background: var(--steam-layer);
+          color: var(--hydro-muted);
+          font-size: 0.76rem;
+          font-weight: 600;
+          cursor: pointer;
+          transition:
+            border-color 0.22s var(--hydro-content-ease),
+            background-color 0.22s var(--hydro-content-ease),
+            color 0.22s var(--hydro-content-ease),
+            transform 0.22s var(--hydro-content-ease);
+        }
+        .hydro-steam-pill:hover {
+          color: var(--hydro-solid);
+          border-color: var(--hydro-line-strong);
+          transform: translateY(-1px);
+        }
+        .hydro-steam-pill.is-active {
+          border-color: var(--hydro-highlight-line);
+          background: var(--hydro-highlight-soft);
+          color: var(--hydro-solid);
+        }
+
+        /* 首页同源「双盒分离」游戏卡片（完全呼应 .hydro-home .hydro-card） */
+        .hydro-steam-recent-grid {
+          display: grid;
+          grid-template-columns: repeat(4, minmax(0, 1fr));
+          gap: 0.85rem;
+        }
+        .hydro-steam-lib-grid {
+          display: grid;
+          grid-template-columns: repeat(4, minmax(0, 1fr));
+          gap: 0.85rem;
+        }
+        .hydro-steam-card {
+          --hydro-glass-pointer-x: 50%;
+          --hydro-glass-pointer-y: 50%;
+          display: flex;
+          flex-direction: column;
+          padding: 0.5rem;
+          border-radius: 1rem;
+          border: 1px solid var(--hydro-line);
+          background:
+            radial-gradient(
+              circle 12rem at var(--hydro-glass-pointer-x) var(--hydro-glass-pointer-y),
+              rgb(var(--hydro-coral-rgb) / var(--hydro-glass-spotlight-alpha, 9%)),
+              transparent 60%
+            ),
+            var(--steam-layer);
+          text-decoration: none;
+          color: inherit;
+          min-width: 0;
+          transition:
+            border-color 0.28s var(--hydro-content-ease),
+            transform 0.32s var(--hydro-content-ease),
+            box-shadow 0.32s var(--hydro-content-ease);
+        }
+        :root:not([data-hydro-theme="dark"]) .hydro-steam-card {
+          box-shadow:
+            inset 0 1px 0 #ffffffc2,
+            0 0 0 1px rgb(var(--hydro-teal-rgb) / 3%),
+            0 14px 40px rgb(var(--hydro-shadow-rgb) / 4.5%);
+        }
+        :root[data-hydro-theme="dark"] .hydro-steam-card {
+          border-color: rgb(255 255 255 / 11%);
+          box-shadow:
+            inset 0 1px 0 rgb(255 255 255 / 7%),
+            0 14px 36px rgb(0 0 0 / 32%);
+        }
+        .hydro-steam-card:hover {
+          transform: translateY(-3px);
+          border-color: var(--hydro-highlight-line);
+        }
+
+        .hydro-steam-card__media {
+          position: relative;
+          aspect-ratio: 460 / 215;
+          border-radius: 0.7rem;
+          border: 1px solid var(--hydro-line-soft);
+          overflow: hidden;
+          margin-bottom: 0.52rem;
+          background: rgb(var(--hydro-ink-rgb) / 6%);
+        }
+        .hydro-steam-card__media img {
+          width: 100%;
+          height: 100%;
+          object-fit: cover;
+          display: block;
+          transition:
+            transform 0.65s var(--hydro-content-ease),
+            opacity 0.4s;
+        }
+        :root[data-hydro-theme="dark"] .hydro-steam-card__media img {
+          opacity: 0.92;
+        }
+        .hydro-steam-card:hover .hydro-steam-card__media img {
+          transform: scale(1.045);
+          opacity: 1;
+        }
+        .hydro-steam-card__shade {
+          position: absolute;
+          inset: 0;
+          background:
+            linear-gradient(#00000055 0%, #0000 42%),
+            linear-gradient(#0000 40%, #0000007a 100%);
+          pointer-events: none;
+        }
+        .hydro-steam-card__badge {
+          position: absolute;
+          top: 0.55rem;
+          left: 0.55rem;
+          z-index: 2;
+          background: var(--hydro-image-chip-bg, rgb(0 0 0 / 42%));
+          color: var(--hydro-image-chip-text, #fff);
+          backdrop-filter: blur(8px);
+          -webkit-backdrop-filter: blur(8px);
+          border-radius: 999px;
+          padding: 0.2rem 0.56rem;
+          font-size: 0.68rem;
+          font-weight: 700;
+          letter-spacing: 0.04em;
+          line-height: 1.2;
+        }
+        .hydro-steam-card__badge--hot {
+          background: rgb(var(--hydro-coral-rgb) / 86%);
+          color: #fff;
+        }
+        .hydro-steam-card__arrow {
+          position: absolute;
+          top: 0.55rem;
+          right: 0.55rem;
+          z-index: 2;
+          width: 1.75rem;
+          height: 1.75rem;
+          border-radius: 50%;
+          background: var(--hydro-image-chip-bg, rgb(0 0 0 / 38%));
+          color: #fff;
+          display: grid;
+          place-items: center;
+          opacity: 0;
+          transform: translateY(0.25rem) scale(0.92);
+          transition:
+            opacity 0.28s var(--hydro-content-ease),
+            transform 0.28s var(--hydro-content-ease),
+            background-color 0.25s;
+        }
+        .hydro-steam-card__arrow svg {
+          width: 0.9rem;
+          height: 0.9rem;
+          fill: none;
+          stroke: currentColor;
+          stroke-width: 2;
+          stroke-linecap: round;
+          stroke-linejoin: round;
+        }
+        .hydro-steam-card:hover .hydro-steam-card__arrow {
+          opacity: 1;
+          transform: translateY(0) scale(1);
+          background: var(--hydro-coral);
+        }
+
+        /* 下半独立描边信息盒（首页招牌设计） */
+        .hydro-steam-card__body {
+          border: 1px solid var(--hydro-line-soft);
+          border-radius: 0.66rem;
+          padding: 0.6rem 0.7rem 0.66rem;
+          display: flex;
+          flex-direction: column;
+          gap: 0.4rem;
+          flex: 1;
+          min-width: 0;
+        }
+        .hydro-steam-card__title {
+          margin: 0;
+          font-size: 0.88rem;
+          font-weight: 700;
+          line-height: 1.3;
+          color: var(--hydro-solid);
+          white-space: nowrap;
+          overflow: hidden;
+          text-overflow: ellipsis;
+        }
+        .hydro-steam-card__meta {
+          display: flex;
+          align-items: center;
+          justify-content: space-between;
+          gap: 0.5rem;
+          font-size: 0.74rem;
+          color: var(--hydro-muted);
+        }
+        .hydro-steam-card__time {
+          font-family: var(--hydro-font-mono);
+          font-weight: 700;
+          color: var(--hydro-ink);
+          font-size: 0.74rem;
+        }
+        .hydro-steam-card__bar {
+          height: 0.22rem;
+          border-radius: 999px;
+          background: rgb(var(--hydro-ink-rgb) / 7%);
+          overflow: hidden;
+          margin-top: auto;
+        }
+        .hydro-steam-card__bar i {
+          display: block;
+          height: 100%;
+          border-radius: inherit;
+          background: linear-gradient(90deg, var(--hydro-coral), var(--hydro-teal));
+        }
+
+        /* 分页栏 */
+        .hydro-steam-pager {
+          margin-top: 1.65rem;
+          display: flex;
+          align-items: center;
+          justify-content: center;
+          gap: 0.75rem;
+          flex-wrap: wrap;
+        }
+        .hydro-steam-pager[hidden] {
+          display: none;
+        }
+        .hydro-steam-pager__info {
+          font-size: 0.78rem;
+          color: var(--hydro-muted);
+          font-family: var(--hydro-font-mono);
+          padding: 0 0.45rem;
+        }
+
+        /* 骨架屏 */
+        .hydro-steam-skeleton {
+          border-radius: 0.75rem;
+          background: linear-gradient(
+            90deg,
+            rgb(var(--hydro-ink-rgb) / 5%) 25%,
+            rgb(var(--hydro-ink-rgb) / 10%) 50%,
+            rgb(var(--hydro-ink-rgb) / 5%) 75%
+          );
+          background-size: 200% 100%;
+          animation: hydro-steam-shimmer 1.4s ease-in-out infinite;
+        }
+        @keyframes hydro-steam-shimmer {
+          0% {
+            background-position: 200% 0;
+          }
+          100% {
+            background-position: -200% 0;
+          }
+        }
+        .hydro-steam-empty-box {
+          grid-column: 1 / -1;
+          padding: 2.2rem 1.2rem;
+          text-align: center;
+          border: 1px dashed var(--hydro-line);
+          border-radius: 0.95rem;
+          color: var(--hydro-muted);
+          font-size: 0.88rem;
+        }
+
+        /* ===== GameHub 跨平台非 Steam 战绩档案与热力图来源切换 ===== */
+        .hydro-hm-controls {
+          display: inline-flex;
+          align-items: center;
+          gap: 0.55rem;
+          flex-wrap: wrap;
+        }
+        .hydro-hm-source-pills {
+          display: inline-flex;
+          align-items: center;
+          gap: 0.28rem;
+          padding: 0.16rem;
+          border-radius: 999px;
+          border: 1px solid var(--hydro-line-soft);
+          background: var(--steam-layer-soft);
+        }
+        .hydro-hm-source-pills[hidden] {
+          display: none;
+        }
+        .hydro-hm-source-pills .hydro-steam-pill {
+          height: 1.62rem;
+          padding: 0 0.58rem;
+          font-size: 0.69rem;
+          border-color: transparent;
+          background: transparent;
+        }
+        .hydro-hm-source-pills .hydro-steam-pill.is-active {
+          border-color: rgb(var(--hydro-teal-rgb) / 34%);
+          background: rgb(var(--hydro-teal-rgb) / 13%);
+          color: var(--hydro-solid);
+        }
+        .hydro-hm-plat-tag {
+          display: inline-flex;
+          align-items: center;
+          font-family: var(--hydro-font-mono);
+          font-size: 0.62rem;
+          font-weight: 600;
+          letter-spacing: 0.03em;
+          padding: 0.06rem 0.36rem;
+          border-radius: 999px;
+          border: 1px solid rgb(var(--hydro-teal-rgb) / 30%);
+          background: rgb(var(--hydro-teal-rgb) / 11%);
+          color: #0e7c74;
+          margin-left: 0.32rem;
+          vertical-align: middle;
+        }
+        :root[data-hydro-theme="dark"] .hydro-hm-plat-tag {
+          color: #84f2e8;
+          background: rgb(78 205 196 / 16%);
+          border-color: rgb(78 205 196 / 34%);
+        }
+        .hydro-hm-hero-card__plat {
+          position: absolute;
+          top: 0.52rem;
+          left: 0.52rem;
+          z-index: 2;
+          font-family: var(--hydro-font-mono);
+          font-size: 0.64rem;
+          font-weight: 600;
+          color: #e6fffb;
+          background: rgb(14 18 22 / 64%);
+          border: 1px solid rgb(255 255 255 / 20%);
+          backdrop-filter: blur(8px);
+          border-radius: 999px;
+          padding: 0.14rem 0.5rem;
+        }
+
+        .hydro-gh-section {
+          margin-top: clamp(1.6rem, 3vw, 2.3rem);
+        }
+        .hydro-gh-section[hidden] {
+          display: none;
+        }
+        .hydro-gh-grid {
+          display: grid;
+          grid-template-columns: repeat(3, minmax(0, 1fr));
+          gap: 0.95rem;
+        }
+        .hydro-gh-card {
+          display: flex;
+          flex-direction: column;
+          border-radius: 1.08rem;
+          overflow: hidden;
+          min-width: 0;
+          transition:
+            border-color 0.26s var(--hydro-content-ease),
+            transform 0.28s var(--hydro-content-ease),
+            box-shadow 0.28s var(--hydro-content-ease);
+        }
+        .hydro-gh-card:hover {
+          transform: translateY(-2px);
+          border-color: rgb(var(--hydro-teal-rgb) / 36%);
+        }
+        .hydro-gh-card[hidden] {
+          display: none;
+        }
+        .hydro-gh-card__banner {
+          position: relative;
+          aspect-ratio: 460 / 172;
+          overflow: hidden;
+          background: #12171b;
+          border-bottom: 1px solid var(--hydro-line-soft);
+        }
+        .hydro-gh-card__banner img.hydro-gh-card__cover {
+          width: 100%;
+          height: 100%;
+          object-fit: cover;
+          display: block;
+          transition: transform 0.65s var(--hydro-content-ease);
+        }
+        .hydro-gh-card:hover .hydro-gh-card__banner img.hydro-gh-card__cover {
+          transform: scale(1.045);
+        }
+        .hydro-gh-card__scrim {
+          position: absolute;
+          inset: 0;
+          background: linear-gradient(
+            180deg,
+            rgb(10 14 18 / 38%) 0%,
+            rgb(10 14 18 / 12%) 38%,
+            rgb(10 14 18 / 88%) 100%
+          );
+          pointer-events: none;
+        }
+        .hydro-gh-card__topbadges {
+          position: absolute;
+          top: 0.62rem;
+          left: 0.68rem;
+          right: 0.68rem;
+          display: flex;
+          align-items: center;
+          justify-content: space-between;
+          gap: 0.45rem;
+          z-index: 2;
+        }
+        .hydro-gh-pill {
+          display: inline-flex;
+          align-items: center;
+          gap: 0.3rem;
+          padding: 0.16rem 0.56rem;
+          border-radius: 999px;
+          font-family: var(--hydro-font-mono);
+          font-size: 0.66rem;
+          font-weight: 600;
+          color: #f1f5f9;
+          background: rgb(14 18 22 / 64%);
+          border: 1px solid rgb(255 255 255 / 18%);
+          backdrop-filter: blur(8px);
+          -webkit-backdrop-filter: blur(8px);
+          white-space: nowrap;
+        }
+        .hydro-gh-pill--live {
+          color: #b2fff6;
+          border-color: rgb(78 205 196 / 44%);
+          background: rgb(12 58 55 / 72%);
+        }
+        .hydro-gh-pill--live::before {
+          content: "";
+          width: 0.36rem;
+          height: 0.36rem;
+          border-radius: 50%;
+          background: #5eead4;
+          box-shadow: 0 0 8px #5eead4;
+        }
+        .hydro-gh-card__ident {
+          position: absolute;
+          left: 0.78rem;
+          right: 0.78rem;
+          bottom: 0.65rem;
+          z-index: 2;
+          display: flex;
+          align-items: flex-end;
+          justify-content: space-between;
+          gap: 0.6rem;
+        }
+        .hydro-gh-card__who {
+          display: flex;
+          align-items: center;
+          gap: 0.55rem;
+          min-width: 0;
+        }
+        .hydro-gh-card__avatar {
+          width: 2.25rem;
+          height: 2.25rem;
+          border-radius: 0.62rem;
+          object-fit: cover;
+          border: 1.5px solid rgb(255 255 255 / 32%);
+          background: rgb(15 20 24 / 80%);
+          flex-shrink: 0;
+        }
+        .hydro-gh-card__titlewrap {
+          min-width: 0;
+        }
+        .hydro-gh-card__title {
+          margin: 0;
+          font-size: 0.98rem;
+          font-weight: 640;
+          color: #f8fafc;
+          text-shadow: 0 1px 6px rgb(0 0 0 / 50%);
+          white-space: nowrap;
+          overflow: hidden;
+          text-overflow: ellipsis;
+          line-height: 1.2;
+        }
+        .hydro-gh-card__player {
+          margin-top: 0.14rem;
+          font-size: 0.72rem;
+          color: rgb(226 232 240 / 84%);
+          white-space: nowrap;
+          overflow: hidden;
+          text-overflow: ellipsis;
+        }
+        .hydro-gh-card__rank {
+          font-family: var(--hydro-font-mono);
+          font-size: 0.71rem;
+          font-weight: 650;
+          color: #f8fafc;
+          background: linear-gradient(135deg, rgb(14 124 116 / 88%), rgb(28 96 108 / 86%));
+          border: 1px solid rgb(132 242 232 / 36%);
+          border-radius: 0.55rem;
+          padding: 0.22rem 0.54rem;
+          white-space: nowrap;
+          flex-shrink: 0;
+          box-shadow: 0 4px 12px rgb(0 0 0 / 28%);
+        }
+        .hydro-gh-card__rank--amber {
+          background: linear-gradient(135deg, rgb(146 92 22 / 90%), rgb(104 62 18 / 88%));
+          border-color: rgb(251 191 36 / 40%);
+          color: #fef3c7;
+        }
+
+        .hydro-gh-card__body {
+          padding: 0.85rem 0.95rem 0.82rem;
+          display: flex;
+          flex-direction: column;
+          gap: 0.72rem;
+          flex: 1;
+        }
+        .hydro-gh-stats {
+          display: grid;
+          grid-template-columns: repeat(2, minmax(0, 1fr));
+          gap: 0.5rem;
+        }
+        .hydro-gh-stat {
+          padding: 0.5rem 0.62rem;
+          border-radius: 0.66rem;
+          border: 1px solid var(--hydro-line-soft);
+          background: var(--steam-layer-soft);
+          display: flex;
+          flex-direction: column;
+          gap: 0.16rem;
+          min-width: 0;
+        }
+        .hydro-gh-stat span {
+          font-size: 0.68rem;
+          color: var(--hydro-muted);
+          white-space: nowrap;
+        }
+        .hydro-gh-stat strong {
+          font-family: var(--hydro-font-mono);
+          font-size: 0.86rem;
+          font-weight: 650;
+          color: var(--hydro-solid);
+          white-space: nowrap;
+          overflow: hidden;
+          text-overflow: ellipsis;
+        }
+
+        /* 英雄联盟本命英雄 & 近期胜负条 */
+        .hydro-gh-champs {
+          display: flex;
+          align-items: center;
+          gap: 0.42rem;
+          flex-wrap: wrap;
+        }
+        .hydro-gh-champ {
+          display: inline-flex;
+          align-items: center;
+          gap: 0.34rem;
+          padding: 0.2rem 0.52rem 0.2rem 0.24rem;
+          border-radius: 999px;
+          border: 1px solid var(--hydro-line-soft);
+          background: var(--steam-layer-soft);
+          font-size: 0.7rem;
+          color: var(--hydro-ink);
+        }
+        .hydro-gh-champ img {
+          width: 1.32rem;
+          height: 1.32rem;
+          border-radius: 50%;
+          object-fit: cover;
+          display: block;
+        }
+        .hydro-gh-champ em {
+          font-style: normal;
+          font-family: var(--hydro-font-mono);
+          font-size: 0.64rem;
+          color: var(--hydro-muted);
+        }
+        .hydro-gh-strip {
+          display: flex;
+          align-items: center;
+          gap: 0.28rem;
+          flex-wrap: wrap;
+        }
+        .hydro-gh-match-dot {
+          display: inline-flex;
+          align-items: center;
+          gap: 0.22rem;
+          padding: 0.14rem 0.42rem;
+          border-radius: 0.44rem;
+          font-family: var(--hydro-font-mono);
+          font-size: 0.66rem;
+          font-weight: 600;
+          border: 1px solid transparent;
+        }
+        .hydro-gh-match-dot.is-win {
+          color: #0e7c74;
+          background: rgb(46 178 166 / 13%);
+          border-color: rgb(46 178 166 / 28%);
+        }
+        :root[data-hydro-theme="dark"] .hydro-gh-match-dot.is-win {
+          color: #7eece2;
+          background: rgb(78 205 196 / 16%);
+          border-color: rgb(78 205 196 / 30%);
+        }
+        .hydro-gh-match-dot.is-loss {
+          color: #c84b4b;
+          background: rgb(255 107 107 / 11%);
+          border-color: rgb(255 107 107 / 24%);
+        }
+        :root[data-hydro-theme="dark"] .hydro-gh-match-dot.is-loss {
+          color: #ff9a9a;
+          background: rgb(255 107 107 / 15%);
+          border-color: rgb(255 107 107 / 28%);
+        }
+
+        /* 雀魂顺位占比条 */
+        .hydro-gh-dist {
+          display: flex;
+          flex-direction: column;
+          gap: 0.32rem;
+        }
+        .hydro-gh-dist__bar {
+          display: flex;
+          height: 6px;
+          border-radius: 999px;
+          overflow: hidden;
+          background: rgb(var(--hydro-ink-rgb) / 8%);
+          gap: 1.5px;
+        }
+        .hydro-gh-dist__bar i:nth-child(1) { background: #0e7c74; }
+        .hydro-gh-dist__bar i:nth-child(2) { background: #52c6bc; }
+        .hydro-gh-dist__bar i:nth-child(3) { background: #94a3b8; }
+        .hydro-gh-dist__bar i:nth-child(4) { background: #ef7373; }
+        .hydro-gh-dist__legend {
+          display: flex;
+          justify-content: space-between;
+          font-family: var(--hydro-font-mono);
+          font-size: 0.66rem;
+          color: var(--hydro-muted);
+        }
+
+        .hydro-gh-hint {
+          margin-top: auto;
+          padding: 0.56rem 0.68rem;
+          border-radius: 0.66rem;
+          border: 1px dashed var(--hydro-line);
+          background: var(--steam-layer-soft);
+          font-size: 0.73rem;
+          line-height: 1.55;
+          color: var(--hydro-muted);
+        }
+        .hydro-gh-card__foot {
+          margin-top: auto;
+          padding-top: 0.55rem;
+          border-top: 1px solid var(--hydro-line-soft);
+          display: flex;
+          align-items: center;
+          justify-content: space-between;
+          gap: 0.5rem;
+          font-size: 0.69rem;
+          color: var(--hydro-muted);
+        }
+        .hydro-gh-card__foot code {
+          font-family: var(--hydro-font-mono);
+          font-size: 0.66rem;
+          padding: 0.08rem 0.4rem;
+          border-radius: 0.35rem;
+          background: rgb(var(--hydro-ink-rgb) / 6%);
+          color: var(--hydro-ink);
+        }
+
+        /* 自定义扩展游戏紧凑行 */
+        .hydro-gh-custom-grid {
+          margin-top: 0.9rem;
+          display: grid;
+          grid-template-columns: repeat(4, minmax(0, 1fr));
+          gap: 0.85rem;
+        }
+        .hydro-gh-custom-grid[hidden] {
+          display: none;
+        }
+
+        @media (max-width: 1120px) {
+          .hydro-gh-grid {
+            grid-template-columns: repeat(2, minmax(0, 1fr));
+          }
+          .hydro-gh-custom-grid {
+            grid-template-columns: repeat(3, minmax(0, 1fr));
+          }
+          .hydro-steam-lib-grid,
+          .hydro-steam-recent-grid {
+            grid-template-columns: repeat(3, minmax(0, 1fr));
+          }
+        }
+        @media (max-width: 1024px) {
+          .hydro-steam-stage {
+            grid-template-columns: 1fr;
+          }
+        }
+        @media (max-width: 820px) {
+          .hydro-gh-grid {
+            grid-template-columns: 1fr;
+          }
+          .hydro-gh-custom-grid,
+          .hydro-steam-lib-grid,
+          .hydro-steam-recent-grid {
+            grid-template-columns: repeat(2, minmax(0, 1fr));
+          }
+        }
+        @media (max-width: 560px) {
+          .hydro-steam-v2 {
+            padding-top: calc(4.75rem + env(safe-area-inset-top));
+          }
+          .hydro-steam-lib-grid,
+          .hydro-steam-recent-grid {
+            grid-template-columns: 1fr;
+          }
+          .hydro-steam-search input {
+            width: 100%;
+          }
+          .hydro-steam-search {
+            width: 100%;
+          }
+          .hydro-steam-toolbar {
+            width: 100%;
+          }
+        }
+      </style>
+
+      <section
+        class="hydro-steam-v2"
+        th:with="hasSteamPlugin=${pluginFinder.available('steam') or pluginFinder.available('halo-plugin-steam') or pluginFinder.available('PluginSteam')}"
+        th:attr="
+          data-hydro-steam-v2=${hasSteamPlugin ? 'true' : null},
+          data-recent-limit=${theme.config.plugins?.steam?.recent_limit ?: 8},
+          data-page-size=${theme.config.plugins?.steam?.game_page_size ?: 20},
+          data-enable-game-link=${theme.config.plugins?.steam == null or theme.config.plugins.steam.enable_game_link != false},
+          data-empty-text=${theme.config.plugins?.steam?.empty_text ?: '暂无 Steam 游戏数据'},
+          data-error-text=${theme.config.plugins?.steam?.error_text ?: 'Steam 数据暂时不可用'},
+          data-cache-ttl-minutes=${theme.config.plugins?.steam?.cache_ttl_minutes ?: 3},
+          data-heatmap-default-days=${theme.config.plugins?.steam?.heatmap_default_days ?: 180}
+        "
+      >
+        <div class="hydro-container">
+          <div class="hydro-plugin-notice" th:if="${not hasSteamPlugin}">
+            <strong th:text="${theme.config.plugins?.steam?.install_title ?: '需要安装 Steam 插件'}">需要安装 Steam 插件</strong>
+            <span class="hydro-plugin-notice__body" th:text="${theme.config.plugins?.steam?.install_text ?: '需要安装并启用 Steam 插件以展示游戏数据。'}">需要安装并启用 Steam 插件以展示游戏数据。</span>
+          </div>
+
+          <th:block th:if="${hasSteamPlugin}">
+            <!-- 1. 首屏双栏舞台：左海报卡 + 右概览/近期焦点卡 -->
+            <div class="hydro-steam-stage">
+              <article class="hydro-steam-surface hydro-steam-poster" data-steam-spotlight-card>
+                <div class="hydro-steam-poster__top">
+                  <span class="hydro-steam-eyebrow">
+                    <span th:text="${theme.config.plugins?.steam?.eyebrow ?: 'Steam'}">Steam</span>
+                    <span>/ Library</span>
+                  </span>
+                  <span class="hydro-steam-status-pill" data-s2-status-pill data-state="offline">
+                    <span class="hydro-steam-status-dot" aria-hidden="true"></span>
+                    <span data-s2-status>同步状态中…</span>
+                  </span>
+                </div>
+
+                <div class="hydro-steam-identity">
+                  <div class="hydro-steam-avatar" data-s2-avatar>
+                    <span>ST</span>
+                  </div>
+                  <div class="hydro-steam-identity__copy">
+                    <div class="hydro-steam-identity__title-row">
+                      <h1 data-s2-name th:text="${theme.config.plugins?.steam?.title ?: 'Steam 游戏库'}">Steam 游戏库</h1>
+                      <span class="hydro-steam-level-chip" data-s2-level>Lv. --</span>
+                    </div>
+                    <p
+                      class="hydro-steam-identity__desc"
+                      th:text="${theme.config.plugins?.steam?.description ?: '用一张轻盈的游戏清单，记录最近的游玩状态与收藏。'}"
+                    >
+                      用一张轻盈的游戏清单，记录最近的游玩状态与收藏。
+                    </p>
+                  </div>
+                </div>
+
+                <div class="hydro-steam-xp">
+                  <div class="hydro-steam-xp__row">
+                    <span>经验值 <strong data-s2-xp>-- XP</strong></span>
+                    <span data-s2-xp-next>距离升级 -- XP</span>
+                  </div>
+                  <div class="hydro-steam-xp__track" aria-hidden="true">
+                    <div class="hydro-steam-xp__fill" data-s2-xp-bar></div>
+                  </div>
+                </div>
+
+                <div class="hydro-steam-actions">
+                  <a
+                    class="hydro-steam-action hydro-steam-action--primary"
+                    data-s2-profile-link
+                    href="https://steamcommunity.com/"
+                    target="_blank"
+                    rel="noreferrer noopener"
+                    aria-disabled="true"
+                  >
+                    <span aria-hidden="true">→</span>
+                    <strong>访问 Steam 主页</strong>
+                  </a>
+                  <a class="hydro-steam-action hydro-steam-action--secondary" href="#gamehub-profiles">
+                    <span aria-hidden="true">◈</span>
+                    <strong>非 Steam 战绩</strong>
+                  </a>
+                  <a class="hydro-steam-action hydro-steam-action--secondary" href="#steam-library">
+                    <span aria-hidden="true">↓</span>
+                    <strong>浏览全部游戏</strong>
+                  </a>
+                </div>
+              </article>
+
+              <aside class="hydro-steam-surface hydro-steam-overview" data-steam-spotlight-card aria-label="Steam 游玩概览">
+                <div class="hydro-steam-overview__head">
+                  <span aria-hidden="true">◈</span>
+                  <h2>游玩概览</h2>
+                  <button type="button" class="hydro-steam-refresh" data-s2-refresh title="刷新 Steam 数据">
+                    <svg viewBox="0 0 24 24" aria-hidden="true">
+                      <path d="M20 12a8 8 0 1 1-2.34-5.66M20 4v8h-8"></path>
+                    </svg>
+                    <span>刷新</span>
+                  </button>
+                </div>
+
+                <div class="hydro-steam-overview__body">
+                  <dl class="hydro-steam-metrics">
+                    <div>
+                      <dt>入库游戏</dt>
+                      <dd data-s2-stat="games">--</dd>
+                    </div>
+                    <div>
+                      <dt>累计游玩</dt>
+                      <dd data-s2-stat="total">--</dd>
+                    </div>
+                    <div>
+                      <dt>近两周</dt>
+                      <dd data-s2-stat="recent">--</dd>
+                    </div>
+                    <div>
+                      <dt>徽章收藏</dt>
+                      <dd data-s2-stat="badges">--</dd>
+                    </div>
+                  </dl>
+
+                  <div>
+                    <p class="hydro-steam-spotlight__label">近期常玩 · TOP 3</p>
+                    <ul class="hydro-steam-spotlight" data-s2-top-recent>
+                      <li>
+                        <a href="#steam-recent">
+                          <span class="hydro-steam-spotlight__idx">01</span>
+                          <span class="hydro-steam-spotlight__thumb hydro-steam-skeleton"></span>
+                          <span class="hydro-steam-spotlight__info">
+                            <strong>正在读取近期游玩…</strong>
+                            <span>请稍候</span>
+                          </span>
+                          <span aria-hidden="true"></span>
+                        </a>
+                      </li>
+                    </ul>
+                  </div>
+                </div>
+              </aside>
+            </div>
+
+            <div class="hydro-steam-banner" data-s2-error hidden>
+              <span data-s2-error-msg>部分 Steam 数据加载失败，请稍后重试。</span>
+              <button type="button" class="hydro-steam-pill" data-s2-retry>重新加载</button>
+            </div>
+
+            <!-- 1.5 游玩活跃热力图（零依赖原生网格） -->
+            <th:block th:if="${theme.config.plugins?.steam == null or theme.config.plugins.steam.show_heatmap != false}">
+            <section class="hydro-steam-surface hydro-steam-heatmap" data-steam-spotlight-card aria-label="Steam 每日游玩热力图">
+              <div class="hydro-steam-heatmap__head">
+                <div class="hydro-steam-heatmap__title-group">
+                  <h2 class="hydro-steam-heatmap__title">
+                    <span aria-hidden="true">❖</span>
+                    游玩活跃热力图
+                  </h2>
+                  <div class="hydro-steam-heatmap__chips">
+                    <span class="hydro-steam-heatmap__chip">活跃 <strong data-s2-hm-days>--</strong> 天</span>
+                    <span class="hydro-steam-heatmap__chip">累计 <strong data-s2-hm-total>--</strong></span>
+                    <span class="hydro-steam-heatmap__chip">峰值 <strong data-s2-hm-peak>--</strong></span>
+                  </div>
+                </div>
+                <div class="hydro-hm-controls">
+                  <div class="hydro-hm-source-pills" data-s2-hm-source-wrap role="group" aria-label="热力图平台来源" hidden>
+                    <button type="button" class="hydro-steam-pill is-active" data-s2-hm-source="all">全部平台</button>
+                    <button type="button" class="hydro-steam-pill" data-s2-hm-source="steam">Steam</button>
+                    <button type="button" class="hydro-steam-pill" data-s2-hm-source="gamehub">非 Steam</button>
+                  </div>
+                  <div class="hydro-steam-heatmap__range" role="group" aria-label="热力图时间范围">
+                    <button type="button" class="hydro-steam-pill is-active" data-s2-hm-range="180">近 180 天</button>
+                    <button type="button" class="hydro-steam-pill" data-s2-hm-range="365">全年 365 天</button>
+                  </div>
+                </div>
+              </div>
+
+              <div class="hydro-hm-body" data-s2-hm-body data-days="180">
+                <div class="hydro-hm-grid-pane">
+                  <div class="hydro-steam-heatmap__scroll">
+                    <div class="hydro-steam-heatmap__canvas" data-s2-hm-canvas data-days="180">
+                      <div class="hydro-steam-heatmap__months" data-s2-hm-months></div>
+                      <div class="hydro-steam-heatmap__weekdays" aria-hidden="true">
+                        <span></span>
+                        <span>一</span>
+                        <span></span>
+                        <span>三</span>
+                        <span></span>
+                        <span>五</span>
+                        <span></span>
+                      </div>
+                      <div class="hydro-steam-heatmap__cells" data-s2-hm-cells>
+                        <div class="hydro-steam-skeleton" style="grid-row: 1 / -1; min-height: 7.5rem; width: 100%"></div>
+                      </div>
+                    </div>
+                  </div>
+                  <div class="hydro-hm-grid-foot">
+                    <span>悬停预览游戏封面 · 点击方块固定当日明细</span>
+                    <div class="hydro-steam-heatmap__legend" aria-label="活跃度图例">
+                      <span>少</span>
+                      <i data-lv="0"></i>
+                      <i data-lv="1"></i>
+                      <i data-lv="2"></i>
+                      <i data-lv="3"></i>
+                      <i data-lv="4"></i>
+                      <span>多</span>
+                    </div>
+                  </div>
+                </div>
+
+                <div class="hydro-hm-inspector" data-s2-hm-detail aria-live="polite">
+                  <div class="hydro-hm-inspector__empty">正在加载每日游玩记录…</div>
+                </div>
+              </div>
+            </section>
+            <div class="hydro-hm-tip" data-s2-hm-tip role="tooltip"></div>
+            </th:block>
+
+            <!-- 1.8 非 Steam 战绩档案（暗区突围端游 · 英雄联盟国服 · 雀魂麻将 · 扩展游戏） -->
+            <section id="gamehub-profiles" class="hydro-steam-block hydro-gh-section" data-gh-section hidden aria-label="非 Steam 游戏战绩档案">
+              <div class="hydro-steam-block__head">
+                <div class="hydro-steam-block__title-wrap">
+                  <h2 class="hydro-steam-block__title" data-gh-title>非 Steam 战绩档案</h2>
+                  <span class="hydro-steam-block__sub" data-gh-sub>CROSS-PLATFORM · LIVE SYNC</span>
+                </div>
+                <div class="hydro-steam-pills" data-gh-filter-bar role="group" aria-label="游戏筛选">
+                  <button type="button" class="hydro-steam-pill is-active" data-gh-filter="all">全部</button>
+                  <button type="button" class="hydro-steam-pill" data-gh-filter="arena">暗区突围</button>
+                  <button type="button" class="hydro-steam-pill" data-gh-filter="lol">英雄联盟</button>
+                  <button type="button" class="hydro-steam-pill" data-gh-filter="majsoul">雀魂麻将</button>
+                </div>
+              </div>
+
+              <div class="hydro-gh-grid" data-gh-featured-grid>
+                <div class="hydro-steam-skeleton" style="height: 20rem"></div>
+                <div class="hydro-steam-skeleton" style="height: 20rem"></div>
+                <div class="hydro-steam-skeleton" style="height: 20rem"></div>
+              </div>
+
+              <div class="hydro-gh-custom-grid" data-gh-custom-grid hidden></div>
+            </section>
+
+            <!-- 2. 最近游玩 -->
+            <section id="steam-recent" class="hydro-steam-block">
+              <div class="hydro-steam-block__head">
+                <div class="hydro-steam-block__title-wrap">
+                  <h2 class="hydro-steam-block__title" th:text="${theme.config.plugins?.steam?.recent_section_title ?: '最近游玩'}">最近游玩</h2>
+                  <span class="hydro-steam-block__sub" data-s2-recent-count>RECENT 2 WEEKS</span>
+                </div>
+              </div>
+              <div class="hydro-steam-recent-grid" data-s2-recent-grid>
+                <div class="hydro-steam-skeleton" style="height: 11rem"></div>
+                <div class="hydro-steam-skeleton" style="height: 11rem"></div>
+                <div class="hydro-steam-skeleton" style="height: 11rem"></div>
+                <div class="hydro-steam-skeleton" style="height: 11rem"></div>
+              </div>
+            </section>
+
+            <!-- 3. 全部游戏库 -->
+            <section id="steam-library" class="hydro-steam-block">
+              <div class="hydro-steam-block__head">
+                <div class="hydro-steam-block__title-wrap">
+                  <h2 class="hydro-steam-block__title" th:text="${theme.config.plugins?.steam?.library_section_title ?: '游戏库'}">游戏库</h2>
+                  <span class="hydro-steam-block__sub" data-s2-lib-count>LIBRARY</span>
+                </div>
+
+                <div class="hydro-steam-toolbar">
+                  <label class="hydro-steam-search" aria-label="搜索游戏">
+                    <svg viewBox="0 0 24 24" aria-hidden="true">
+                      <circle cx="11" cy="11" r="7"></circle>
+                      <path d="m20 20-3.5-3.5"></path>
+                    </svg>
+                    <input type="search" placeholder="搜索游戏名称…" autocomplete="off" data-s2-search />
+                    <button type="button" class="hydro-steam-search__clear" data-s2-clear aria-label="清除搜索" hidden>×</button>
+                  </label>
+
+                  <div class="hydro-steam-pills" role="group" aria-label="排序方式">
+                    <button type="button" class="hydro-steam-pill is-active" data-s2-sort="playtime">总时长</button>
+                    <button type="button" class="hydro-steam-pill" data-s2-sort="recent">最近游玩</button>
+                    <button type="button" class="hydro-steam-pill" data-s2-sort="name">名称</button>
+                    <button type="button" class="hydro-steam-pill" data-s2-filter-played>仅已游玩</button>
+                  </div>
+                </div>
+              </div>
+
+              <div class="hydro-steam-lib-grid" data-s2-lib-grid>
+                <div class="hydro-steam-skeleton" style="height: 11.5rem"></div>
+                <div class="hydro-steam-skeleton" style="height: 11.5rem"></div>
+                <div class="hydro-steam-skeleton" style="height: 11.5rem"></div>
+                <div class="hydro-steam-skeleton" style="height: 11.5rem"></div>
+                <div class="hydro-steam-skeleton" style="height: 11.5rem"></div>
+                <div class="hydro-steam-skeleton" style="height: 11.5rem"></div>
+                <div class="hydro-steam-skeleton" style="height: 11.5rem"></div>
+                <div class="hydro-steam-skeleton" style="height: 11.5rem"></div>
+              </div>
+
+              <nav class="hydro-steam-pager" data-s2-pager hidden aria-label="游戏库分页">
+                <button type="button" class="hydro-steam-pill" data-s2-prev th:text="${theme.config.plugins?.steam?.previous_label ?: '← 上一页'}">← 上一页</button>
+                <span class="hydro-steam-pager__info" data-s2-page-info>1 / 1</span>
+                <button type="button" class="hydro-steam-pill" data-s2-next th:text="${theme.config.plugins?.steam?.next_label ?: '下一页 →'}">下一页 →</button>
+              </nav>
+            </section>
+          </th:block>
+
+          <section
+            id="comment"
+            class="hydro-plugin-comments"
+            th:if="${(theme.config.plugins?.steam == null or theme.config.plugins.steam.enable_comment != false) and haloCommentEnabled and singlePage != null}"
+          >
+            <h2 th:text="${theme.config.plugins?.steam?.comments_title ?: '评论'}">评论</h2>
+            <halo:comment group="content.halo.run" kind="SinglePage" th:attr="name=${singlePage.metadata.name}" />
+          </section>
+        </div>
+      </section>
+
+      <script th:inline="none">
+        (() => {
+          const root = document.querySelector("[data-hydro-steam-v2]");
+          if (!root) return;
+
+          const API_BASE = "/apis/api.steam.timxs.com/v1alpha1";
+          const GH_API_BASE = "/apis/api.gamehub.huangsu.me/v1alpha1";
+          const CACHE_PREFIX = "hydro-steam-v2:";
+          const ttlMinutes = Math.max(0, Number.parseFloat(root.dataset.cacheTtlMinutes || "3") || 3);
+          const ttlMs = ttlMinutes * 60 * 1000;
+          const recentLimit = Math.max(1, Number.parseInt(root.dataset.recentLimit || "8", 10) || 8);
+          const pageSize = Math.max(8, Number.parseInt(root.dataset.pageSize || "20", 10) || 20);
+          const enableLink = root.dataset.enableGameLink !== "false";
+
+          const els = {
+            avatar: root.querySelector("[data-s2-avatar]"),
+            name: root.querySelector("[data-s2-name]"),
+            level: root.querySelector("[data-s2-level]"),
+            statusPill: root.querySelector("[data-s2-status-pill]"),
+            status: root.querySelector("[data-s2-status]"),
+            profileLink: root.querySelector("[data-s2-profile-link]"),
+            xp: root.querySelector("[data-s2-xp]"),
+            xpNext: root.querySelector("[data-s2-xp-next]"),
+            xpBar: root.querySelector("[data-s2-xp-bar]"),
+            statGames: root.querySelector('[data-s2-stat="games"]'),
+            statTotal: root.querySelector('[data-s2-stat="total"]'),
+            statRecent: root.querySelector('[data-s2-stat="recent"]'),
+            statBadges: root.querySelector('[data-s2-stat="badges"]'),
+            topRecent: root.querySelector("[data-s2-top-recent]"),
+            recentCount: root.querySelector("[data-s2-recent-count]"),
+            recentGrid: root.querySelector("[data-s2-recent-grid]"),
+            libCount: root.querySelector("[data-s2-lib-count]"),
+            libGrid: root.querySelector("[data-s2-lib-grid]"),
+            search: root.querySelector("[data-s2-search]"),
+            clear: root.querySelector("[data-s2-clear]"),
+            sortBtns: Array.from(root.querySelectorAll("[data-s2-sort]")),
+            playedBtn: root.querySelector("[data-s2-filter-played]"),
+            pager: root.querySelector("[data-s2-pager]"),
+            prev: root.querySelector("[data-s2-prev]"),
+            next: root.querySelector("[data-s2-next]"),
+            pageInfo: root.querySelector("[data-s2-page-info]"),
+            errorBox: root.querySelector("[data-s2-error]"),
+            errorMsg: root.querySelector("[data-s2-error-msg]"),
+            retry: root.querySelector("[data-s2-retry]"),
+            refresh: root.querySelector("[data-s2-refresh]"),
+            hmDays: root.querySelector("[data-s2-hm-days]"),
+            hmTotal: root.querySelector("[data-s2-hm-total]"),
+            hmPeak: root.querySelector("[data-s2-hm-peak]"),
+            hmBody: root.querySelector("[data-s2-hm-body]"),
+            hmCanvas: root.querySelector("[data-s2-hm-canvas]"),
+            hmMonths: root.querySelector("[data-s2-hm-months]"),
+            hmCells: root.querySelector("[data-s2-hm-cells]"),
+            hmDetail: root.querySelector("[data-s2-hm-detail]"),
+            hmTip: root.querySelector("[data-s2-hm-tip]"),
+            hmRangeBtns: Array.from(root.querySelectorAll("[data-s2-hm-range]")),
+            hmSourceWrap: root.querySelector("[data-s2-hm-source-wrap]"),
+            hmSourceBtns: Array.from(root.querySelectorAll("[data-s2-hm-source]")),
+            ghSection: root.querySelector("[data-gh-section]"),
+            ghTitle: root.querySelector("[data-gh-title]"),
+            ghSub: root.querySelector("[data-gh-sub]"),
+            ghFilterBar: root.querySelector("[data-gh-filter-bar]"),
+            ghFeaturedGrid: root.querySelector("[data-gh-featured-grid]"),
+            ghCustomGrid: root.querySelector("[data-gh-custom-grid]"),
+          };
+
+          const state = {
+            allGames: [],
+            totalGames: 0,
+            maxPlaytime: 1,
+            sortBy: "playtime",
+            onlyPlayed: false,
+            query: "",
+            page: 1,
+            fullLoaded: false,
+            hmRecords: [],
+            ghHmRecords: [],
+            ghMergeHeatmap: true,
+            hmSource: "all",
+            hmRangeDays: Number.parseInt(root.dataset.heatmapDefaultDays || "180", 10) === 365 ? 365 : 180,
+            hmSelectedDate: "",
+            hmDayMap: new Map(),
+            hmActiveDates: [],
+            gameCoverMap: new Map(),
+            gameTotalMap: new Map(),
+            steamPlaytimeByAppId: new Map(),
+            ghOverview: null,
+            ghFilter: "all",
+          };
+          els.hmRangeBtns.forEach((b) => {
+            b.classList.toggle("is-active", Number.parseInt(b.dataset.s2HmRange || "180", 10) === state.hmRangeDays);
+          });
+
+          const esc = (str) =>
+            String(str ?? "")
+              .replace(/&/g, "&amp;")
+              .replace(/</g, "&lt;")
+              .replace(/>/g, "&gt;")
+              .replace(/"/g, "&quot;")
+              .replace(/'/g, "&#39;");
+
+          const fallbackCover = (title) => {
+            const label = String(title || "Steam").slice(0, 22).replace(/[<>&"']/g, "");
+            const svg = `<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 460 215"><defs><linearGradient id="g" x1="0" y1="0" x2="1" y2="1"><stop offset="0%" stop-color="#1e2228"/><stop offset="100%" stop-color="#2c333d"/></linearGradient></defs><rect width="460" height="215" fill="url(#g)"/><text x="50%" y="52%" fill="#e6e6e6" font-family="sans-serif" font-size="20" font-weight="700" text-anchor="middle">${label}</text></svg>`;
+            return `data:image/svg+xml;charset=UTF-8,${encodeURIComponent(svg)}`;
+          };
+
+          const fmtMinutes = (mins) => {
+            const m = Number(mins) || 0;
+            if (m <= 0) return "未游玩";
+            if (m < 60) return `${m} 分钟`;
+            const h = m / 60;
+            return h >= 100 ? `${Math.round(h).toLocaleString()} h` : `${h.toFixed(1)} h`;
+          };
+
+          const readCache = (key) => {
+            if (ttlMs <= 0) return null;
+            try {
+              const raw = window.localStorage.getItem(CACHE_PREFIX + key);
+              if (!raw) return null;
+              const obj = JSON.parse(raw);
+              if (!obj || obj.exp < Date.now()) {
+                window.localStorage.removeItem(CACHE_PREFIX + key);
+                return null;
+              }
+              return obj.val;
+            } catch {
+              return null;
+            }
+          };
+
+          const writeCache = (key, val) => {
+            if (ttlMs <= 0) return;
+            try {
+              window.localStorage.setItem(CACHE_PREFIX + key, JSON.stringify({ exp: Date.now() + ttlMs, val }));
+            } catch {
+              // Ignore quota errors
+            }
+          };
+
+          const clearCache = () => {
+            try {
+              Object.keys(window.localStorage)
+                .filter((k) => k.startsWith(CACHE_PREFIX))
+                .forEach((k) => window.localStorage.removeItem(k));
+            } catch {
+              // Ignore
+            }
+          };
+
+          const fetchJson = async (endpoint, force = false) => {
+            const key = endpoint.replace(/[^a-z0-9]/gi, "_");
+            if (!force) {
+              const cached = readCache(key);
+              if (cached) return cached;
+            }
+            const resp = await window.fetch(`${API_BASE}${endpoint}`);
+            if (!resp.ok) throw new Error(`HTTP ${resp.status}`);
+            const data = await resp.json();
+            writeCache(key, data);
+            return data;
+          };
+
+          const bindPointerSpotlight = (container) => {
+            if (!window.matchMedia("(hover: hover)").matches) return;
+            const rd = document.documentElement.dataset;
+            if (rd.hydroMotionEngine === "v2" && rd.hydroMotionSpotlight !== "off") return;
+            container.querySelectorAll("[data-steam-spotlight-card], .hydro-steam-card").forEach((card) => {
+              if (card.dataset.spotlightBound) return;
+              card.dataset.spotlightBound = "1";
+              let raf = 0;
+              let cx = 0;
+              let cy = 0;
+              card.addEventListener(
+                "pointermove",
+                (ev) => {
+                  if (ev.pointerType && ev.pointerType !== "mouse") return;
+                  cx = ev.clientX;
+                  cy = ev.clientY;
+                  if (raf) return;
+                  raf = requestAnimationFrame(() => {
+                    raf = 0;
+                    const rect = card.getBoundingClientRect();
+                    card.style.setProperty("--hydro-glass-pointer-x", `${(cx - rect.left).toFixed(1)}px`);
+                    card.style.setProperty("--hydro-glass-pointer-y", `${(cy - rect.top).toFixed(1)}px`);
+                  });
+                },
+                { passive: true }
+              );
+            });
+          };
+
+          const coverUrlOf = (g) => {
+            const appId = g.appId || g.appid;
+            return (
+              g.headerImageUrl ||
+              g.realHeaderImage ||
+              (appId ? `https://shared.akamai.steamstatic.com/store_item_assets/steam/apps/${appId}/header.jpg` : "")
+            );
+          };
+
+          const registerGameCovers = (items) => {
+            if (!Array.isArray(items)) return;
+            items.forEach((g) => {
+              const id = g && (g.appId || g.appid);
+              if (!id) return;
+              const key = String(id);
+              const url = g.headerImageUrl || g.realHeaderImage;
+              if (url) state.gameCoverMap.set(key, url);
+              const mins = Number(g.playtimeForever) || 0;
+              if (mins > 0) state.steamPlaytimeByAppId.set(key, mins);
+              const totalText = g.playtimeFormatted || (mins > 0 ? fmtMinutes(mins) : "");
+              if (totalText) state.gameTotalMap.set(key, totalText);
+            });
+          };
+
+          const coverForHeatmapGame = (g) => {
+            if (g && g.coverUrl) return g.coverUrl;
+            const id = g && g.appId ? String(g.appId) : "";
+            if (id && state.gameCoverMap.has(id)) return state.gameCoverMap.get(id);
+            if (id) return `https://shared.akamai.steamstatic.com/store_item_assets/steam/apps/${id}/header.jpg`;
+            return fallbackCover(g?.name || "Game");
+          };
+
+          const relTimeZh = (iso) => {
+            if (!iso) return "待首次同步";
+            const t = Date.parse(iso);
+            if (!Number.isFinite(t)) return "已同步";
+            const diffMin = Math.max(0, Math.round((Date.now() - t) / 60000));
+            if (diffMin < 2) return "刚刚同步";
+            if (diffMin < 60) return `${diffMin} 分钟前`;
+            const h = Math.round(diffMin / 60);
+            if (h < 24) return `${h} 小时前`;
+            const d = Math.round(h / 24);
+            return d <= 30 ? `${d} 天前` : iso.slice(0, 10);
+          };
+
+          const syncSourceLabel = (src) => {
+            const map = {
+              lcu: "国服 LCU 自动同步",
+              "wegame-bridge": "WeGame 网页桥接",
+              "majsoul-bridge": "雀魂网页大厅",
+              "amae-koromo": "雀魂牌谱屋",
+              "session-tracker": "PC 时长追踪",
+              manual: "后台配置",
+            };
+            return map[src] || (src ? src : "自动同步就绪");
+          };
+
+          const renderGameHub = () => {
+            const ov = state.ghOverview;
+            if (!els.ghSection || !ov || ov.enabled === false) {
+              if (els.ghSection) els.ghSection.hidden = true;
+              return;
+            }
+            const featured = Array.isArray(ov.featured) ? ov.featured : [];
+            const customGames = Array.isArray(ov.customGames) ? ov.customGames : [];
+            if (!featured.length && !customGames.length) {
+              els.ghSection.hidden = true;
+              return;
+            }
+
+            els.ghSection.hidden = false;
+            if (els.ghTitle && ov.sectionTitle) els.ghTitle.textContent = ov.sectionTitle;
+            if (els.ghSub && ov.sectionSubtitle) els.ghSub.textContent = ov.sectionSubtitle;
+
+            // Rebuild filter bar dynamically if custom games exist
+            if (els.ghFilterBar) {
+              const pills = [{ key: "all", label: "全部" }];
+              featured.forEach((f) => pills.push({ key: f.gameKey, label: f.gameName.replace(/：无限$/, "") }));
+              if (customGames.length) pills.push({ key: "custom", label: `更多 (${customGames.length})` });
+              els.ghFilterBar.innerHTML = pills
+                .map(
+                  (p) =>
+                    `<button type="button" class="hydro-steam-pill${state.ghFilter === p.key ? " is-active" : ""}" data-gh-filter="${esc(p.key)}">${esc(p.label)}</button>`
+                )
+                .join("");
+              els.ghFilterBar.querySelectorAll("[data-gh-filter]").forEach((btn) => {
+                btn.addEventListener("click", () => {
+                  state.ghFilter = btn.dataset.ghFilter || "all";
+                  renderGameHub();
+                });
+              });
+            }
+
+            const renderFeaturedCard = (item) => {
+              const hidden = state.ghFilter !== "all" && state.ghFilter !== item.gameKey;
+              const m = item.metrics || {};
+              const cover = item.coverUrl || fallbackCover(item.gameName);
+              // 自动关联 Steam 已有游玩时长（例如雀魂 1329410 / 暗区无限 2073620）
+              const linkedSteamMins =
+                item.gameKey === "majsoul"
+                  ? state.steamPlaytimeByAppId.get("1329410") || 0
+                  : item.gameKey === "arena"
+                    ? state.steamPlaytimeByAppId.get("2073620") || 0
+                    : 0;
+              const displayMins = Math.max(Number(item.totalPlaytimeMinutes) || 0, linkedSteamMins);
+              const isSynced = Boolean(item.synced) || linkedSteamMins > 0;
+              const rankClass = item.gameKey === "arena" ? "hydro-gh-card__rank hydro-gh-card__rank--amber" : "hydro-gh-card__rank";
+
+              let bodyInner = "";
+
+              if (item.gameKey === "arena") {
+                const extRate = m.extractionRate || "—";
+                const assets = m.totalAssets || "—";
+                const kd = m.kdRatio || "—";
+                const raidsOrTime = m.totalRaids ? `${m.totalRaids} 局` : displayMins > 0 ? fmtMinutes(displayMins) : "—";
+                const recent = Array.isArray(m.recentMatches) ? m.recentMatches : [];
+                bodyInner = `
+                  <div class="hydro-gh-stats">
+                    <div class="hydro-gh-stat"><span>撤离率</span><strong>${esc(extRate)}</strong></div>
+                    <div class="hydro-gh-stat"><span>仓库总资产</span><strong>${esc(assets)}</strong></div>
+                    <div class="hydro-gh-stat"><span>淘汰比 K/D</span><strong>${esc(kd)}</strong></div>
+                    <div class="hydro-gh-stat"><span>${m.totalRaids ? "突围场次" : "累计游玩"}</span><strong>${esc(raidsOrTime)}</strong></div>
+                  </div>
+                  ${
+                    recent.length
+                      ? `<div class="hydro-gh-strip">${recent
+                          .slice(0, 6)
+                          .map(
+                            (r) =>
+                              `<span class="hydro-gh-match-dot ${r.extracted ? "is-win" : "is-loss"}" title="${esc(r.map || "")} ${esc(r.value || "")}">${r.extracted ? "撤离" : "阵亡"}${r.value ? ` · ${esc(r.value)}` : ""}</span>`
+                          )
+                          .join("")}</div>`
+                      : !item.synced
+                        ? `<div class="hydro-gh-hint">待首次同步：PC 运行 <code>gamehub-sync.py</code> 自动记录端游时长进热力图；浏览器打开 WeGame 暗区战绩页即通过油猴脚本静默同步资产与撤离率。</div>`
+                        : m.favoriteMap
+                          ? `<div class="hydro-gh-strip"><span class="hydro-gh-match-dot is-win">常驻地图 · ${esc(m.favoriteMap)}</span>${displayMins > 0 ? `<span class="hydro-gh-match-dot is-win">追踪 ${esc(fmtMinutes(displayMins))}</span>` : ""}</div>`
+                          : ""
+                  }`;
+              } else if (item.gameKey === "lol") {
+                const solo = m.soloRank || item.rankText || "待定级";
+                const flex = m.flexRank || "—";
+                const recentWr = m.recentWinRate || (m.soloSub ? m.soloSub : "—");
+                const champs = Array.isArray(m.topChampions) ? m.topChampions : [];
+                const recent = Array.isArray(m.recentMatches) ? m.recentMatches : [];
+                bodyInner = `
+                  <div class="hydro-gh-stats">
+                    <div class="hydro-gh-stat"><span>单双排位</span><strong>${esc(solo)}</strong></div>
+                    <div class="hydro-gh-stat"><span>灵活组排</span><strong>${esc(flex)}</strong></div>
+                    <div class="hydro-gh-stat"><span>胜率 / 战绩</span><strong>${esc(recentWr)}</strong></div>
+                    <div class="hydro-gh-stat"><span>${m.level ? "召唤师等级" : "追踪时长"}</span><strong>${m.level ? `Lv.${esc(m.level)}` : displayMins > 0 ? esc(fmtMinutes(displayMins)) : "—"}</strong></div>
+                  </div>
+                  ${
+                    champs.length
+                      ? `<div class="hydro-gh-champs">${champs
+                          .slice(0, 3)
+                          .map(
+                            (c) =>
+                              `<span class="hydro-gh-champ">${c.icon ? `<img src="${esc(c.icon)}" alt="${esc(c.name)}" loading="lazy" />` : ""}<span>${esc(c.name)}</span><em>Lv.${esc(c.level || 0)}</em></span>`
+                          )
+                          .join("")}</div>`
+                      : ""
+                  }
+                  ${
+                    recent.length
+                      ? `<div class="hydro-gh-strip">${recent
+                          .slice(0, 8)
+                          .map(
+                            (r) =>
+                              `<span class="hydro-gh-match-dot ${r.win ? "is-win" : "is-loss"}" title="${esc(r.mode || "")} · ${esc(r.champion || "")} ${r.k}/${r.d}/${r.a} (${r.minutes || 0}m)">${r.win ? "胜" : "负"} ${r.k}/${r.d}/${r.a}</span>`
+                          )
+                          .join("")}</div>`
+                      : !item.synced
+                        ? `<div class="hydro-gh-hint">待首次同步：电脑运行 <code>gamehub-sync.py</code> 并打开国服英雄联盟客户端，自动通过官方本地 LCU 接口拉取段位、本命英雄与近 8 场战绩。</div>`
+                        : ""
+                  }`;
+              } else {
+                // Mahjong Soul
+                const r4 = m.rank4p || item.rankText || "—";
+                const r3 = m.rank3p || item.rankSubText || "—";
+                const rates = Array.isArray(m.rankRates) && m.rankRates.length >= 4 ? m.rankRates : null;
+                const recent = Array.isArray(m.recentMatches) ? m.recentMatches : [];
+                bodyInner = `
+                  <div class="hydro-gh-stats">
+                    <div class="hydro-gh-stat"><span>四人麻将</span><strong>${esc(r4)}</strong></div>
+                    <div class="hydro-gh-stat"><span>三人麻将 / PT</span><strong>${esc(r3)}</strong></div>
+                    <div class="hydro-gh-stat"><span>和牌 / 放铳</span><strong>${m.agariRate ? `${esc(m.agariRate)} / ${esc(m.houjuuRate || "—")}` : "—"}</strong></div>
+                    <div class="hydro-gh-stat"><span>累计游玩</span><strong>${displayMins > 0 ? esc(fmtMinutes(displayMins)) : "—"}</strong></div>
+                  </div>
+                  ${
+                    rates
+                      ? `<div class="hydro-gh-dist">
+                          <div class="hydro-gh-dist__bar">${rates.slice(0, 4).map((v) => `<i style="width:${Math.max(4, Number(v) || 0)}%"></i>`).join("")}</div>
+                          <div class="hydro-gh-dist__legend"><span>一位 ${rates[0]}%</span><span>二位 ${rates[1]}%</span><span>三位 ${rates[2]}%</span><span>四位 ${rates[3]}%</span></div>
+                        </div>`
+                      : recent.length
+                        ? `<div class="hydro-gh-strip">${recent
+                            .slice(0, 8)
+                            .map(
+                              (r) =>
+                                `<span class="hydro-gh-match-dot ${Number(r.place) <= 2 ? "is-win" : "is-loss"}">${esc(r.place)}位${r.delta ? ` ${r.delta > 0 ? "+" : ""}${r.delta}` : ""}</span>`
+                            )
+                            .join("")}</div>`
+                        : !item.synced
+                          ? `<div class="hydro-gh-hint">${linkedSteamMins > 0 ? `已关联 Steam 累计 ${esc(fmtMinutes(linkedSteamMins))}；` : ""}在浏览器打开雀魂网页大厅（装好油猴脚本）即可 1 秒自动同步铜/银/金全段位资料。</div>`
+                          : ""
+                  }`;
+              }
+
+              return `<article class="hydro-steam-surface hydro-gh-card" data-gh-card="${esc(item.gameKey)}"${hidden ? " hidden" : ""}>
+                <div class="hydro-gh-card__banner">
+                  <img class="hydro-gh-card__cover" src="${esc(cover)}" alt="${esc(item.gameName)}" loading="lazy" decoding="async" data-fallback-title="${esc(item.gameName)}" />
+                  <span class="hydro-gh-card__scrim" aria-hidden="true"></span>
+                  <div class="hydro-gh-card__topbadges">
+                    <span class="hydro-gh-pill">${esc(item.platform || "PC")}</span>
+                    <span class="hydro-gh-pill${isSynced ? " hydro-gh-pill--live" : ""}">${isSynced ? esc(relTimeZh(item.lastSyncedAt || "")) : "待同步"}</span>
+                  </div>
+                  <div class="hydro-gh-card__ident">
+                    <div class="hydro-gh-card__who">
+                      ${item.avatarUrl ? `<img class="hydro-gh-card__avatar" src="${esc(item.avatarUrl)}" alt="${esc(item.playerName || item.gameName)}" loading="lazy" />` : ""}
+                      <div class="hydro-gh-card__titlewrap">
+                        <h3 class="hydro-gh-card__title">${esc(item.gameName)}</h3>
+                        <div class="hydro-gh-card__player">${esc(item.playerName || item.season || item.serverName || "荒溯 · 实时档案")}</div>
+                      </div>
+                    </div>
+                    ${item.rankText ? `<span class="${rankClass}">${esc(item.rankText)}</span>` : ""}
+                  </div>
+                </div>
+                <div class="hydro-gh-card__body">
+                  ${bodyInner}
+                  <div class="hydro-gh-card__foot">
+                    <code>${esc(syncSourceLabel(item.syncSource))}</code>
+                    <span>${item.recent14dMinutes > 0 ? `近两周 ${esc(fmtMinutes(item.recent14dMinutes))}` : item.lastPlayedDate ? `最近 ${esc(item.lastPlayedDate)}` : "支持自动推送"}</span>
+                  </div>
+                </div>
+              </article>`;
+            };
+
+            if (els.ghFeaturedGrid) {
+              const showFeatured = state.ghFilter !== "custom";
+              els.ghFeaturedGrid.hidden = !showFeatured;
+              if (showFeatured) {
+                els.ghFeaturedGrid.innerHTML = featured.map(renderFeaturedCard).join("");
+                attachImgFallbacks(els.ghFeaturedGrid);
+              }
+            }
+
+            if (els.ghCustomGrid) {
+              const showCustom = customGames.length > 0 && (state.ghFilter === "all" || state.ghFilter === "custom");
+              els.ghCustomGrid.hidden = !showCustom;
+              if (showCustom) {
+                const maxCustom = Math.max(1, ...customGames.map((c) => Number(c.totalPlaytimeMinutes) || 1));
+                els.ghCustomGrid.innerHTML = customGames
+                  .map((c) => {
+                    const mins = Number(c.totalPlaytimeMinutes) || 0;
+                    const pct = mins > 0 ? Math.max(8, Math.min(100, Math.round((mins / maxCustom) * 100))) : 0;
+                    const cover = c.coverUrl || fallbackCover(c.gameName);
+                    const href = (c.metrics && c.metrics.url) || "#gamehub-profiles";
+                    const ext = c.metrics && c.metrics.url ? ' target="_blank" rel="noreferrer noopener"' : "";
+                    return `<a class="hydro-steam-card" href="${esc(href)}"${ext} title="${esc(c.gameName)}">
+                      <div class="hydro-steam-card__media">
+                        <img src="${esc(cover)}" alt="${esc(c.gameName)}" loading="lazy" decoding="async" data-fallback-title="${esc(c.gameName)}" />
+                        <div class="hydro-steam-card__shade" aria-hidden="true"></div>
+                        <span class="hydro-steam-card__badge">${esc(c.platform || "PC")}</span>
+                      </div>
+                      <div class="hydro-steam-card__body">
+                        <h3 class="hydro-steam-card__title">${esc(c.gameName)}</h3>
+                        <div class="hydro-steam-card__meta">
+                          <span>${esc(c.rankText || c.statusText || "非 Steam")}</span>
+                          <span class="hydro-steam-card__time">${mins > 0 ? esc(fmtMinutes(mins)) : esc(c.statusText || "收藏")}</span>
+                        </div>
+                        <div class="hydro-steam-card__bar" aria-hidden="true"><i style="width:${pct}%"></i></div>
+                      </div>
+                    </a>`;
+                  })
+                  .join("");
+                attachImgFallbacks(els.ghCustomGrid);
+                bindPointerSpotlight(els.ghCustomGrid);
+              }
+            }
+          };
+
+          const loadGameHub = async () => {
+            try {
+              const resp = await window.fetch(`${GH_API_BASE}/overview`);
+              if (!resp.ok) return;
+              const data = await resp.json();
+              state.ghOverview = data;
+              state.ghMergeHeatmap = data.mergeSteamHeatmap !== false;
+              renderGameHub();
+            } catch {
+              // GameHub plugin optional: fail silently without disrupting Steam
+            }
+          };
+
+          const renderCard = (g, opts = {}) => {
+            const appId = g.appId || g.appid || "";
+            const title = g.name || "Untitled Game";
+            const img = coverUrlOf(g) || fallbackCover(title);
+            const href = enableLink && appId ? `https://store.steampowered.com/app/${appId}` : "#";
+            const extAttrs = enableLink && appId ? ' target="_blank" rel="noreferrer noopener"' : "";
+            const mins = Number(g.playtimeForever) || 0;
+            const pct = mins > 0 ? Math.max(4, Math.min(100, Math.round((mins / Math.max(1, opts.maxMins || state.maxPlaytime)) * 100))) : 0;
+            const badgeText = opts.badge || "";
+            const badgeClass = opts.hot ? "hydro-steam-card__badge hydro-steam-card__badge--hot" : "hydro-steam-card__badge";
+            const leftMeta = opts.leftMeta || (g.lastPlayedFormatted ? `最近 ${g.lastPlayedFormatted}` : mins > 0 ? "已入库游玩" : "尚未开启");
+            const rightMeta = opts.rightMeta || g.playtimeFormatted || fmtMinutes(mins);
+
+            return `<a class="hydro-steam-card" href="${esc(href)}"${extAttrs} title="${esc(title)}">
+              <div class="hydro-steam-card__media">
+                <img src="${esc(img)}" alt="${esc(title)}" loading="lazy" decoding="async" data-fallback-title="${esc(title)}" />
+                <div class="hydro-steam-card__shade" aria-hidden="true"></div>
+                ${badgeText ? `<span class="${badgeClass}">${esc(badgeText)}</span>` : ""}
+                <span class="hydro-steam-card__arrow" aria-hidden="true">
+                  <svg viewBox="0 0 24 24"><path d="M7 17 17 7M8 7h9v9"></path></svg>
+                </span>
+              </div>
+              <div class="hydro-steam-card__body">
+                <h3 class="hydro-steam-card__title">${esc(title)}</h3>
+                <div class="hydro-steam-card__meta">
+                  <span>${esc(leftMeta)}</span>
+                  <span class="hydro-steam-card__time">${esc(rightMeta)}</span>
+                </div>
+                <div class="hydro-steam-card__bar" aria-hidden="true">
+                  <i style="width:${pct}%"></i>
+                </div>
+              </div>
+            </a>`;
+          };
+
+          const attachImgFallbacks = (container) => {
+            container.querySelectorAll("img[data-fallback-title]").forEach((img) => {
+              img.addEventListener(
+                "error",
+                () => {
+                  img.src = fallbackCover(img.dataset.fallbackTitle || img.alt);
+                },
+                { once: true }
+              );
+            });
+          };
+
+          const renderProfile = (profile) => {
+            const summary = profile.summary || {};
+            const avatar = summary.avatarFull || summary.avatarfull || summary.avatarMedium || summary.avatar;
+            const persona = summary.personaName || summary.personaname || "荒溯";
+            const profileUrl = summary.profileUrl || summary.profileurl;
+
+            if (els.avatar) {
+              els.avatar.innerHTML = avatar
+                ? `<img src="${esc(avatar)}" alt="${esc(persona)}" loading="eager" />`
+                : `<span>${esc(persona.slice(0, 2).toUpperCase())}</span>`;
+            }
+            if (els.name) els.name.textContent = persona;
+            if (els.level && profile.steamLevel != null) {
+              els.level.textContent = `Lv. ${profile.steamLevel}`;
+            }
+            if (els.status) {
+              els.status.textContent = profile.gameExtraInfo
+                ? `正在玩 · ${profile.gameExtraInfo}`
+                : profile.statusText || (profile.playing ? "游戏中" : "离线");
+            }
+            if (els.statusPill) {
+              const st = profile.playing
+                ? "playing"
+                : summary.personaState && Number(summary.personaState) > 0
+                  ? "online"
+                  : "offline";
+              els.statusPill.dataset.state = st;
+            }
+            if (els.profileLink && profileUrl) {
+              els.profileLink.href = profileUrl;
+              els.profileLink.removeAttribute("aria-disabled");
+            }
+          };
+
+          const renderStats = (stats) => {
+            if (els.statGames) els.statGames.textContent = `${Number(stats.totalGames || 0).toLocaleString()} 款`;
+            if (els.statTotal) els.statTotal.textContent = stats.totalPlaytimeFormatted || fmtMinutes(stats.totalPlaytimeMinutes);
+            if (els.statRecent) els.statRecent.textContent = stats.recentPlaytimeFormatted || fmtMinutes(stats.recentPlaytimeMinutes);
+          };
+
+          const renderBadges = (badges) => {
+            if (els.level && badges.playerLevel != null) {
+              els.level.textContent = `Lv. ${badges.playerLevel}`;
+            }
+            if (els.statBadges && badges.totalBadges != null) {
+              els.statBadges.textContent = `${badges.totalBadges} 枚`;
+            }
+            if (els.xp && badges.playerXp != null) {
+              els.xp.textContent = `${Number(badges.playerXp).toLocaleString()} XP`;
+            }
+            if (els.xpNext && badges.xpNeededToLevelUp != null) {
+              els.xpNext.textContent = `距下一级还需 ${Number(badges.xpNeededToLevelUp).toLocaleString()} XP`;
+            }
+            if (els.xpBar) {
+              const pct = Math.max(4, Math.min(100, Number(badges.levelProgressPercent || 0)));
+              requestAnimationFrame(() => {
+                els.xpBar.style.width = `${pct}%`;
+              });
+            }
+          };
+
+          const renderRecent = (items) => {
+            const list = Array.isArray(items) ? items : [];
+            registerGameCovers(list);
+            if (state.ghOverview) renderGameHub();
+            if (state.hmSelectedDate && state.hmDayMap.has(state.hmSelectedDate)) {
+              renderHeatmapDetail(state.hmSelectedDate, state.hmDayMap.get(state.hmSelectedDate));
+            }
+            if (els.recentCount) {
+              els.recentCount.textContent = list.length ? `RECENT · ${list.length} GAMES` : "RECENT 2 WEEKS";
+            }
+
+            if (els.topRecent) {
+              if (!list.length) {
+                els.topRecent.innerHTML = `<li><a href="#steam-library"><span class="hydro-steam-spotlight__idx">--</span><span></span><span class="hydro-steam-spotlight__info"><strong>近两周暂无游玩记录</strong><span>浏览下方游戏库</span></span><span></span></a></li>`;
+              } else {
+                els.topRecent.innerHTML = list
+                  .slice(0, 3)
+                  .map((g, idx) => {
+                    const appId = g.appId || g.appid || "";
+                    const href = enableLink && appId ? `https://store.steampowered.com/app/${appId}` : "#steam-recent";
+                    const ext = enableLink && appId ? ' target="_blank" rel="noreferrer noopener"' : "";
+                    const img = coverUrlOf(g) || fallbackCover(g.name);
+                    const t2w = g.playtime2WeeksFormatted || fmtMinutes(g.playtime2Weeks);
+                    const tall = g.playtimeFormatted || fmtMinutes(g.playtimeForever);
+                    return `<li>
+                      <a href="${esc(href)}"${ext}>
+                        <span class="hydro-steam-spotlight__idx">${String(idx + 1).padStart(2, "0")}</span>
+                        <img class="hydro-steam-spotlight__thumb" src="${esc(img)}" alt="${esc(g.name)}" loading="lazy" data-fallback-title="${esc(g.name)}" />
+                        <span class="hydro-steam-spotlight__info">
+                          <strong>${esc(g.name || "Untitled")}</strong>
+                          <span>近两周 ${esc(t2w)} · 累计 ${esc(tall)}</span>
+                        </span>
+                        <svg class="hydro-steam-spotlight__arrow" viewBox="0 0 24 24" aria-hidden="true"><path d="M5 12h14M13 5l7 7-7 7"></path></svg>
+                      </a>
+                    </li>`;
+                  })
+                  .join("");
+                attachImgFallbacks(els.topRecent);
+              }
+            }
+
+            if (els.recentGrid) {
+              if (!list.length) {
+                els.recentGrid.innerHTML = `<div class="hydro-steam-empty-box">近两周还没有启动过游戏，先去看看下方收藏库吧。</div>`;
+                return;
+              }
+              const maxRecent = Math.max(1, ...list.map((g) => Number(g.playtimeForever) || Number(g.playtime2Weeks) || 1));
+              els.recentGrid.innerHTML = list
+                .map((g) =>
+                  renderCard(g, {
+                    maxMins: maxRecent,
+                    hot: true,
+                    badge: `近两周 ${g.playtime2WeeksFormatted || fmtMinutes(g.playtime2Weeks)}`,
+                    leftMeta: "总计游玩",
+                    rightMeta: g.playtimeFormatted || fmtMinutes(g.playtimeForever),
+                  })
+                )
+                .join("");
+              attachImgFallbacks(els.recentGrid);
+              bindPointerSpotlight(els.recentGrid);
+            }
+          };
+
+          const getFilteredGames = () => {
+            const q = state.query.trim().toLowerCase();
+            let list = state.allGames;
+            if (state.onlyPlayed) {
+              list = list.filter((g) => (Number(g.playtimeForever) || 0) > 0);
+            }
+            if (q) {
+              list = list.filter((g) => (g.name || "").toLowerCase().includes(q));
+            }
+            const sorted = [...list];
+            if (state.sortBy === "playtime") {
+              sorted.sort((a, b) => (Number(b.playtimeForever) || 0) - (Number(a.playtimeForever) || 0));
+            } else if (state.sortBy === "recent") {
+              sorted.sort((a, b) => String(b.lastPlayedFormatted || "").localeCompare(String(a.lastPlayedFormatted || "")));
+            } else if (state.sortBy === "name") {
+              sorted.sort((a, b) => String(a.name || "").localeCompare(String(b.name || ""), "zh-Hans"));
+            }
+            return sorted;
+          };
+
+          const renderLibrary = () => {
+            if (!els.libGrid) return;
+            const filtered = getFilteredGames();
+            const total = filtered.length;
+            const totalPages = Math.max(1, Math.ceil(total / pageSize));
+            if (state.page > totalPages) state.page = totalPages;
+
+            if (els.libCount) {
+              const suffix = state.fullLoaded ? "" : " (同步中…)";
+              els.libCount.textContent =
+                state.query || state.onlyPlayed
+                  ? `匹配 ${total} / ${state.totalGames || state.allGames.length} 款${suffix}`
+                  : `共 ${state.totalGames || total} 款${suffix}`;
+            }
+
+            if (!total) {
+              els.libGrid.innerHTML = `<div class="hydro-steam-empty-box">没有找到符合条件的游戏，换个关键词试试。</div>`;
+              if (els.pager) els.pager.hidden = true;
+              return;
+            }
+
+            const start = (state.page - 1) * pageSize;
+            const slice = filtered.slice(start, start + pageSize);
+            els.libGrid.innerHTML = slice
+              .map((g, i) => {
+                const rank = start + i + 1;
+                const badge =
+                  state.sortBy === "playtime" && !state.query && rank <= 10
+                    ? `TOP ${String(rank).padStart(2, "0")}`
+                    : (Number(g.playtimeForever) || 0) >= 6000
+                      ? "深度游玩"
+                      : "";
+                return renderCard(g, {
+                  maxMins: state.maxPlaytime,
+                  badge,
+                });
+              })
+              .join("");
+            attachImgFallbacks(els.libGrid);
+            bindPointerSpotlight(els.libGrid);
+
+            if (els.pager) {
+              els.pager.hidden = totalPages <= 1;
+              if (els.pageInfo) els.pageInfo.textContent = `${state.page} / ${totalPages} · ${total} 款`;
+              if (els.prev) els.prev.disabled = state.page <= 1;
+              if (els.next) els.next.disabled = state.page >= totalPages;
+            }
+          };
+
+          const loadAllGames = async (force = false) => {
+            const first = await fetchJson("/games?page=1&size=100", force);
+            state.totalGames = Number(first.total || (first.items || []).length);
+            state.allGames = Array.isArray(first.items) ? [...first.items] : [];
+            registerGameCovers(state.allGames);
+            state.maxPlaytime = Math.max(1, ...state.allGames.map((g) => Number(g.playtimeForever) || 0));
+            state.fullLoaded = (first.totalPages || 1) <= 1;
+            renderLibrary();
+            if (state.hmSelectedDate && state.hmDayMap.has(state.hmSelectedDate)) {
+              renderHeatmapDetail(state.hmSelectedDate, state.hmDayMap.get(state.hmSelectedDate));
+            }
+
+            const totalPages = Math.min(10, Number(first.totalPages || 1));
+            if (totalPages > 1) {
+              const restPromises = [];
+              for (let p = 2; p <= totalPages; p += 1) {
+                restPromises.push(fetchJson(`/games?page=${p}&size=100`, force));
+              }
+              const rest = await Promise.allSettled(restPromises);
+              const merged = [...state.allGames];
+              const seen = new Set(merged.map((g) => g.appId || g.appid));
+              rest.forEach((r) => {
+                if (r.status === "fulfilled" && Array.isArray(r.value.items)) {
+                  r.value.items.forEach((item) => {
+                    const id = item.appId || item.appid;
+                    if (!id || !seen.has(id)) {
+                      if (id) seen.add(id);
+                      merged.push(item);
+                    }
+                  });
+                }
+              });
+              state.allGames = merged;
+              registerGameCovers(state.allGames);
+              if (state.ghOverview) renderGameHub();
+              state.maxPlaytime = Math.max(1, ...state.allGames.map((g) => Number(g.playtimeForever) || 0));
+              state.fullLoaded = true;
+              renderLibrary();
+              if (state.hmSelectedDate && state.hmDayMap.has(state.hmSelectedDate)) {
+                renderHeatmapDetail(state.hmSelectedDate, state.hmDayMap.get(state.hmSelectedDate));
+              }
+            }
+          };
+
+          const fmtDateLocal = (d) => {
+            const y = d.getFullYear();
+            const m = String(d.getMonth() + 1).padStart(2, "0");
+            const day = String(d.getDate()).padStart(2, "0");
+            return `${y}-${m}-${day}`;
+          };
+
+          const levelOfMinutes = (mins) => {
+            if (!mins || mins <= 0) return 0;
+            if (mins < 45) return 1;
+            if (mins < 120) return 2;
+            if (mins < 240) return 3;
+            return 4;
+          };
+
+          const weekdayZh = (dateStr) => {
+            const parts = String(dateStr || "").split("-").map(Number);
+            if (parts.length !== 3) return "";
+            const d = new Date(parts[0], parts[1] - 1, parts[2]);
+            return ["周日", "周一", "周二", "周三", "周四", "周五", "周六"][d.getDay()] || "";
+          };
+
+          const selectHeatmapDate = (ds) => {
+            if (!ds) return;
+            state.hmSelectedDate = ds;
+            if (els.hmCells) {
+              els.hmCells.querySelectorAll("button.hydro-hm-cell.is-selected").forEach((x) => x.classList.remove("is-selected"));
+              const target = els.hmCells.querySelector(`button.hydro-hm-cell[data-date="${ds}"]`);
+              if (target) target.classList.add("is-selected");
+            }
+            renderHeatmapDetail(ds, state.hmDayMap.get(ds));
+          };
+
+          const renderHeatmapDetail = (dateStr, entry) => {
+            if (!els.hmDetail) return;
+            if (!dateStr) {
+              els.hmDetail.innerHTML = `<div class="hydro-hm-inspector__empty">悬停或点击任意方块查看当日游戏与封面</div>`;
+              return;
+            }
+            const wd = weekdayZh(dateStr);
+            const activeDates = state.hmActiveDates || [];
+            const curIdx = activeDates.indexOf(dateStr);
+            const prevDate = curIdx > 0 ? activeDates[curIdx - 1] : curIdx === -1 && activeDates.length ? activeDates.filter((d) => d < dateStr).slice(-1)[0] || "" : "";
+            const nextDate = curIdx >= 0 && curIdx < activeDates.length - 1 ? activeDates[curIdx + 1] : curIdx === -1 && activeDates.length ? activeDates.find((d) => d > dateStr) || "" : "";
+            const navBtnsHtml = activeDates.length > 1
+              ? `<button type="button" class="hydro-hm-nav-btn" data-hm-jump="${esc(prevDate)}" ${prevDate ? "" : "disabled"} title="上一个活跃日" aria-label="上一个活跃日">‹</button>
+                 <button type="button" class="hydro-hm-nav-btn" data-hm-jump="${esc(nextDate)}" ${nextDate ? "" : "disabled"} title="下一个活跃日" aria-label="下一个活跃日">›</button>`
+              : "";
+
+            if (!entry || !entry.totalMinutes) {
+              els.hmDetail.innerHTML = `
+                <div class="hydro-hm-inspector__head">
+                  <div class="hydro-hm-inspector__date"><strong>${esc(dateStr)}</strong><span>${esc(wd)}</span></div>
+                  <div class="hydro-hm-inspector__tools">${navBtnsHtml}<span class="hydro-hm-tip__badge hydro-hm-tip__badge--muted">无记录</span></div>
+                </div>
+                <div class="hydro-hm-inspector__empty">当日暂无游玩记录，点选任意着色方块或点击右上角切换活跃日。</div>`;
+              els.hmDetail.querySelectorAll("[data-hm-jump]").forEach((b) => {
+                b.addEventListener("click", () => b.dataset.hmJump && selectHeatmapDate(b.dataset.hmJump));
+              });
+              return;
+            }
+            const sortedGames = entry.games.slice().sort((a, b) => b.minutes - a.minutes).slice(0, 6);
+            const totalM = Math.max(1, entry.totalMinutes);
+            let bodyHtml = "";
+
+            if (sortedGames.length === 1) {
+              const g = sortedGames[0];
+              const img = coverForHeatmapGame(g);
+              const isSteam = g.source !== "gamehub" && Boolean(g.appId);
+              const tag = enableLink && isSteam ? "a" : "div";
+              const linkAttrs =
+                enableLink && isSteam
+                  ? ` href="https://store.steampowered.com/app/${esc(g.appId)}" target="_blank" rel="noreferrer noopener"`
+                  : "";
+              const totalPlay = isSteam ? state.gameTotalMap.get(String(g.appId)) : "";
+              const subText = isSteam
+                ? totalPlay
+                  ? `累计游玩 ${totalPlay}`
+                  : "点击前往 Steam 商店"
+                : `${g.platform || "非 Steam 平台"} · 自动追踪记录`;
+              const platBadge = `<span class="hydro-hm-hero-card__plat">${esc(isSteam ? "Steam" : g.platform || "非 Steam")}</span>`;
+              bodyHtml = `<${tag} class="hydro-hm-hero-card"${linkAttrs} title="${esc(g.name)}">
+                <img class="hydro-hm-hero-card__img" src="${esc(img)}" alt="${esc(g.name)}" loading="lazy" decoding="async" data-fallback-title="${esc(g.name)}" />
+                <span class="hydro-hm-hero-card__scrim" aria-hidden="true"></span>
+                ${platBadge}
+                ${enableLink && isSteam ? `<span class="hydro-hm-hero-card__arrow" aria-hidden="true">↗</span>` : ""}
+                <span class="hydro-hm-hero-card__overlay">
+                  <span class="hydro-hm-hero-card__meta">
+                    <span class="hydro-hm-hero-card__title">${esc(g.name)}</span>
+                    <span class="hydro-hm-hero-card__sub">${esc(subText)}</span>
+                  </span>
+                  <span class="hydro-hm-hero-card__pill">${esc(fmtMinutes(g.minutes))}</span>
+                </span>
+              </${tag}>`;
+            } else {
+              const cardsHtml = sortedGames
+                .map((g) => {
+                  const img = coverForHeatmapGame(g);
+                  const pct = Math.max(8, Math.min(100, Math.round((g.minutes / totalM) * 100)));
+                  const isSteam = g.source !== "gamehub" && Boolean(g.appId);
+                  const tag = enableLink && isSteam ? "a" : "div";
+                  const linkAttrs =
+                    enableLink && isSteam
+                      ? ` href="https://store.steampowered.com/app/${esc(g.appId)}" target="_blank" rel="noreferrer noopener"`
+                      : "";
+                  const platHtml = !isSteam ? `<span class="hydro-hm-plat-tag">${esc(g.platform || "PC")}</span>` : "";
+                  return `<${tag} class="hydro-hm-game-card"${linkAttrs} title="${esc(g.name)}">
+                    <img class="hydro-hm-game-card__thumb" src="${esc(img)}" alt="${esc(g.name)}" loading="lazy" decoding="async" data-fallback-title="${esc(g.name)}" />
+                    <span class="hydro-hm-game-card__info">
+                      <span class="hydro-hm-game-card__name">${esc(g.name)}${platHtml}</span>
+                      <span class="hydro-hm-game-card__bar" aria-hidden="true"><i style="width:${pct}%"></i></span>
+                    </span>
+                    <span class="hydro-hm-game-card__time">${esc(fmtMinutes(g.minutes))}</span>
+                  </${tag}>`;
+                })
+                .join("");
+              bodyHtml = `<div class="hydro-hm-inspector__games">${cardsHtml}</div>`;
+            }
+
+            els.hmDetail.innerHTML = `
+              <div class="hydro-hm-inspector__head">
+                <div class="hydro-hm-inspector__date"><strong>${esc(dateStr)}</strong><span>${esc(wd)} · ${sortedGames.length} 款</span></div>
+                <div class="hydro-hm-inspector__tools">${navBtnsHtml}<span class="hydro-hm-inspector__total">共 ${esc(fmtMinutes(entry.totalMinutes))}</span></div>
+              </div>
+              ${bodyHtml}`;
+            attachImgFallbacks(els.hmDetail);
+            els.hmDetail.querySelectorAll("[data-hm-jump]").forEach((b) => {
+              b.addEventListener("click", () => b.dataset.hmJump && selectHeatmapDate(b.dataset.hmJump));
+            });
+          };
+
+          const renderHeatmap = () => {
+            if (!els.hmCells || !els.hmMonths) return;
+            const days = state.hmRangeDays;
+            if (els.hmBody) els.hmBody.dataset.days = String(days);
+            if (els.hmCanvas) els.hmCanvas.dataset.days = String(days);
+
+            const today = new Date();
+            today.setHours(0, 0, 0, 0);
+            const start = new Date(today);
+            start.setDate(today.getDate() - (days - 1));
+            const startStr = fmtDateLocal(start);
+
+            // 按日聚合当前区间内记录（融合 Steam + GameHub 非 Steam 游玩时长）
+            const dayMap = new Map();
+            const includeSteam = state.hmSource === "all" || state.hmSource === "steam";
+            const includeGh = state.ghMergeHeatmap && (state.hmSource === "all" || state.hmSource === "gamehub");
+
+            if (includeSteam) {
+              state.hmRecords.forEach((rec) => {
+                const sp = rec.spec || {};
+                const dt = sp.date;
+                const mins = Number(sp.playtimeMinutes) || 0;
+                if (!dt || dt < startStr || mins <= 0) return;
+                if (!dayMap.has(dt)) dayMap.set(dt, { totalMinutes: 0, games: [] });
+                const bucket = dayMap.get(dt);
+                bucket.totalMinutes += mins;
+                const gName = sp.gameName || `App ${sp.appId || ""}`;
+                const existing = bucket.games.find((x) => x.source === "steam" && x.appId === sp.appId && x.name === gName);
+                if (existing) existing.minutes += mins;
+                else bucket.games.push({ source: "steam", appId: sp.appId, platform: "Steam", name: gName, minutes: mins });
+              });
+            }
+
+            if (includeGh) {
+              state.ghHmRecords.forEach((rec) => {
+                const sp = rec.spec || {};
+                const dt = sp.date;
+                const mins = Number(sp.playtimeMinutes) || 0;
+                if (!dt || dt < startStr || mins <= 0) return;
+                if (!dayMap.has(dt)) dayMap.set(dt, { totalMinutes: 0, games: [] });
+                const bucket = dayMap.get(dt);
+                bucket.totalMinutes += mins;
+                const gName = sp.gameName || sp.gameKey || "非 Steam 游戏";
+                const existing = bucket.games.find((x) => x.source === "gamehub" && x.gameKey === sp.gameKey);
+                if (existing) existing.minutes += mins;
+                else {
+                  bucket.games.push({
+                    source: "gamehub",
+                    gameKey: sp.gameKey,
+                    platform: sp.platform || "PC",
+                    coverUrl: sp.coverUrl || "",
+                    name: gName,
+                    minutes: mins,
+                  });
+                }
+              });
+            }
+            if (els.hmSourceWrap) {
+              els.hmSourceWrap.hidden = !(state.ghMergeHeatmap && state.ghHmRecords.length > 0);
+            }
+            state.hmDayMap = dayMap;
+            state.hmActiveDates = Array.from(dayMap.keys()).sort();
+
+            let activeDays = 0;
+            let totalMins = 0;
+            let peakMins = 0;
+            let latestActiveDate = "";
+            dayMap.forEach((v, k) => {
+              if (v.totalMinutes > 0) {
+                activeDays += 1;
+                totalMins += v.totalMinutes;
+                if (v.totalMinutes > peakMins) peakMins = v.totalMinutes;
+                if (!latestActiveDate || k > latestActiveDate) latestActiveDate = k;
+              }
+            });
+
+            if (els.hmDays) els.hmDays.textContent = String(activeDays);
+            if (els.hmTotal) els.hmTotal.textContent = totalMins > 0 ? fmtMinutes(totalMins) : "0 h";
+            if (els.hmPeak) els.hmPeak.textContent = peakMins > 0 ? fmtMinutes(peakMins) : "--";
+
+            // 构建完整周列网格（从周日开始补前置空白）
+            const leadPad = start.getDay();
+            const totalSlots = leadPad + days;
+            const weeks = Math.ceil(totalSlots / 7);
+            const cellsHtml = [];
+            const monthLabels = new Array(weeks).fill("");
+            let lastMonth = -1;
+
+            for (let i = 0; i < leadPad; i += 1) {
+              cellsHtml.push(`<span class="hydro-hm-cell is-pad" aria-hidden="true"></span>`);
+            }
+
+            if (!state.hmSelectedDate || !dayMap.has(state.hmSelectedDate)) {
+              state.hmSelectedDate = latestActiveDate || "";
+            }
+
+            const cur = new Date(start);
+            for (let idx = 0; idx < days; idx += 1) {
+              const ds = fmtDateLocal(cur);
+              const weekIdx = Math.floor((leadPad + idx) / 7);
+              const m = cur.getMonth() + 1;
+              if (m !== lastMonth && (cur.getDate() <= 7 || idx === 0)) {
+                monthLabels[weekIdx] = `${m}月`;
+                lastMonth = m;
+              }
+              const entry = dayMap.get(ds);
+              const mins = entry ? entry.totalMinutes : 0;
+              const lv = levelOfMinutes(mins);
+              const selected = state.hmSelectedDate === ds ? " is-selected" : "";
+              cellsHtml.push(
+                `<button type="button" class="hydro-hm-cell${selected}" data-date="${ds}" data-lv="${lv}" aria-label="${ds} ${mins > 0 ? fmtMinutes(mins) : "无记录"}"></button>`
+              );
+              cur.setDate(cur.getDate() + 1);
+            }
+
+            const trailPad = weeks * 7 - totalSlots;
+            for (let i = 0; i < trailPad; i += 1) {
+              cellsHtml.push(`<span class="hydro-hm-cell is-pad" aria-hidden="true"></span>`);
+            }
+
+            if (els.hmCanvas) els.hmCanvas.style.setProperty("--hm-weeks", String(weeks));
+            els.hmMonths.innerHTML = monthLabels.map((lbl) => `<span>${lbl}</span>`).join("");
+            els.hmCells.innerHTML = cellsHtml.join("");
+
+            // 绑定悬浮与点击交互（悬浮显示带游戏封面的卡片，点击固定右侧/底部详情）
+            const showTip = (btn) => {
+              if (!els.hmTip) return;
+              const ds = btn.dataset.date;
+              const entry = dayMap.get(ds);
+              const wd = weekdayZh(ds);
+              const badgeHtml = entry
+                ? `<span class="hydro-hm-tip__badge">${esc(fmtMinutes(entry.totalMinutes))}</span>`
+                : `<span class="hydro-hm-tip__badge hydro-hm-tip__badge--muted">无游玩记录</span>`;
+              const totalM = entry ? Math.max(1, entry.totalMinutes) : 1;
+              const gamesList =
+                entry && entry.games.length
+                  ? `<ul class="hydro-hm-tip__list">${entry.games
+                      .slice()
+                      .sort((a, b) => b.minutes - a.minutes)
+                      .slice(0, 5)
+                      .map((g) => {
+                        const img = coverForHeatmapGame(g);
+                        const pct = Math.max(10, Math.min(100, Math.round((g.minutes / totalM) * 100)));
+                        const platTag = g.source === "gamehub" ? `<span class="hydro-hm-plat-tag">${esc(g.platform || "PC")}</span>` : "";
+                        return `<li>
+                          <img class="hydro-hm-tip__thumb" src="${esc(img)}" alt="${esc(g.name)}" decoding="async" data-fallback-title="${esc(g.name)}" />
+                          <span class="hydro-hm-tip__meta">
+                            <strong>${esc(g.name)}${platTag}</strong>
+                            <span class="hydro-hm-tip__bar" aria-hidden="true"><i style="width:${pct}%"></i></span>
+                          </span>
+                          <span class="hydro-hm-tip__dur">${esc(fmtMinutes(g.minutes))}</span>
+                        </li>`;
+                      })
+                      .join("")}</ul>`
+                  : "";
+              els.hmTip.innerHTML = `<div class="hydro-hm-tip__date"><span>${esc(ds)} <small style="font-weight:400;opacity:.62">${esc(wd)}</small></span>${badgeHtml}</div>${gamesList}`;
+              attachImgFallbacks(els.hmTip);
+              els.hmTip.classList.add("is-show");
+
+              const rect = btn.getBoundingClientRect();
+              const tipW = els.hmTip.offsetWidth || 260;
+              const tipH = els.hmTip.offsetHeight || 90;
+              let left = rect.left + rect.width / 2 - tipW / 2;
+              left = Math.max(12, Math.min(window.innerWidth - tipW - 12, left));
+              let top = rect.top - tipH - 12;
+              if (top < 12) top = rect.bottom + 12;
+              els.hmTip.style.left = `${Math.round(left)}px`;
+              els.hmTip.style.top = `${Math.round(top)}px`;
+            };
+
+            const hideTip = () => {
+              if (els.hmTip) els.hmTip.classList.remove("is-show");
+            };
+            if (els.hmTip && !els.hmTip.dataset.scrollBound) {
+              els.hmTip.dataset.scrollBound = "1";
+              window.addEventListener("scroll", hideTip, { passive: true });
+              window.addEventListener("resize", hideTip, { passive: true });
+            }
+
+            els.hmCells.querySelectorAll("button.hydro-hm-cell").forEach((btn) => {
+              btn.addEventListener("mouseenter", () => showTip(btn));
+              btn.addEventListener("focus", () => showTip(btn));
+              btn.addEventListener("mouseleave", hideTip);
+              btn.addEventListener("blur", hideTip);
+              btn.addEventListener("click", () => {
+                const ds = btn.dataset.date;
+                state.hmSelectedDate = ds;
+                els.hmCells.querySelectorAll("button.hydro-hm-cell.is-selected").forEach((x) => x.classList.remove("is-selected"));
+                btn.classList.add("is-selected");
+                renderHeatmapDetail(ds, dayMap.get(ds));
+              });
+            });
+
+            if (state.hmSelectedDate && dayMap.has(state.hmSelectedDate)) {
+              renderHeatmapDetail(state.hmSelectedDate, dayMap.get(state.hmSelectedDate));
+            } else if (latestActiveDate) {
+              renderHeatmapDetail(latestActiveDate, dayMap.get(latestActiveDate));
+            } else {
+              renderHeatmapDetail("", null);
+            }
+          };
+
+          const preloadHeatmapCovers = () => {
+            const seen = new Set();
+            state.hmRecords.forEach((rec) => {
+              const sp = rec.spec || {};
+              const id = sp.appId ? String(sp.appId) : "";
+              if (!id || seen.has(id)) return;
+              seen.add(id);
+              const img = new Image();
+              img.decoding = "async";
+              img.src = coverForHeatmapGame({ appId: sp.appId, name: sp.gameName });
+            });
+            state.ghHmRecords.forEach((rec) => {
+              const sp = rec.spec || {};
+              const url = sp.coverUrl || "";
+              if (!url || seen.has(url)) return;
+              seen.add(url);
+              const img = new Image();
+              img.decoding = "async";
+              img.src = url;
+            });
+          };
+
+          const loadHeatmap = async (force = false) => {
+            const end = new Date();
+            const start = new Date();
+            start.setDate(end.getDate() - 365);
+            const startStr = fmtDateLocal(start);
+            const endStr = fmtDateLocal(end);
+            const [steamHmRes, ghHmRes] = await Promise.allSettled([
+              fetchJson(`/heatmap/records?startDate=${startStr}&endDate=${endStr}&page=1&size=1000`, force),
+              window
+                .fetch(`${GH_API_BASE}/heatmap?startDate=${startStr}&endDate=${endStr}`)
+                .then((r) => (r.ok ? r.json() : null)),
+            ]);
+            if (steamHmRes.status === "fulfilled" && steamHmRes.value) {
+              state.hmRecords = Array.isArray(steamHmRes.value.items) ? steamHmRes.value.items : [];
+            } else {
+              throw new Error("steam heatmap unavailable");
+            }
+            if (ghHmRes.status === "fulfilled" && ghHmRes.value && ghHmRes.value.enabled !== false) {
+              state.ghHmRecords = Array.isArray(ghHmRes.value.items) ? ghHmRes.value.items : [];
+            } else {
+              state.ghHmRecords = [];
+            }
+            renderHeatmap();
+            preloadHeatmapCovers();
+          };
+
+          const loadAll = async (force = false) => {
+            if (els.errorBox) els.errorBox.hidden = true;
+            if (els.refresh) els.refresh.classList.add("is-spinning");
+            if (force) clearCache();
+
+            const [pRes, sRes, bRes, rRes, gRes, hmRes] = await Promise.allSettled([
+              fetchJson("/profile", force),
+              fetchJson("/stats", force),
+              fetchJson("/badges", force),
+              fetchJson(`/recent?limit=${recentLimit}`, force),
+              loadAllGames(force),
+              els.hmCells ? loadHeatmap(force) : Promise.resolve(),
+              loadGameHub(),
+            ]);
+
+            let failCount = 0;
+            if (pRes.status === "fulfilled") renderProfile(pRes.value);
+            else failCount += 1;
+
+            if (sRes.status === "fulfilled") renderStats(sRes.value);
+            else failCount += 1;
+
+            if (bRes.status === "fulfilled") renderBadges(bRes.value);
+
+            if (rRes.status === "fulfilled") renderRecent(rRes.value);
+            else {
+              failCount += 1;
+              if (els.recentGrid) els.recentGrid.innerHTML = `<div class="hydro-steam-empty-box">最近游玩加载失败，请点击上方刷新重试。</div>`;
+            }
+
+            if (gRes.status === "rejected") {
+              failCount += 1;
+              if (els.libGrid) els.libGrid.innerHTML = `<div class="hydro-steam-empty-box">游戏库加载失败，请点击上方刷新重试。</div>`;
+            }
+
+            if (hmRes.status === "rejected" && els.hmDetail) {
+              els.hmDetail.innerHTML = `<span>热力图记录暂时不可用，请点击上方刷新重试。</span>`;
+            }
+
+            if (failCount > 0 && els.errorBox) {
+              els.errorBox.hidden = false;
+              if (els.errorMsg) {
+                els.errorMsg.textContent =
+                  failCount >= 3 ? "Steam 数据暂时不可用，可能正在后台刷新缓存，请稍后重试。" : "部分 Steam 模块同步超时，可点击右侧重试。";
+              }
+            }
+            if (els.refresh) els.refresh.classList.remove("is-spinning");
+          };
+
+          // 交互绑定
+          if (els.search) {
+            els.search.addEventListener("input", () => {
+              state.query = els.search.value;
+              state.page = 1;
+              if (els.clear) els.clear.hidden = !state.query;
+              renderLibrary();
+            });
+          }
+          if (els.clear) {
+            els.clear.addEventListener("click", () => {
+              state.query = "";
+              state.page = 1;
+              if (els.search) {
+                els.search.value = "";
+                els.search.focus();
+              }
+              els.clear.hidden = true;
+              renderLibrary();
+            });
+          }
+          els.sortBtns.forEach((btn) => {
+            btn.addEventListener("click", () => {
+              state.sortBy = btn.dataset.s2Sort || "playtime";
+              state.page = 1;
+              els.sortBtns.forEach((b) => b.classList.toggle("is-active", b === btn));
+              renderLibrary();
+            });
+          });
+          if (els.playedBtn) {
+            els.playedBtn.addEventListener("click", () => {
+              state.onlyPlayed = !state.onlyPlayed;
+              state.page = 1;
+              els.playedBtn.classList.toggle("is-active", state.onlyPlayed);
+              renderLibrary();
+            });
+          }
+          if (els.prev) {
+            els.prev.addEventListener("click", () => {
+              if (state.page > 1) {
+                state.page -= 1;
+                renderLibrary();
+                document.getElementById("steam-library")?.scrollIntoView({ behavior: "smooth", block: "start" });
+              }
+            });
+          }
+          if (els.next) {
+            els.next.addEventListener("click", () => {
+              state.page += 1;
+              renderLibrary();
+              document.getElementById("steam-library")?.scrollIntoView({ behavior: "smooth", block: "start" });
+            });
+          }
+          if (els.refresh) els.refresh.addEventListener("click", () => loadAll(true));
+          if (els.retry) els.retry.addEventListener("click", () => loadAll(true));
+          els.hmRangeBtns.forEach((btn) => {
+            btn.addEventListener("click", () => {
+              state.hmRangeDays = Number.parseInt(btn.dataset.s2HmRange || "180", 10) || 180;
+              els.hmRangeBtns.forEach((b) => b.classList.toggle("is-active", b === btn));
+              renderHeatmap();
+            });
+          });
+          els.hmSourceBtns.forEach((btn) => {
+            btn.addEventListener("click", () => {
+              state.hmSource = btn.dataset.s2HmSource || "all";
+              els.hmSourceBtns.forEach((b) => b.classList.toggle("is-active", b === btn));
+              state.hmSelectedDate = "";
+              renderHeatmap();
+            });
+          });
+
+          bindPointerSpotlight(root);
+          loadAll(false);
+        })();
+      </script>
+    </main>
+
+    <th:block th:replace="~{modules/footer}" />
+
+    <!-- FAB + 返回顶部 -->
+    <th:block th:replace="~{modules/fab}" />
+
+    <halo:footer />
+    <th:block
+      th:if="${not #strings.isEmpty(theme.config.advanced?.inject?.footer_html)}"
+      th:utext="${theme.config.advanced.inject.footer_html}"
+    />
+    <script
+      th:if="${not #strings.isEmpty(theme.config.advanced?.inject?.code_js)}"
+      th:utext="${theme.config.advanced.inject.code_js}"
+    ></script>
+  </body>
+</html>
+

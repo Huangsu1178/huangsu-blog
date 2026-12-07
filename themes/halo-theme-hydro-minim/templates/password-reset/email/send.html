@@ -1,0 +1,34 @@
+<!doctype html>
+<html
+  xmlns:th="https://www.thymeleaf.org"
+  th:replace="~{gateway_fragments/layout :: layout(title = |#{auth.passwordReset.send.title} - ${site.title}|, head = null, body = ~{::body})}"
+>
+  <th:block th:fragment="body">
+    <div class="gateway-wrapper hydro-auth-shell password-reset-page-wrapper">
+      <div th:replace="~{gateway_fragments/common::authAtmosphere('reset-send')}"></div>
+      <section class="hydro-auth-task" aria-labelledby="hydro-reset-send-title">
+        <div class="halo-form-wrapper">
+          <div class="hydro-auth-task__head">
+            <span>Recovery / Email</span>
+            <h1
+              id="hydro-reset-send-title"
+              class="form-title"
+              th:text="${sent} ? #{auth.passwordReset.sent.title} : #{auth.passwordReset.send.title}"
+            >
+              找回密码
+            </h1>
+            <p th:unless="${sent}" th:text="#{auth.passwordReset.send.description}">
+              输入注册邮箱，我们会发送一封带有时效链接的密码重置邮件。
+            </p>
+          </div>
+          <form th:replace="~{gateway_fragments/password_reset_email_send::form}"></form>
+          <div th:replace="~{gateway_fragments/common::passwordResetMethods}"></div>
+        </div>
+        <div class="hydro-auth-task__foot">
+          <div th:replace="~{gateway_fragments/common::returnToSiteContent}"></div>
+          <div th:replace="~{gateway_fragments/common::languageSwitcher}"></div>
+        </div>
+      </section>
+    </div>
+  </th:block>
+</html>

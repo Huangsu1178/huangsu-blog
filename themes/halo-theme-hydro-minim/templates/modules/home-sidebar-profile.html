@@ -1,0 +1,182 @@
+<section
+  th:fragment="profile(modifier)"
+  class="hydro-sidebar-card hydro-sidebar-profile hydro-sidebar-profile--v2"
+  th:classappend="${modifier}"
+  th:with="
+    sidebarConfig=${theme.config.home?.sidebar},
+    siteStats=${siteStatsFinder.getStats()},
+    profileTitle=${#strings.isEmpty(sidebarConfig?.profile_title) ? '荒溯' : sidebarConfig.profile_title},
+    brandLightMark=${not #strings.isEmpty(theme.config.identity?.brand?.logo) ? theme.config.identity.brand.logo : site.logo},
+    brandDarkMark=${not #strings.isEmpty(theme.config.identity?.brand?.dark_logo) ? theme.config.identity.brand.dark_logo : brandLightMark},
+    profileTagsRaw=${sidebarConfig == null or sidebarConfig.profile_tags == null ? '独立开发, AI 工作流, 开源折腾, 游戏玩家' : #strings.trim('' + sidebarConfig.profile_tags)},
+    profileTagsNorm=${#strings.replace(#strings.replace(profileTagsRaw, '，', ','), '、', ',')},
+    profileTagsList=${#strings.isEmpty(profileTagsNorm) ? null : #strings.arraySplit(profileTagsNorm, ',')},
+    showProfileSocials=${sidebarConfig == null or sidebarConfig.show_profile_socials != false},
+    profileExtraLabel=${sidebarConfig == null or sidebarConfig.profile_extra_label == null ? '项目' : #strings.trim('' + sidebarConfig.profile_extra_label)},
+    profileExtraUrl=${sidebarConfig == null or sidebarConfig.profile_extra_url == null ? '/portfolio' : #strings.trim('' + sidebarConfig.profile_extra_url)}
+  "
+>
+  <style>
+    .hydro-sidebar-profile--v2 .hydro-sidebar-profile__mark {
+      position: relative;
+      display: grid;
+      place-items: center;
+      width: 2.8rem;
+      height: 2.8rem;
+      padding: 0.36rem;
+      border-radius: 0.82rem;
+      border: 1px solid rgb(var(--hydro-ink-rgb) / 11%);
+      background: linear-gradient(155deg, rgb(255 255 255 / 88%), rgb(255 255 255 / 54%));
+      box-shadow:
+        0 6px 18px rgb(var(--hydro-shadow-rgb) / 6%),
+        inset 0 1px 0 rgb(255 255 255 / 80%);
+      transition: transform 0.28s cubic-bezier(0.22, 1, 0.36, 1), border-color 0.24s ease, box-shadow 0.24s ease;
+    }
+    .hydro-sidebar-profile--v2 .hydro-sidebar-profile__mark:hover {
+      transform: translateY(-1px) scale(1.05);
+      border-color: rgb(var(--hydro-teal-rgb, 78 205 196) / 42%);
+      box-shadow:
+        0 10px 22px rgb(var(--hydro-shadow-rgb) / 9%),
+        0 0 0 3px rgb(var(--hydro-teal-rgb, 78 205 196) / 10%);
+    }
+    :root[data-hydro-theme="dark"] .hydro-sidebar-profile--v2 .hydro-sidebar-profile__mark {
+      border-color: rgb(255 255 255 / 13%);
+      background: linear-gradient(155deg, rgb(255 255 255 / 10%), rgb(255 255 255 / 4%));
+      box-shadow:
+        0 8px 20px rgb(0 0 0 / 34%),
+        inset 0 1px 0 rgb(255 255 255 / 12%);
+    }
+    .hydro-sidebar-profile--v2 .hydro-sidebar-profile__mark img.hydro-sp-mark__img {
+      grid-area: 1 / 1;
+      width: 100%;
+      height: 100%;
+      object-fit: contain;
+      display: block;
+      transition: opacity 0.24s ease;
+    }
+    .hydro-sidebar-profile--v2 .hydro-sp-mark__img--dark,
+    :root[data-hydro-theme="dark"] .hydro-sidebar-profile--v2 .hydro-sp-mark__img--light {
+      opacity: 0;
+    }
+    :root[data-hydro-theme="dark"] .hydro-sidebar-profile--v2 .hydro-sp-mark__img--dark {
+      opacity: 1;
+    }
+  </style>
+  <div class="hydro-sp2__top">
+    <div class="hydro-sidebar-profile__head">
+      <span class="hydro-sidebar-profile__eyebrow" th:text="${sidebarConfig?.profile_eyebrow ?: '你好，我是荒溯'}"
+        >你好，我是荒溯</span
+      >
+      <span class="hydro-sidebar-profile__mark" aria-hidden="true">
+        <img
+          th:if="${not #strings.isEmpty(brandLightMark)}"
+          th:src="${brandLightMark}"
+          class="hydro-sp-mark__img hydro-sp-mark__img--light"
+          alt=""
+          loading="eager"
+          decoding="async"
+        />
+        <img
+          th:if="${not #strings.isEmpty(brandDarkMark)}"
+          th:src="${brandDarkMark}"
+          class="hydro-sp-mark__img hydro-sp-mark__img--dark"
+          alt=""
+          loading="eager"
+          decoding="async"
+        />
+        <strong th:if="${#strings.isEmpty(brandLightMark)}">HS</strong>
+      </span>
+    </div>
+
+    <div class="hydro-sp2__identity">
+      <h2 th:text="${profileTitle}">荒溯</h2>
+      <div
+        class="hydro-sidebar-profile__description hydro-setting-rich-text"
+        th:if="${not #strings.isEmpty(sidebarConfig?.profile_description)}"
+        th:utext="${sidebarConfig.profile_description}"
+      >
+        写代码，玩游戏，顺便观察世界。
+      </div>
+    </div>
+
+    <div
+      class="hydro-sp2__tags"
+      th:if="${profileTagsList != null and #arrays.length(profileTagsList) > 0}"
+      aria-label="个人标签"
+    >
+      <span
+        th:each="tag : ${profileTagsList}"
+        th:with="tagClean=${#strings.trim(tag)}"
+        th:if="${not #strings.isEmpty(tagClean)}"
+        th:text="${tagClean}"
+        >标签</span
+      >
+    </div>
+  </div>
+
+  <div class="hydro-sp2__bottom">
+    <dl
+      class="hydro-sidebar-profile__stats"
+      th:if="${sidebarConfig == null or sidebarConfig.show_stats != false}"
+      aria-label="站点统计"
+    >
+      <div>
+        <dt>访问</dt>
+        <dd th:text="${siteStats?.visit ?: 0}">0</dd>
+      </div>
+      <div>
+        <dt>文章</dt>
+        <dd th:text="${siteStats?.post ?: 0}">0</dd>
+      </div>
+      <div>
+        <dt>评论</dt>
+        <dd th:text="${siteStats?.comment ?: 0}">0</dd>
+      </div>
+      <div>
+        <dt>点赞</dt>
+        <dd th:text="${siteStats?.upvote ?: 0}">0</dd>
+      </div>
+    </dl>
+
+    <div class="hydro-sp2__footer">
+      <div
+        class="hydro-sp2__socials"
+        th:if="${showProfileSocials or (not #strings.isEmpty(profileExtraLabel) and not #strings.isEmpty(profileExtraUrl))}"
+        aria-label="快捷入口"
+      >
+        <th:block th:if="${showProfileSocials}">
+          <a
+            th:each="item : ${theme.config.identity?.social?.links}"
+            th:if="${not #strings.isEmpty(item.url) and item.url != '#'}"
+            th:href="${item.url}"
+            th:target="${item.new_tab == true ? '_blank' : '_self'}"
+            th:attr="aria-label=${item.label},title=${item.label}"
+            rel="noreferrer noopener"
+            class="hydro-sp2__social-btn"
+          >
+            <span th:if="${not #strings.isEmpty(item.icon)}" th:utext="${item.icon}" aria-hidden="true"></span>
+            <span th:if="${#strings.isEmpty(item.icon)}" th:text="${item.label}">Link</span>
+          </a>
+        </th:block>
+        <a
+          th:if="${not #strings.isEmpty(profileExtraLabel) and not #strings.isEmpty(profileExtraUrl)}"
+          class="hydro-sp2__social-btn hydro-sp2__social-btn--text"
+          th:href="${profileExtraUrl}"
+          th:title="${profileExtraLabel}"
+          th:text="${profileExtraLabel}"
+        >
+          项目
+        </a>
+      </div>
+
+      <a
+        class="hydro-sidebar-profile__action"
+        th:if="${not #strings.isEmpty(sidebarConfig?.profile_button_label) and not #strings.isEmpty(sidebarConfig?.profile_button_url)}"
+        th:href="${sidebarConfig.profile_button_url}"
+      >
+        <span aria-hidden="true">→</span>
+        <strong th:text="${sidebarConfig.profile_button_label}">了解更多</strong>
+      </a>
+    </div>
+  </div>
+</section>

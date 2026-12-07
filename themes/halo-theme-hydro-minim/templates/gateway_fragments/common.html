@@ -1,0 +1,226 @@
+<script async type="module" crossorigin src="/themes/halo-theme-hydro-minim/assets/modulepreload-polyfill-BM1gQmJw.js"></script>
+<th:block th:fragment="basicStaticResources">
+  <th:block th:replace="~{gateway_fragments/common::basicScriptResources}"></th:block>
+</th:block>
+
+<th:block th:fragment="basicScriptResources">
+  <script th:inline="javascript">
+    const i18nResources = {
+      sendVerificationCodeSending: `[(#{js.sendVerificationCode.sending})]`,
+      sendVerificationCodeSuccess: `[(#{js.sendVerificationCode.success})]`,
+      sendVerificationCodeFailed: `[(#{js.sendVerificationCode.failed})]`,
+      passwordConfirmationFailed: `[(#{js.passwordConfirmation.failed})]`,
+    };
+  </script>
+
+  <script  src="/js/main.js"></script>
+
+  <th:block th:if="${globalInfo != null and #strings.contains(globalInfo.toString(), 'captchaProvider')}">
+    <th:block th:if="${#strings.equalsIgnoreCase(globalInfo.captchaProvider, 'ALTCHA')}">
+      <script async defer th:src="@{/webjars/altcha/dist/altcha.i18n.js}" type="module"></script>
+      <script th:src="@{/js/altcha-lib.iife.js}"></script>
+      <script th:src="@{/js/altcha-utils.js}"></script>
+    </th:block>
+  </th:block>
+</th:block>
+
+<th:block th:fragment="basicStyleResources"></th:block>
+
+<div th:remove="tag" th:fragment="languageSwitcher">
+  <div class="language-switcher">
+    <label for="language-select" aria-label="Language">
+      <svg viewBox="0 0 24 24" width="1.2em" height="1.2em" aria-hidden="true">
+        <path
+          fill="currentColor"
+          d="m12.87 15.07l-2.54-2.51l.03-.03A17.5 17.5 0 0 0 14.07 6H17V4h-7V2H8v2H1v2h11.17C11.5 7.92 10.44 9.75 9 11.35C8.07 10.32 7.3 9.19 6.69 8h-2c.73 1.63 1.73 3.17 2.98 4.56l-5.09 5.02L4 19l5-5l3.11 3.11zM18.5 10h-2L12 22h2l1.12-3h4.75L21 22h2zm-2.62 7l1.62-4.33L19.12 17z"
+        ></path>
+      </svg>
+    </label>
+    <select id="language-select" onchange="changeLanguage()">
+      <option value="en" th:selected="${#locale.toLanguageTag} == 'en'">English</option>
+      <option value="es" th:selected="${#locale.toLanguageTag} == 'es'">Español</option>
+      <option value="zh-CN" th:selected="${#locale.toLanguageTag} == 'zh-CN'">简体中文</option>
+      <option value="zh-TW" th:selected="${#locale.toLanguageTag} == 'zh-TW'">繁体中文</option>
+    </select>
+    <script type="text/javascript">
+      function changeLanguage() {
+        const selectedLanguage = document.getElementById("language-select").value;
+        const currentURL = new URL(window.location.href);
+        currentURL.searchParams.set("language", selectedLanguage);
+
+        history.replaceState(null, "", currentURL.toString());
+        window.location.reload();
+      }
+    </script>
+  </div>
+</div>
+
+<div th:remove="tag" th:fragment="haloLogo">
+  <div class="hydro-auth-brand" hidden>
+    <span class="hydro-auth-brand__title" th:text="${site.title}">荒溯小站</span>
+  </div>
+</div>
+
+<nav
+  th:fragment="authTabs(active)"
+  th:if="${globalInfo != null and globalInfo.allowRegistration}"
+  class="hydro-auth-tabs"
+  aria-label="切换登录或注册"
+>
+  <a th:href="@{/login}" th:classappend="${active == 'login'} ? ' is-active' : ''" th:text="#{auth.login.title}">登录</a>
+  <a th:href="@{/signup}" th:classappend="${active == 'signup'} ? ' is-active' : ''" th:text="#{auth.signup.title}">注册</a>
+</nav>
+
+<section
+  th:fragment="authAtmosphere(mode)"
+  class="hydro-auth-atmosphere"
+  th:classappend="${mode == 'logout' ? ' hydro-auth-atmosphere--logout' : ' hydro-auth-atmosphere--' + mode}"
+  th:with="
+    markLogoSrc = ${theme.config.identity?.brand == null || #strings.isEmpty(theme.config.identity.brand.logo) ? #theme.assets('/brand/huangsu-station-mark.svg') : theme.config.identity.brand.logo},
+    darkMarkLogoSrc = ${theme.config.identity?.brand == null || #strings.isEmpty(theme.config.identity.brand.dark_logo) ? markLogoSrc : theme.config.identity.brand.dark_logo},
+    modeCode = ${mode == 'signup' ? '02 · JOIN' : (mode == 'logout' ? '05 · SESSION' : (mode == 'totp' ? '04 · 2FA' : ((mode == 'reset-send' or mode == 'reset-confirm') ? '03 · RECOVERY' : '01 · ACCESS')))},
+    passTag = ${mode == 'signup' ? 'NEW PASS' : (mode == 'logout' ? 'SESSION EXIT' : (mode == 'totp' ? '2FA GUARD' : ((mode == 'reset-send' or mode == 'reset-confirm') ? 'KEY RECOVERY' : 'STATION PASS')))},
+    passState = ${mode == 'signup' ? 'OPEN' : (mode == 'logout' ? 'SAFE EXIT' : (mode == 'totp' ? 'VERIFY' : ((mode == 'reset-send' or mode == 'reset-confirm') ? 'RECOVERY' : 'ACTIVE')))},
+    passName = ${mode == 'signup' ? '新建荒溯通行证' : (mode == 'logout' ? '签退当前设备会话' : (mode == 'totp' ? '动态口令二次保护' : ((mode == 'reset-send' or mode == 'reset-confirm') ? '账号安全密钥重置' : '荒溯小站身份通行证')))},
+    passSub = ${mode == 'signup' ? '同步全站收藏、评论与个人空间' : (mode == 'logout' ? '仅释放本机登录态，不影响站点内容' : (mode == 'totp' ? '每 30 秒刷新的一次性验证口令' : ((mode == 'reset-send' or mode == 'reset-confirm') ? '通过绑定邮箱安全核验并重设密码' : 'RSA 加密直连 · 控制台与个人中心')))},
+    spec1Label = ${mode == 'logout' ? '影响范围' : (mode == 'totp' ? '验证机制' : ((mode == 'reset-send' or mode == 'reset-confirm') ? '核验方式' : '安全保护'))},
+    spec1Val = ${mode == 'logout' ? '仅当前设备' : (mode == 'totp' ? '6 位动态码' : ((mode == 'reset-send' or mode == 'reset-confirm') ? '时效邮件' : 'RSA 加密'))},
+    spec2Label = ${mode == 'logout' ? '公开内容' : (mode == 'signup' ? '交互校验' : (mode == 'totp' ? '刷新周期' : '数据同步'))},
+    spec2Val = ${mode == 'logout' ? '照常浏览' : (mode == 'signup' ? '实时强弱检' : (mode == 'totp' ? '30 秒轮换' : '收藏与互动'))},
+    spec3Label = ${mode == 'logout' ? '站点数据' : '外观体验'},
+    spec3Val = ${mode == 'logout' ? '零改动保留' : '双色自适应'},
+    modeKicker = ${mode == 'signup' ? 'CREATE ACCOUNT' : (mode == 'logout' ? 'SESSION HANDOFF' : (mode == 'totp' ? 'TWO-FACTOR AUTH' : ((mode == 'reset-send' or mode == 'reset-confirm') ? 'ACCOUNT RECOVERY' : 'WELCOME BACK')))},
+    modeTitle = ${mode == 'signup' ? '加入 ' + site.title : (mode == 'logout' ? '安全结束会话' : (mode == 'totp' ? '两步身份验证' : (mode == 'reset-confirm' ? '设定全新密码' : (mode == 'reset-send' ? '找回访问权限' : '回到' + site.title))))},
+    modeSubtitle = ${mode == 'signup' ? '一分钟建立专属账号，解锁评论互动与文章收藏同步。' : (mode == 'logout' ? '退出仅结束本设备登录状态，所有公开页面仍可自由浏览。' : (mode == 'totp' ? '请输入认证应用中的 6 位动态口令，以确认本次操作。' : ((mode == 'reset-send' or mode == 'reset-confirm') ? '验证注册邮箱后即可重设登录密码，链接具有时效保护。' : (#strings.isEmpty(site.subtitle) ? '写代码，玩游戏，顺便观察世界。' : site.subtitle))))},
+    modeStatus = ${mode == 'signup' ? '注册通道已就绪' : (mode == 'logout' ? '退出不会修改任何内容' : (mode == 'totp' ? '动态口令实时保护中' : ((mode == 'reset-send' or mode == 'reset-confirm') ? '加密校验通道已就绪' : '加密身份入口已就绪')))}
+  "
+  aria-labelledby="hydro-auth-atmosphere-title"
+>
+  <svg class="hydro-auth-waves" viewBox="0 0 420 260" fill="none" aria-hidden="true">
+    <path d="M-20 190 C 90 130, 170 215, 290 138 C 350 100, 395 65, 445 36" stroke="currentColor" stroke-width="1" />
+    <path d="M10 226 C 122 158, 206 238, 320 162 C 374 126, 408 94, 448 68" stroke="currentColor" stroke-width="0.9" />
+    <path d="M52 254 C 158 192, 240 258, 352 186 C 398 156, 424 128, 452 104" stroke="currentColor" stroke-width="0.75" />
+    <circle cx="332" cy="78" r="56" stroke="currentColor" stroke-width="0.85" stroke-dasharray="3 6" />
+    <circle cx="332" cy="78" r="24" stroke="currentColor" stroke-width="0.85" />
+  </svg>
+
+  <div class="hydro-auth-atmosphere__topline" aria-hidden="true">
+    <span class="hydro-auth-atmosphere__brand-pill">
+      <span class="hydro-auth-atmosphere__brand-dot"></span>
+      <span th:text="${site.title}">荒溯小站</span>
+    </span>
+    <span class="hydro-auth-atmosphere__code" th:text="${modeCode}">01 · ACCESS</span>
+  </div>
+
+  <div class="hydro-auth-pass" aria-hidden="true">
+    <div class="hydro-auth-pass__top">
+      <span class="hydro-auth-pass__tag" th:text="${passTag}">STATION PASS</span>
+      <span class="hydro-auth-pass__badge">
+        <i></i>
+        <span th:text="${passState}">ACTIVE</span>
+      </span>
+    </div>
+
+    <div class="hydro-auth-pass__main">
+      <div class="hydro-auth-pass__emblem">
+        <img class="hydro-auth-atom__mark hydro-auth-atom__mark--light" th:src="${markLogoSrc}" alt="" />
+        <img class="hydro-auth-atom__mark hydro-auth-atom__mark--dark" th:src="${darkMarkLogoSrc}" alt="" />
+      </div>
+      <div class="hydro-auth-pass__info">
+        <strong th:text="${passName}">荒溯小站身份通行证</strong>
+        <span th:text="${passSub}">RSA 加密直连 · 控制台与个人中心</span>
+      </div>
+    </div>
+
+    <dl class="hydro-auth-pass__specs">
+      <div>
+        <dt th:text="${spec1Label}">安全保护</dt>
+        <dd th:text="${spec1Val}">RSA 加密</dd>
+      </div>
+      <div>
+        <dt th:text="${spec2Label}">数据同步</dt>
+        <dd th:text="${spec2Val}">收藏与互动</dd>
+      </div>
+      <div>
+        <dt th:text="${spec3Label}">外观体验</dt>
+        <dd th:text="${spec3Val}">双色自适应</dd>
+      </div>
+    </dl>
+  </div>
+
+  <div class="hydro-auth-atmosphere__copy">
+    <p th:text="${modeKicker}">WELCOME BACK</p>
+    <h1 id="hydro-auth-atmosphere-title" th:text="${modeTitle}">回到荒溯小站</h1>
+    <span th:text="${modeSubtitle}">写代码，玩游戏，顺便观察世界。</span>
+  </div>
+
+  <div class="hydro-auth-atmosphere__foot" aria-hidden="true">
+    <div class="hydro-auth-atmosphere__status">
+      <i></i>
+      <span th:text="${modeStatus}">加密身份入口已就绪</span>
+    </div>
+    <span class="hydro-auth-atmosphere__host">HUANGSU.ME</span>
+  </div>
+</section>
+
+<div th:remove="tag" th:fragment="socialAuthProviders">
+  <th:block th:unless="${#lists.isEmpty(socialAuthProviders)}">
+    <div class="divider-wrapper">
+      <hr />
+      <span th:text="#{socialLogin.label}"></span>
+      <hr />
+    </div>
+    <ul class="pill-items">
+      <li th:each="provider : ${socialAuthProviders}">
+        <a th:href="${provider.spec.authenticationUrl}">
+          <img th:src="${provider.spec.logo}" th:alt="|${provider.spec.displayName}'s icon|" />
+          <span th:text="${provider.spec.displayName}"></span>
+        </a>
+      </li>
+    </ul>
+  </th:block>
+</div>
+
+<div th:remove="tag" th:fragment="passwordResetMethods">
+  <th:block th:unless="${#lists.isEmpty(otherMethods)}">
+    <div class="divider-wrapper">
+      <hr />
+      <span th:text="#{passwordResetMethods.label}"></span>
+      <hr />
+    </div>
+    <ul class="pill-items">
+      <li th:each="method : ${otherMethods}">
+        <a th:href="${method.href}">
+          <img th:src="${method.icon}" th:alt="|${method.name}'s icon|" />
+          <span th:text="${#messages.msgOrNull('passwordResetMethods.' + method.name + '.displayName') ?: method.name}">
+          </span>
+        </a>
+      </li>
+    </ul>
+  </th:block>
+</div>
+
+<div th:remove="tag" th:fragment="signupNoticeContent">
+  <div th:if="${globalInfo.allowRegistration}" class="signup-notice-content">
+    <span th:text="#{signupNotice.description}"></span>
+    <a th:href="@{/signup}" th:text="#{signupNotice.link}"></a>
+  </div>
+</div>
+
+<div th:remove="tag" th:fragment="loginNoticeContent">
+  <div th:if="${globalInfo.allowRegistration}" class="login-notice-content">
+    <span th:text="#{loginNotice.description}"></span>
+    <a th:href="@{/login}" th:text="#{loginNotice.link}"></a>
+  </div>
+</div>
+
+<div th:remove="tag" th:fragment="returnToSiteContent">
+  <div class="returntosite-content">
+    <a th:href="@{/}">
+      <svg viewBox="0 0 24 24" width="1.2em" height="1.2em" aria-hidden="true">
+        <path fill="currentColor" d="M21 11H6.83l3.58-3.59L9 6l-6 6l6 6l1.41-1.42L6.83 13H21z"></path>
+      </svg>
+      <span th:text="#{returnToSite}"></span>
+    </a>
+  </div>
+</div>

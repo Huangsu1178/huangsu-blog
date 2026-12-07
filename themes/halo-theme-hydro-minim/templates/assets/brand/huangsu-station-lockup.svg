@@ -1,0 +1,56 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 252 84" fill="none" role="img" aria-labelledby="hsl-title hsl-desc">
+  <title id="hsl-title">荒溯小站横向标志</title>
+  <desc id="hsl-desc">荒溯小站（HUANGSU.ME）横向品牌标志：左侧几何溯流 H 标识，右侧中文站名与站长域名副标。</desc>
+  <defs>
+    <linearGradient id="hslTeal" x1="14" y1="81" x2="114" y2="47" gradientUnits="userSpaceOnUse">
+      <stop offset="0%" stop-color="#129d94"/>
+      <stop offset="100%" stop-color="#4ecdc4"/>
+    </linearGradient>
+    <linearGradient id="hslCoral" x1="84" y1="18" x2="106" y2="44" gradientUnits="userSpaceOnUse">
+      <stop offset="0%" stop-color="#ff5757"/>
+      <stop offset="100%" stop-color="#ff847a"/>
+    </linearGradient>
+    <mask id="hslCut" maskUnits="userSpaceOnUse" x="0" y="0" width="128" height="128">
+      <rect width="128" height="128" fill="#fff"/>
+      <path d="M 14 81 C 36 81, 47 72, 64 64 C 81 56, 92 47, 114 47" stroke="#000" stroke-width="24" stroke-linecap="round"/>
+    </mask>
+    <clipPath id="hslCrown">
+      <path d="M 76 0 L 128 0 L 128 47 C 98 47, 86 55, 76 61 Z"/>
+    </clipPath>
+    <clipPath id="hslBodyR">
+      <path d="M 76 61 C 86 55, 98 47, 128 47 L 128 128 L 76 128 Z"/>
+    </clipPath>
+  </defs>
+  <style>
+    .cn {
+      fill: #111214;
+      font-family: "PingFang SC", "Hiragino Sans GB", "Noto Sans SC", "Microsoft YaHei", system-ui, -apple-system, sans-serif;
+      font-size: 30px;
+      font-weight: 700;
+      letter-spacing: 0.1em;
+    }
+    .en {
+      fill: #111214;
+      fill-opacity: 0.52;
+      font-family: "Space Mono", "JetBrains Mono", ui-monospace, SFMono-Regular, Menlo, monospace;
+      font-size: 12px;
+      font-weight: 700;
+      letter-spacing: 0.25em;
+    }
+    .dot {
+      fill: #ff6b6b;
+      fill-opacity: 1;
+    }
+  </style>
+  <g transform="translate(8 9) scale(0.515625)">
+    <g mask="url(#hslCut)">
+      <rect x="22" y="18" width="22" height="92" rx="9" fill="#111214"/>
+      <rect x="84" y="18" width="22" height="92" rx="9" fill="#111214" clip-path="url(#hslBodyR)"/>
+      <rect x="84" y="18" width="22" height="92" rx="9" fill="url(#hslCoral)" clip-path="url(#hslCrown)"/>
+    </g>
+    <path d="M 14 81 C 36 81, 47 72, 64 64 C 81 56, 92 47, 114 47" stroke="url(#hslTeal)" stroke-width="14.5" stroke-linecap="round"/>
+  </g>
+  <line x1="83" y1="20" x2="83" y2="64" stroke="#111214" stroke-opacity="0.14" stroke-width="1.5" stroke-linecap="round"/>
+  <text class="cn" x="98" y="42">荒溯小站</text>
+  <text class="en" x="99.5" y="65.5">HUANGSU<tspan class="dot">.</tspan>ME</text>
+</svg>

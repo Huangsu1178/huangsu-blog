@@ -1,0 +1,15 @@
+apiVersion: v1alpha1
+kind: Role
+metadata:
+  name: role-template-gamehub-public-apis
+  labels:
+    halo.run/role-template: "true"
+    rbac.authorization.halo.run/aggregate-to-anonymous: "true"
+    halo.run/hidden: "true"
+  annotations:
+    rbac.authorization.halo.run/module: "GameHub Plugin"
+    rbac.authorization.halo.run/display-name: "GameHub 公开与令牌推送接口"
+rules:
+  - apiGroups: [ "api.gamehub.huangsu.me" ]
+    resources: [ "*" ]
+    verbs: [ "get", "list", "create" ]

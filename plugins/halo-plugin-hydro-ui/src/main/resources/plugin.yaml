@@ -1,0 +1,17 @@
+apiVersion: plugin.halo.run/v1alpha1
+kind: Plugin
+metadata:
+  name: hydro-ui
+spec:
+  enabled: true
+  requires: ">=2.22.0"
+  author:
+    name: huangsu
+    website: https://huangsu.me
+  logo: logo.svg
+  homepage: https://huangsu.me
+  displayName: "氢·简 后台与个人中心视觉增强 (Hydro UI)"
+  description: "为 Halo 管理控制台（/console）与个人中心（/uc）注入与前台「氢·简」主题同源的浅色清透视觉语言、品牌侧栏与克制微交互，支持随时一键启停。"
+  version: "1.0.0"
+  license:
+    - name: MIT
