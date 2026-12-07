@@ -48,7 +48,7 @@ jobs:
           node --check /tmp/hydro-ui-main.mjs
 
       - name: Setup JDK 21
-        uses: actions/setup-java@v4
+        uses: actions/setup-java@v6
         with:
           distribution: temurin
           java-version: "21"
