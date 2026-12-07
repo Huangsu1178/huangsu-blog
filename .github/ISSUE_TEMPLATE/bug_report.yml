@@ -1,0 +1,42 @@
+name: 问题反馈 (Bug Report)
+description: 反馈主题视觉、动效交互、自研插件或部署中的异常问题
+title: "[Bug]: "
+labels: ["bug"]
+body:
+  - type: dropdown
+    id: module
+    attributes:
+      label: 所属模块
+      options:
+        - 前台主题 (halo-theme-hydro-minim)
+        - 后台/个人中心增强插件 (halo-plugin-hydro-ui)
+        - 跨平台游戏聚合插件 (halo-plugin-gamehub)
+        - Docker Compose 部署编排
+    validations:
+      required: true
+  - type: textarea
+    id: description
+    attributes:
+      label: 问题描述
+      description: 请清晰描述实际现象与预期表现
+      placeholder: 例如：在某页面悬浮/点击时出现样式错位或报错…
+    validations:
+      required: true
+  - type: textarea
+    id: repro
+    attributes:
+      label: 复现步骤与环境
+      description: 请说明浏览器版本、深浅色模式、桌面端/移动端及复现路径
+      placeholder: |
+        - Halo 版本：2.27.3
+        - 浏览器与设备：Chrome / macOS
+        - 复现步骤：
+          1. 打开 ...
+          2. 点击 ...
+    validations:
+      required: true
+  - type: textarea
+    id: extra
+    attributes:
+      label: 截图或控制台报错（可选）
+      placeholder: 可直接粘贴截图或浏览器 DevTools Console 报错信息

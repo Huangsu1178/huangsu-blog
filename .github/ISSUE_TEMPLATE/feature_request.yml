@@ -1,0 +1,27 @@
+name: 功能建议 (Feature Request)
+description: 提出新的视觉设计、交互细节或插件功能想法
+title: "[Feat]: "
+labels: ["enhancement"]
+body:
+  - type: dropdown
+    id: module
+    attributes:
+      label: 涉及模块
+      options:
+        - 前台主题 (halo-theme-hydro-minim)
+        - 后台/个人中心增强插件 (halo-plugin-hydro-ui)
+        - 跨平台游戏聚合插件 (halo-plugin-gamehub)
+        - 其他 / 文档
+    validations:
+      required: true
+  - type: textarea
+    id: idea
+    attributes:
+      label: 期望的功能或优化
+      description: 描述想解决的痛点与理想交互体验
+    validations:
+      required: true
+  - type: textarea
+    id: context
+    attributes:
+      label: 参考案例或补充说明（可选）

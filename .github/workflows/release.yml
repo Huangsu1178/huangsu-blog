@@ -1,0 +1,131 @@
+name: Release Blog Suite
+
+on:
+  push:
+    tags:
+      - "v*"
+  workflow_dispatch:
+    inputs:
+      tag:
+        description: "Release tag name (e.g. v1.0.1-huangsu.36)"
+        required: true
+        default: "v1.0.1-huangsu.36"
+
+permissions:
+  contents: write
+
+jobs:
+  release:
+    name: Package Theme ZIP, Build Plugin JARs & Publish Release
+    runs-on: ubuntu-latest
+    steps:
+      - name: Checkout repository
+        uses: actions/checkout@v4
+
+      - name: Resolve release tag
+        id: meta
+        run: |
+          if [ "${{ github.event_name }}" = "workflow_dispatch" ]; then
+            TAG="${{ inputs.tag }}"
+          else
+            TAG="${GITHUB_REF_NAME}"
+          fi
+          echo "tag=${TAG}" >> "$GITHUB_OUTPUT"
+
+      - name: Setup Node.js
+        uses: actions/setup-node@v4
+        with:
+          node-version: "22"
+
+      - name: Verify JS before packaging
+        run: |
+          set -e
+          node --check themes/halo-theme-hydro-minim/templates/assets/js/hydro-motion.js
+          node --check themes/halo-theme-hydro-minim/templates/assets/js/hydro-auth.js
+          cp themes/halo-theme-hydro-minim/templates/assets/main-0gV2zhOT.js /tmp/main.mjs
+          node --check /tmp/main.mjs
+          cp plugins/halo-plugin-hydro-ui/src/main/resources/console/main.js /tmp/hydro-ui-main.mjs
+          node --check /tmp/hydro-ui-main.mjs
+
+      - name: Setup JDK 21
+        uses: actions/setup-java@v4
+        with:
+          distribution: temurin
+          java-version: "21"
+
+      - name: Setup Gradle
+        uses: gradle/actions/setup-gradle@v4
+        with:
+          gradle-version: "8.12"
+
+      - name: Build plugins & package theme ZIP
+        run: |
+          set -e
+          TAG="${{ steps.meta.outputs.tag }}"
+          DIST="${{ github.workspace }}/dist"
+          mkdir -p "$DIST"
+
+          # 1. Theme ZIP (theme.yaml at archive root for Halo Theme Manager direct upload)
+          (
+            cd themes/halo-theme-hydro-minim
+            zip -rq "$DIST/halo-theme-hydro-minim-${TAG}.zip" . -x "*.DS_Store"
+          )
+
+          # 2. GameHub Plugin JAR
+          (
+            cd plugins/halo-plugin-gamehub
+            gradle jar --no-daemon
+            cp build/libs/gamehub-*.jar "$DIST/"
+          )
+
+          # 3. Hydro UI Plugin JAR
+          (
+            cd plugins/halo-plugin-hydro-ui
+            gradle jar --no-daemon
+            cp build/libs/hydro-ui-*.jar "$DIST/"
+          )
+
+          # 4. SHA-256 checksums
+          (
+            cd "$DIST"
+            sha256sum *.zip *.jar > SHA256SUMS.txt
+            ls -lh
+            cat SHA256SUMS.txt
+          )
+
+      - name: Generate release notes
+        run: |
+          TAG="${{ steps.meta.outputs.tag }}"
+          cat > release-notes.md <<EOF
+          ## 荒溯小站 Halo 2 博客套件 \`${TAG}\`
+
+          本版本包含可直接上传至 Halo 2.27+ 后台安装的完整主题包与两款自研插件包：
+
+          ### 附件说明
+          - \`halo-theme-hydro-minim-${TAG}.zip\` — **氢·简 · 荒溯定制版主题**（外观 → 主题 → 安装主题 → 本地上传）
+          - \`gamehub-1.1.0.jar\` — **荒溯游戏中心插件 (GameHub)**（插件 → 安装插件 → 本地上传）
+          - \`hydro-ui-1.0.0.jar\` — **氢·简 后台与个人中心视觉增强插件 (Hydro UI)**（插件 → 安装插件 → 本地上传）
+          - \`SHA256SUMS.txt\` — 产物 SHA-256 校验清单
+
+          ### 核心亮点
+          - 前台主题：3D 阻尼卡牌（最新文章、侧栏、无边界滚动贴纸墙）、帧率无关临界阻尼顶栏、数字通行证认证与作者主页重构、全站分级防误选与非选中微交互。
+          - 后台与个人中心：通过官方 ESM UI 插件同时为 \`/console\` 与 \`/uc\` 注入同源浅色清透视觉语言与品牌侧栏，保护编辑器纯净体验。
+          - 跨平台游戏聚合：无缝对接 Steam 与暗区突围 / LOL / 雀魂等端游游玩数据与热力图。
+
+          详细变更记录请查阅 [CHANGELOG.md](https://github.com/Huangsu1178/huangsu-blog/blob/main/CHANGELOG.md)。
+          EOF
+
+      - name: Publish GitHub Release
+        env:
+          GH_TOKEN: ${{ secrets.GITHUB_TOKEN }}
+        run: |
+          TAG="${{ steps.meta.outputs.tag }}"
+          if gh release view "$TAG" >/dev/null 2>&1; then
+            gh release edit "$TAG" --title "荒溯小站 Halo 2 套件 ${TAG}" --notes-file release-notes.md
+            gh release upload "$TAG" dist/* --clobber
+          else
+            gh release create "$TAG" dist/* \
+              --title "荒溯小站 Halo 2 套件 ${TAG}" \
+              --notes-file release-notes.md \
+              --latest
+          fi
