@@ -174,7 +174,7 @@
         th:if="${not #strings.isEmpty(sidebarConfig?.profile_button_label) and not #strings.isEmpty(sidebarConfig?.profile_button_url)}"
         th:href="${sidebarConfig.profile_button_url}"
       >
-        <span aria-hidden="true">→</span>
+        <span aria-hidden="true"><svg class="hydro-ico hydro-ico--arrow-r" viewBox="0 0 24 24" aria-hidden="true"><path class="hydro-ico__dim" d="M4 12h16"/><path d="m14 6 6 6-6 6"/></svg></span>
         <strong th:text="${sidebarConfig.profile_button_label}">了解更多</strong>
       </a>
     </div>

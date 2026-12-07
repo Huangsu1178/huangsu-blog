@@ -14,7 +14,7 @@ spec:
   issues: https://github.com/Huangsu1178/halo-theme-hydro-minim/issues
   settingName: halo-theme-hydro-minim-setting
   configMapName: halo-theme-hydro-minim-configMap
-  version: 1.0.1-huangsu.36
+  version: 1.0.1-huangsu.37
   requires: '>=2.25.0'
   customTemplates:
     page:

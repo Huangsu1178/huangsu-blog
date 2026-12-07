@@ -190,7 +190,7 @@
 
           <div class="hydro-author-pass__actions">
             <a class="hydro-home-poster__action hydro-home-poster__action--primary" href="#author-articles">
-              <span aria-hidden="true">↓</span>
+              <span aria-hidden="true"><svg class="hydro-ico hydro-ico--arrow-d" viewBox="0 0 24 24" aria-hidden="true"><path class="hydro-ico__dim" d="M12 4v16"/><path d="m18 14-6 6-6-6"/></svg></span>
               <strong th:text="${theme.config.content?.page?.author_articles_label ?: '浏览文章'}">浏览文章</strong>
             </a>
             <a class="hydro-home-poster__action hydro-home-poster__action--secondary" th:href="@{/portfolio}">
@@ -266,35 +266,35 @@
       <nav class="hydro-author-quick" aria-label="作者页面快捷入口">
         <a class="hydro-author-quick-card" th:href="@{/archives}">
           <span class="hydro-author-quick-card__icon" aria-hidden="true">
-            <svg viewBox="0 0 24 24"><path d="M4 6h16M4 12h16M4 18h10"></path></svg>
+            <svg class="hydro-ico" viewBox="0 0 24 24" aria-hidden="true"><path d="M20 7H4"/><path class="hydro-ico__dim" d="M15 12H4M9 17H4"/></svg>
           </span>
           <span class="hydro-author-quick-card__copy">
             <strong>文章归档</strong>
             <em>按时间轴回看全部记录</em>
           </span>
-          <span class="hydro-author-quick-card__arrow" aria-hidden="true">↗</span>
+          <span class="hydro-author-quick-card__arrow" aria-hidden="true"><svg class="hydro-ico hydro-ico--arrow-ur" viewBox="0 0 24 24" aria-hidden="true"><path class="hydro-ico__dim" d="M6 18 18 6"/><path d="M9 6h9v9"/></svg></span>
         </a>
 
         <a class="hydro-author-quick-card" th:href="@{/categories}">
           <span class="hydro-author-quick-card__icon" aria-hidden="true">
-            <svg viewBox="0 0 24 24"><rect x="3" y="3" width="7" height="7" rx="1.5"></rect><rect x="14" y="3" width="7" height="7" rx="1.5"></rect><rect x="3" y="14" width="7" height="7" rx="1.5"></rect><rect x="14" y="14" width="7" height="7" rx="1.5"></rect></svg>
+            <svg class="hydro-ico" viewBox="0 0 24 24" aria-hidden="true"><path d="M6.5 10.5a4 4 0 1 1 0-8 4 4 0 0 1 0 8Z"/><path class="hydro-ico__dim" d="M17.5 21.5a4 4 0 1 1 0-8 4 4 0 0 1 0 8Z"/><path d="M6.5 21.5c-1.89 0-2.83 0-3.41-.59-.59-.58-.59-1.52-.59-3.41s0-2.83.59-3.41c.58-.59 1.52-.59 3.41-.59s2.83 0 3.41.59c.59.58.59 1.52.59 3.41s0 2.83-.59 3.41c-.58.59-1.52.59-3.41.59Z"/><path class="hydro-ico__dim" d="M17.5 10.5c-1.89 0-2.83 0-3.41-.59-.59-.58-.59-1.52-.59-3.41s0-2.83.59-3.41c.58-.59 1.52-.59 3.41-.59s2.83 0 3.41.59c.59.58.59 1.52.59 3.41s0 2.83-.59 3.41c-.58.59-1.52.59-3.41.59Z"/></svg>
           </span>
           <span class="hydro-author-quick-card__copy">
             <strong>主题分类</strong>
             <em>按领域探索不同专题内容</em>
           </span>
-          <span class="hydro-author-quick-card__arrow" aria-hidden="true">↗</span>
+          <span class="hydro-author-quick-card__arrow" aria-hidden="true"><svg class="hydro-ico hydro-ico--arrow-ur" viewBox="0 0 24 24" aria-hidden="true"><path class="hydro-ico__dim" d="M6 18 18 6"/><path d="M9 6h9v9"/></svg></span>
         </a>
 
         <a class="hydro-author-quick-card" th:href="${hasSteamPlugin ? '/steam' : '/about'}">
           <span class="hydro-author-quick-card__icon" aria-hidden="true">
-            <svg viewBox="0 0 24 24"><circle cx="12" cy="12" r="9"></circle><path d="M9.5 12h5M12 9.5v5"></path></svg>
+            <svg class="hydro-ico" viewBox="0 0 24 24" aria-hidden="true"><circle class="hydro-ico__dim" cx="12" cy="12" r="10"/><path d="M13.02 14.56c.5-.2.74-.3.94-.47.05-.04.09-.09.14-.14.16-.19.26-.44.46-.93.92-2.31 1.39-3.46.94-4.12a1.7 1.7 0 0 0-.4-.4c-.66-.45-1.81.01-4.12.94-.5.2-.74.3-.94.47a1.7 1.7 0 0 0-.14.14c-.16.19-.26.44-.46.93-.92 2.31-1.39 3.46-.94 4.12.1.16.24.29.4.4.66.45 1.81-.01 4.12-.94Z"/></svg>
           </span>
           <span class="hydro-author-quick-card__copy">
             <strong th:text="${hasSteamPlugin ? '游戏档案' : '关于小站'}">游戏档案</strong>
             <em th:text="${hasSteamPlugin ? 'Steam 与端游游玩热力图' : '了解站点与技术栈故事'}">Steam 与端游游玩热力图</em>
           </span>
-          <span class="hydro-author-quick-card__arrow" aria-hidden="true">↗</span>
+          <span class="hydro-author-quick-card__arrow" aria-hidden="true"><svg class="hydro-ico hydro-ico--arrow-ur" viewBox="0 0 24 24" aria-hidden="true"><path class="hydro-ico__dim" d="M6 18 18 6"/><path d="M9 6h9v9"/></svg></span>
         </a>
 
         <a
@@ -302,13 +302,13 @@
           th:href="${firstPost != null ? firstPost.status.permalink : author.status.permalink}"
         >
           <span class="hydro-author-quick-card__icon" aria-hidden="true">
-            <svg viewBox="0 0 24 24"><path d="M5 12h14M13 6l6 6-6 6"></path></svg>
+            <svg class="hydro-ico hydro-ico--arrow-r" viewBox="0 0 24 24" aria-hidden="true"><path class="hydro-ico__dim" d="M4 12h16"/><path d="m14 6 6 6-6 6"/></svg>
           </span>
           <span class="hydro-author-quick-card__copy">
             <strong>最新发布</strong>
             <em th:text="${firstPost != null ? firstPost.spec.title : '等待第一篇新文章'}">最新文章</em>
           </span>
-          <span class="hydro-author-quick-card__arrow" aria-hidden="true">↗</span>
+          <span class="hydro-author-quick-card__arrow" aria-hidden="true"><svg class="hydro-ico hydro-ico--arrow-ur" viewBox="0 0 24 24" aria-hidden="true"><path class="hydro-ico__dim" d="M6 18 18 6"/><path d="M9 6h9v9"/></svg></span>
         </a>
       </nav>
 
@@ -369,7 +369,7 @@
                   >2026.01.01</time
                 >
                 <span class="hydro-card__arrow" aria-hidden="true">
-                  <svg viewBox="0 0 24 24"><path d="M7 17 17 7M8 7h9v9"></path></svg>
+                  <svg class="hydro-ico hydro-ico--arrow-ur" viewBox="0 0 24 24" aria-hidden="true"><path class="hydro-ico__dim" d="M6 18 18 6"/><path d="M9 6h9v9"/></svg>
                 </span>
               </div>
               <div class="hydro-card__body">
@@ -400,7 +400,7 @@
               th:text="${#dates.format(post.spec.publishTime, 'yyyy.MM.dd')}"
               >2026.01.01</time
             >
-            <span class="hydro-author-index-row__arrow" aria-hidden="true">↗</span>
+            <span class="hydro-author-index-row__arrow" aria-hidden="true"><svg class="hydro-ico hydro-ico--arrow-ur" viewBox="0 0 24 24" aria-hidden="true"><path class="hydro-ico__dim" d="M6 18 18 6"/><path d="M9 6h9v9"/></svg></span>
           </a>
         </div>
 

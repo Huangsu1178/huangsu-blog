@@ -469,11 +469,11 @@
           border-color: var(--hydro-line-strong);
         }
         .hydro-steam-refresh svg {
-          width: 0.78rem;
-          height: 0.78rem;
+          width: 0.92rem;
+          height: 0.92rem;
           fill: none;
           stroke: currentColor;
-          stroke-width: 2;
+          stroke-width: var(--hydro-ico-stroke, 1.58);
           stroke-linecap: round;
           stroke-linejoin: round;
         }
@@ -600,11 +600,11 @@
           color: var(--hydro-muted);
         }
         .hydro-steam-spotlight__arrow {
-          width: 0.95rem;
-          height: 0.95rem;
+          width: 1.02rem;
+          height: 1.02rem;
           fill: none;
           stroke: var(--hydro-coral);
-          stroke-width: 2;
+          stroke-width: var(--hydro-ico-stroke, 1.58);
           stroke-linecap: round;
           stroke-linejoin: round;
           opacity: 0;
@@ -1371,11 +1371,11 @@
         .hydro-steam-search svg {
           position: absolute;
           left: 0.72rem;
-          width: 0.88rem;
-          height: 0.88rem;
+          width: 0.96rem;
+          height: 0.96rem;
           fill: none;
-          stroke: rgb(var(--hydro-ink-rgb) / 44%);
-          stroke-width: 2;
+          stroke: rgb(var(--hydro-ink-rgb) / 48%);
+          stroke-width: var(--hydro-ico-stroke, 1.58);
           pointer-events: none;
         }
         .hydro-steam-search input {
@@ -1574,11 +1574,11 @@
             background-color 0.25s;
         }
         .hydro-steam-card__arrow svg {
-          width: 0.9rem;
-          height: 0.9rem;
+          width: 0.98rem;
+          height: 0.98rem;
           fill: none;
           stroke: currentColor;
-          stroke-width: 2;
+          stroke-width: var(--hydro-ico-stroke, 1.58);
           stroke-linecap: round;
           stroke-linejoin: round;
         }
@@ -2209,7 +2209,7 @@
                     rel="noreferrer noopener"
                     aria-disabled="true"
                   >
-                    <span aria-hidden="true">→</span>
+                    <span aria-hidden="true"><svg class="hydro-ico hydro-ico--arrow-r" viewBox="0 0 24 24" aria-hidden="true"><path class="hydro-ico__dim" d="M4 12h16"/><path d="m14 6 6 6-6 6"/></svg></span>
                     <strong>访问 Steam 主页</strong>
                   </a>
                   <a class="hydro-steam-action hydro-steam-action--secondary" href="#gamehub-profiles">
@@ -2217,7 +2217,7 @@
                     <strong>非 Steam 战绩</strong>
                   </a>
                   <a class="hydro-steam-action hydro-steam-action--secondary" href="#steam-library">
-                    <span aria-hidden="true">↓</span>
+                    <span aria-hidden="true"><svg class="hydro-ico hydro-ico--arrow-d" viewBox="0 0 24 24" aria-hidden="true"><path class="hydro-ico__dim" d="M12 4v16"/><path d="m18 14-6 6-6-6"/></svg></span>
                     <strong>浏览全部游戏</strong>
                   </a>
                 </div>
@@ -2228,9 +2228,7 @@
                   <span aria-hidden="true">◈</span>
                   <h2>游玩概览</h2>
                   <button type="button" class="hydro-steam-refresh" data-s2-refresh title="刷新 Steam 数据">
-                    <svg viewBox="0 0 24 24" aria-hidden="true">
-                      <path d="M20 12a8 8 0 1 1-2.34-5.66M20 4v8h-8"></path>
-                    </svg>
+                    <svg class="hydro-ico hydro-ico--refresh" viewBox="0 0 24 24" aria-hidden="true"><g transform="translate(24 0) scale(-1 1)"><path d="M3.68 13v-1.67C3.68 6.73 7.44 3 12.08 3c3.04 0 5.7 1.6 7.17 4M2 11.33 3.68 13l1.68-1.67"/><path class="hydro-ico__dim" d="M20.31 11v1.67c0 4.6-3.77 8.33-8.43 8.33-3.05 0-5.72-1.6-7.2-4M22 12.67 20.31 11l-1.68 1.67"/></g></svg>
                     <span>刷新</span>
                   </button>
                 </div>
@@ -2399,10 +2397,7 @@
 
                 <div class="hydro-steam-toolbar">
                   <label class="hydro-steam-search" aria-label="搜索游戏">
-                    <svg viewBox="0 0 24 24" aria-hidden="true">
-                      <circle cx="11" cy="11" r="7"></circle>
-                      <path d="m20 20-3.5-3.5"></path>
-                    </svg>
+                    <svg class="hydro-ico" viewBox="0 0 24 24" aria-hidden="true"><circle cx="11.5" cy="11.5" r="8.75"/><path class="hydro-ico__dim" d="m18.2 18.2 3.3 3.3"/></svg>
                     <input type="search" placeholder="搜索游戏名称…" autocomplete="off" data-s2-search />
                     <button type="button" class="hydro-steam-search__clear" data-s2-clear aria-label="清除搜索" hidden>×</button>
                   </label>
@@ -2428,9 +2423,9 @@
               </div>
 
               <nav class="hydro-steam-pager" data-s2-pager hidden aria-label="游戏库分页">
-                <button type="button" class="hydro-steam-pill" data-s2-prev th:text="${theme.config.plugins?.steam?.previous_label ?: '← 上一页'}">← 上一页</button>
+                <button type="button" class="hydro-steam-pill" data-s2-prev><svg class="hydro-ico hydro-ico--arrow-l hydro-ico--inline" viewBox="0 0 24 24" aria-hidden="true"><path class="hydro-ico__dim" d="M20 12H4"/><path d="m10 6-6 6 6 6"/></svg> <span th:text="${#strings.trim(#strings.replace(theme.config.plugins?.steam?.previous_label ?: '上一页', '←', ''))}">上一页</span></button>
                 <span class="hydro-steam-pager__info" data-s2-page-info>1 / 1</span>
-                <button type="button" class="hydro-steam-pill" data-s2-next th:text="${theme.config.plugins?.steam?.next_label ?: '下一页 →'}">下一页 →</button>
+                <button type="button" class="hydro-steam-pill" data-s2-next><span th:text="${#strings.trim(#strings.replace(theme.config.plugins?.steam?.next_label ?: '下一页', '→', ''))}">下一页</span> <svg class="hydro-ico hydro-ico--arrow-r hydro-ico--inline" viewBox="0 0 24 24" aria-hidden="true"><path class="hydro-ico__dim" d="M4 12h16"/><path d="m14 6 6 6-6 6"/></svg></button>
               </nav>
             </section>
           </th:block>
@@ -2950,7 +2945,7 @@
                 <div class="hydro-steam-card__shade" aria-hidden="true"></div>
                 ${badgeText ? `<span class="${badgeClass}">${esc(badgeText)}</span>` : ""}
                 <span class="hydro-steam-card__arrow" aria-hidden="true">
-                  <svg viewBox="0 0 24 24"><path d="M7 17 17 7M8 7h9v9"></path></svg>
+                  <svg class="hydro-ico hydro-ico--arrow-ur" viewBox="0 0 24 24" aria-hidden="true"><path class="hydro-ico__dim" d="M6 18 18 6"/><path d="M9 6h9v9"/></svg>
                 </span>
               </div>
               <div class="hydro-steam-card__body">
@@ -3071,7 +3066,7 @@
                           <strong>${esc(g.name || "Untitled")}</strong>
                           <span>近两周 ${esc(t2w)} · 累计 ${esc(tall)}</span>
                         </span>
-                        <svg class="hydro-steam-spotlight__arrow" viewBox="0 0 24 24" aria-hidden="true"><path d="M5 12h14M13 5l7 7-7 7"></path></svg>
+                        <svg class="hydro-ico hydro-ico--arrow-r hydro-steam-spotlight__arrow" viewBox="0 0 24 24" aria-hidden="true"><path class="hydro-ico__dim" d="M4 12h16"/><path d="m14 6 6 6-6 6"/></svg>
                       </a>
                     </li>`;
                   })
@@ -3300,7 +3295,7 @@
                 <img class="hydro-hm-hero-card__img" src="${esc(img)}" alt="${esc(g.name)}" loading="lazy" decoding="async" data-fallback-title="${esc(g.name)}" />
                 <span class="hydro-hm-hero-card__scrim" aria-hidden="true"></span>
                 ${platBadge}
-                ${enableLink && isSteam ? `<span class="hydro-hm-hero-card__arrow" aria-hidden="true">↗</span>` : ""}
+                ${enableLink && isSteam ? `<span class="hydro-hm-hero-card__arrow" aria-hidden="true"><svg class="hydro-ico hydro-ico--arrow-ur hydro-ico--inline" viewBox="0 0 24 24" aria-hidden="true"><path class="hydro-ico__dim" d="M6 18 18 6"/><path d="M9 6h9v9"/></svg></span>` : ""}
                 <span class="hydro-hm-hero-card__overlay">
                   <span class="hydro-hm-hero-card__meta">
                     <span class="hydro-hm-hero-card__title">${esc(g.name)}</span>

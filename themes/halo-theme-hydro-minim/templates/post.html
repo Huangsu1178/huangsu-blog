@@ -322,7 +322,7 @@
               th:attr="aria-label=|查看 ${ownerName} 的主页|"
               title="查看作者主页"
             >
-              ↗
+              <svg class="hydro-ico hydro-ico--arrow-ur" viewBox="0 0 24 24" aria-hidden="true"><path class="hydro-ico__dim" d="M6 18 18 6"/><path d="M9 6h9v9"/></svg>
             </a>
           </div>
         </section>
@@ -339,7 +339,7 @@
             th:attr="aria-label=|${postConfig?.previous_label ?: '上一篇'}：${postCursor.next.spec.title}|"
           >
             <span class="hydro-post-neighbor__rail" aria-hidden="true">
-              <span class="hydro-post-neighbor__arrow">&larr;</span>
+              <span class="hydro-post-neighbor__arrow"><svg class="hydro-ico hydro-ico--arrow-l" viewBox="0 0 24 24" aria-hidden="true"><path class="hydro-ico__dim" d="M20 12H4"/><path d="m10 6-6 6 6 6"/></svg></span>
             </span>
             <span class="hydro-post-neighbor__body">
               <span class="hydro-post-neighbor__eyebrow" th:text="${postConfig?.previous_label ?: '上一篇'}"
@@ -361,7 +361,7 @@
               <span class="hydro-post-neighbor__hint" aria-hidden="true">继续下一站</span>
             </span>
             <span class="hydro-post-neighbor__rail" aria-hidden="true">
-              <span class="hydro-post-neighbor__arrow">&rarr;</span>
+              <span class="hydro-post-neighbor__arrow"><svg class="hydro-ico hydro-ico--arrow-r" viewBox="0 0 24 24" aria-hidden="true"><path class="hydro-ico__dim" d="M4 12h16"/><path d="m14 6 6 6-6 6"/></svg></span>
             </span>
           </a>
         </nav>
@@ -478,7 +478,7 @@
               <strong th:text="${postConfig?.toc_title ?: '目录'}">目录</strong>
             </div>
             <button type="button" data-post-mobile-toc-close aria-label="关闭目录">
-              <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M18 6 6 18M6 6l12 12"></path></svg>
+              <svg class="hydro-ico" viewBox="0 0 24 24" aria-hidden="true"><path class="hydro-ico__dim" d="M19 5 5 19"/><path d="M19 19 5 5"/></svg>
             </button>
           </header>
 
@@ -587,10 +587,7 @@
         aria-expanded="false"
         th:if="${enableToc}"
       >
-        <svg viewBox="0 0 24 24" aria-hidden="true">
-          <path d="M8 6h13M8 12h13M8 18h13"></path>
-          <path d="M3 6h.01M3 12h.01M3 18h.01"></path>
-        </svg>
+        <svg class="hydro-ico" viewBox="0 0 24 24" aria-hidden="true"><path d="M20 7H4"/><path class="hydro-ico__dim" d="M15 12H4M9 17H4"/></svg>
         <span th:text="${postConfig?.toc_title ?: '目录'}">目录</span>
         <strong data-post-mobile-reading-percent th:if="${enableReadingProgress}">0%</strong>
       </button>
@@ -600,9 +597,7 @@
         data-post-action="comment"
         th:if="${enableActionRail and enablePostComment and haloCommentEnabled}"
       >
-        <svg viewBox="0 0 24 24" aria-hidden="true">
-          <path d="M21 15a4 4 0 0 1-4 4H8l-5 3V7a4 4 0 0 1 4-4h10a4 4 0 0 1 4 4z"></path>
-        </svg>
+        <svg class="hydro-ico" viewBox="0 0 24 24" aria-hidden="true"><path d="M22 12a10 10 0 0 1-14.45 8.96 2 2 0 0 0-1.15-.13l-2.23.59a1.5 1.5 0 0 1-1.59-1.59l.6-2.23a2 2 0 0 0-.14-1.15A10 10 0 1 1 22 12Z"/><path class="hydro-ico__dim" d="M8 12h.01M12 12h.01M16 12h.01"/></svg>
         <span th:text="${postConfig?.action_comment_label ?: '评论'}">评论</span>
         <strong th:text="${post.stats.comment ?: 0}">0</strong>
       </button>
@@ -612,10 +607,7 @@
         data-post-action="upvote"
         th:if="${enableActionRail and enableUpvote}"
       >
-        <svg viewBox="0 0 24 24" aria-hidden="true">
-          <path d="M7 11v10H4a2 2 0 0 1-2-2v-6a2 2 0 0 1 2-2z"></path>
-          <path d="M7 11l4-8a3 3 0 0 1 3 3v4h5a2 2 0 0 1 2 2.3l-1.1 7A2 2 0 0 1 18 21H7z"></path>
-        </svg>
+        <svg class="hydro-ico" viewBox="0 0 24 24" aria-hidden="true"><path class="hydro-ico__dim" d="M3 21.51V10.23l.97 11.24a.48.48 0 0 1-.48.53.49.49 0 0 1-.49-.49Z"/><path d="M14 5.22a4.4 4.4 0 0 0-.1-1.97M8.6 22a1.66 1.66 0 0 1-1.66-1.52l-.81-9.4a1.67 1.67 0 0 1 .57-1.4l1.44-1.24c.66-.58 1.3-1.2 1.72-1.98.29-.53.5-1.1.66-1.68l.47-1.83c.1-.36.34-.65.68-.82.31-.15.67-.17 1-.07l.14.05c.54.17.95.6 1.1 1.14M14 5.22l-.67 4.05c-.08.5.31.96.82.96h5.19c1.03 0 1.81.94 1.64 1.96l-.71 4.08A6.77 6.77 0 0 1 13.25 22H8.6"/></svg>
         <span th:text="${postConfig?.action_upvote_label ?: '点赞'}">点赞</span>
         <strong data-post-upvote-count th:text="${post.stats.upvote ?: 0}">0</strong>
       </button>
@@ -628,10 +620,7 @@
         aria-expanded="false"
         th:if="${enableActionRail and enableShare}"
       >
-        <svg viewBox="0 0 24 24" aria-hidden="true">
-          <path d="M4 12v7a1 1 0 0 0 1 1h14a1 1 0 0 0 1-1v-7"></path>
-          <path d="m16 6-4-4-4 4M12 2v14"></path>
-        </svg>
+        <svg class="hydro-ico" viewBox="0 0 24 24" aria-hidden="true"><path class="hydro-ico__dim" d="M4 12a8 8 0 0 0 16 0"/><path d="M12 14V4M9 7l3-3 3 3"/></svg>
         <span th:text="${postConfig?.action_share_label ?: '分享'}">分享</span>
         <strong th:text="${postConfig?.action_share_value_label ?: 'Poster'}">Poster</strong>
       </button>
@@ -645,23 +634,23 @@
       aria-label="回到顶部"
       th:if="${enableActionRail}"
     >
-      <svg viewBox="0 0 24 24" aria-hidden="true"><path d="m6 15 6-6 6 6"></path></svg>
+      <svg class="hydro-ico" viewBox="0 0 24 24" aria-hidden="true"><path class="hydro-ico__dim" d="m19 15-7-6-7 6"/><path d="M8.5 12 12 9l7 6"/></svg>
       <span th:text="${postConfig?.action_top_label ?: '回到顶部'}">回到顶部</span>
     </button>
 
     <div class="hydro-lightbox hydro-lightbox--post" data-lightbox aria-hidden="true" th:if="${enablePostLightbox}">
       <button class="hydro-lightbox__close" data-lightbox-close aria-label="关闭图片灯箱">
-        <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M18 6 6 18M6 6l12 12"></path></svg>
+        <svg class="hydro-ico" viewBox="0 0 24 24" aria-hidden="true"><path class="hydro-ico__dim" d="M19 5 5 19"/><path d="M19 19 5 5"/></svg>
       </button>
       <button class="hydro-lightbox__prev" data-lightbox-prev aria-label="上一张">
-        <svg viewBox="0 0 24 24" aria-hidden="true"><path d="m15 18-6-6 6-6"></path></svg>
+        <svg class="hydro-ico" viewBox="0 0 24 24" aria-hidden="true"><path class="hydro-ico__dim" d="M15 5 9 12l6 7"/><path d="M12 8.5 9 12l6 7"/></svg>
       </button>
       <figure class="hydro-lightbox__figure">
         <img class="hydro-lightbox__img" data-lightbox-img src="" alt="" />
         <figcaption class="hydro-lightbox__caption" data-lightbox-caption></figcaption>
       </figure>
       <button class="hydro-lightbox__next" data-lightbox-next aria-label="下一张">
-        <svg viewBox="0 0 24 24" aria-hidden="true"><path d="m9 18 6-6-6-6"></path></svg>
+        <svg class="hydro-ico" viewBox="0 0 24 24" aria-hidden="true"><path class="hydro-ico__dim" d="m9 5 6 7-6 7"/><path d="M12 8.5 15 12l-6 7"/></svg>
       </button>
       <div class="hydro-lightbox__counter" data-lightbox-counter></div>
     </div>
@@ -817,9 +806,7 @@
             data-hydro-poster-download
             th:attr="data-filename=|hydro-post-${post.metadata.name}.png|,aria-label=${theme.config.content?.share?.download_label ?: '下载海报'},title=${theme.config.content?.share?.download_label ?: '下载海报'}"
           >
-            <svg viewBox="0 0 24 24" aria-hidden="true">
-              <path d="M12 3v12m0 0 5-5m-5 5-5-5M5 21h14"></path>
-            </svg>
+            <svg class="hydro-ico" viewBox="0 0 24 24" aria-hidden="true"><path class="hydro-ico__dim" d="M3 15c0 2.83 0 4.24.88 5.12C4.76 21 6.17 21 9 21h6c2.83 0 4.24 0 5.12-.88C21 19.24 21 17.83 21 15"/><path d="M12 3v13m-4-4.38L12 16l4-4.38"/></svg>
           </button>
           <button
             class="hydro-moment-poster__tool"
@@ -828,7 +815,7 @@
             aria-label="关闭分享海报"
             title="关闭分享海报"
           >
-            <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M18 6 6 18M6 6l12 12"></path></svg>
+            <svg class="hydro-ico" viewBox="0 0 24 24" aria-hidden="true"><path class="hydro-ico__dim" d="M19 5 5 19"/><path d="M19 19 5 5"/></svg>
           </button>
         </div>
       </div>
@@ -850,7 +837,7 @@
       ></button>
       <div class="hydro-post-reward-dialog__panel" role="dialog" aria-modal="true">
         <button class="hydro-post-reward-dialog__close" type="button" data-hydro-reward-close aria-label="关闭打赏">
-          <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M18 6 6 18M6 6l12 12"></path></svg>
+          <svg class="hydro-ico" viewBox="0 0 24 24" aria-hidden="true"><path class="hydro-ico__dim" d="M19 5 5 19"/><path d="M19 19 5 5"/></svg>
         </button>
         <div class="hydro-post-reward-dialog__copy">
           <p th:text="${postConfig?.reward_eyebrow ?: 'Reward'}">Reward</p>

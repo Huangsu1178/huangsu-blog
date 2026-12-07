@@ -452,11 +452,11 @@
             color 0.24s;
         }
         .hydro-hk-btn svg {
-          width: 0.9rem;
-          height: 0.9rem;
+          width: 0.98rem;
+          height: 0.98rem;
           fill: none;
           stroke: currentColor;
-          stroke-width: 2;
+          stroke-width: var(--hydro-ico-stroke, 1.58);
           stroke-linecap: round;
           stroke-linejoin: round;
           flex-shrink: 0;
@@ -914,11 +914,11 @@
           transition: border-color 0.2s ease, background-color 0.2s ease, color 0.2s ease, transform 0.2s ease;
         }
         .hydro-hk-modal__close svg {
-          width: 0.95rem;
-          height: 0.95rem;
+          width: 1rem;
+          height: 1rem;
           fill: none;
           stroke: currentColor;
-          stroke-width: 2;
+          stroke-width: var(--hydro-ico-stroke, 1.58);
           stroke-linecap: round;
         }
         .hydro-hk-modal__close:hover,
@@ -1128,18 +1128,18 @@
                       <strong data-hk-author>荒溯小站</strong>
                       <span data-hk-source></span>
                     </span>
-                    <a class="hydro-hk-source-link" data-hk-jump target="_blank" rel="noreferrer noopener" hidden>阅读出处 ↗</a>
+                    <a class="hydro-hk-source-link" data-hk-jump target="_blank" rel="noreferrer noopener" hidden><span>阅读出处</span><svg class="hydro-ico hydro-ico--arrow-ur hydro-ico--inline" viewBox="0 0 24 24" aria-hidden="true"><path class="hydro-ico__dim" d="M6 18 18 6"/><path d="M9 6h9v9"/></svg></a>
                   </div>
                 </div>
 
                 <div class="hydro-hk-actions">
                   <div class="hydro-hk-action-group">
                     <button type="button" class="hydro-hk-btn hydro-hk-btn--primary" data-hk-next>
-                      <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M20 12a8 8 0 1 1-2.34-5.66M20 4v8h-8"></path></svg>
+                      <svg class="hydro-ico hydro-ico--refresh" viewBox="0 0 24 24" aria-hidden="true"><g transform="translate(24 0) scale(-1 1)"><path d="M3.68 13v-1.67C3.68 6.73 7.44 3 12.08 3c3.04 0 5.7 1.6 7.17 4M2 11.33 3.68 13l1.68-1.67"/><path class="hydro-ico__dim" d="M20.31 11v1.67c0 4.6-3.77 8.33-8.43 8.33-3.05 0-5.72-1.6-7.2-4M22 12.67 20.31 11l-1.68 1.67"/></g></svg>
                       <span>换一句</span>
                     </button>
                     <button type="button" class="hydro-hk-btn" data-hk-prev disabled title="回看上一句（←）">
-                      <svg viewBox="0 0 24 24" aria-hidden="true"><path d="m15 18-6-6 6-6"></path></svg>
+                      <svg class="hydro-ico" viewBox="0 0 24 24" aria-hidden="true"><path class="hydro-ico__dim" d="M15 5 9 12l6 7"/><path d="M12 8.5 9 12l6 7"/></svg>
                       <span>上一句</span>
                     </button>
                   </div>
@@ -1153,17 +1153,15 @@
                       aria-pressed="false"
                       disabled
                     >
-                      <svg viewBox="0 0 24 24" aria-hidden="true">
-                        <path d="M20.8 4.6a5.5 5.5 0 0 0-7.8 0L12 5.6l-1-1a5.5 5.5 0 0 0-7.8 7.8l1 1L12 21l7.8-7.6 1-1a5.5 5.5 0 0 0 0-7.8Z"></path>
-                      </svg>
+                      <svg class="hydro-ico" viewBox="0 0 24 24" aria-hidden="true"><path d="M12 5.5C7.5.83 2 4.27 2 9.14 2 14 6.02 16.59 8.96 18.91 10 19.73 11 20.5 12 20.5"/><path class="hydro-ico__dim" d="M12 5.5C16.5.83 22 4.27 22 9.14 22 14 17.98 16.59 15.04 18.91 14 19.73 13 20.5 12 20.5"/></svg>
                       <span data-hk-like-count>0</span>
                     </button>
                     <button type="button" class="hydro-hk-btn" data-hk-copy title="复制句子">
-                      <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M8 8h11v11H8zM5 16H3V3h13v2"></path></svg>
+                      <svg class="hydro-ico" viewBox="0 0 24 24" aria-hidden="true"><path d="M12 22h3c2.83 0 4.24 0 5.12-.88C21 20.24 21 18.83 21 16v-5c0-2.83 0-4.24-.88-5.12C19.24 5 17.83 5 15 5h-3c-2.83 0-4.24 0-5.12.88C6 6.76 6 8.17 6 11v5c0 2.83 0 4.24.88 5.12C7.76 22 9.17 22 12 22Z"/><path class="hydro-ico__dim" d="M6 19a3 3 0 0 1-3-3v-6c0-3.77 0-5.66 1.17-6.83C5.34 2 7.23 2 11 2h4a3 3 0 0 1 3 3"/></svg>
                       <span>复制</span>
                     </button>
                     <button type="button" class="hydro-hk-btn hydro-hk-btn--teal" data-hk-share title="生成官方分享卡片">
-                      <svg viewBox="0 0 24 24" aria-hidden="true"><rect x="3" y="4" width="18" height="16" rx="2"></rect><path d="m7 15 3-3 2.5 2.5L16 11l3 4"></path></svg>
+                      <svg class="hydro-ico" viewBox="0 0 24 24" aria-hidden="true"><path d="M12 22c-4.71 0-7.07 0-8.54-1.46C2 19.07 2 16.71 2 12s0-7.07 1.46-8.54C4.93 2 7.29 2 12 2s7.07 0 8.54 1.46C22 4.93 22 7.29 22 12s0 7.07-1.46 8.54C19.07 22 16.71 22 12 22Z"/><circle class="hydro-ico__dim" cx="16" cy="8" r="2"/><path class="hydro-ico__dim" d="m2 12.5 1.75-1.53a2.5 2.5 0 0 1 3.14.1l4.29 4.29a2.14 2.14 0 0 0 2.57.22l.3-.21a3.22 3.22 0 0 1 3.73.23L21 18.5"/></svg>
                       <span>分享卡片</span>
                     </button>
                   </div>
@@ -1238,7 +1236,7 @@
                   <span class="hydro-hk-block__sub" data-hk-gallery-sub>SERENDIPITY · 6 QUOTES</span>
                 </div>
                 <button type="button" class="hydro-hk-btn" data-hk-gallery-refresh>
-                  <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M20 12a8 8 0 1 1-2.34-5.66M20 4v8h-8"></path></svg>
+                  <svg class="hydro-ico hydro-ico--refresh" viewBox="0 0 24 24" aria-hidden="true"><g transform="translate(24 0) scale(-1 1)"><path d="M3.68 13v-1.67C3.68 6.73 7.44 3 12.08 3c3.04 0 5.7 1.6 7.17 4M2 11.33 3.68 13l1.68-1.67"/><path class="hydro-ico__dim" d="M20.31 11v1.67c0 4.6-3.77 8.33-8.43 8.33-3.05 0-5.72-1.6-7.2-4M22 12.67 20.31 11l-1.68 1.67"/></g></svg>
                   <span>换一批</span>
                 </button>
               </div>
@@ -1311,7 +1309,7 @@
                 <div class="hydro-hk-modal__head">
                   <h3>轻言分享卡片</h3>
                   <button type="button" class="hydro-hk-modal__close" data-hk-close-modal aria-label="关闭">
-                    <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M6 6l12 12M18 6 6 18"></path></svg>
+                    <svg class="hydro-ico" viewBox="0 0 24 24" aria-hidden="true"><path class="hydro-ico__dim" d="M19 5 5 19"/><path d="M19 19 5 5"/></svg>
                   </button>
                 </div>
                 <div class="hydro-hk-share-preview" data-hk-share-preview>
@@ -1341,7 +1339,7 @@
                 <div class="hydro-hk-modal__head">
                   <h3>投递一句轻言</h3>
                   <button type="button" class="hydro-hk-modal__close" data-hk-close-modal aria-label="关闭">
-                    <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M6 6l12 12M18 6 6 18"></path></svg>
+                    <svg class="hydro-ico" viewBox="0 0 24 24" aria-hidden="true"><path class="hydro-ico__dim" d="M19 5 5 19"/><path d="M19 19 5 5"/></svg>
                   </button>
                 </div>
                 <form class="hydro-hk-form" data-hk-submit-form>
@@ -1727,7 +1725,7 @@
                         <span class="hydro-hk-card__author" title="${esc(attr)}">${esc(attr)}</span>
                         <div class="hydro-hk-card__ops">
                           <button type="button" class="hydro-hk-card__op" data-hk-card-copy="${i}">复制</button>
-                          <button type="button" class="hydro-hk-card__op" data-hk-card-focus="${i}">品读 ↗</button>
+                          <button type="button" class="hydro-hk-card__op" data-hk-card-focus="${i}"><span>品读</span><svg class="hydro-ico hydro-ico--arrow-ur hydro-ico--inline" viewBox="0 0 24 24" aria-hidden="true"><path class="hydro-ico__dim" d="M6 18 18 6"/><path d="M9 6h9v9"/></svg></button>
                         </div>
                       </div>
                     </div>

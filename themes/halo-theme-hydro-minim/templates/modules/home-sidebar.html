@@ -281,8 +281,8 @@
       </ul>
 
       <div class="hydro-sb-steam__actions">
-        <a href="/steam">进入游戏库 <span aria-hidden="true">↗</span></a>
-        <a href="/steam#steam-recent">近期游玩 &amp; 热力图 →</a>
+        <a href="/steam">进入游戏库 <svg class="hydro-ico hydro-ico--arrow-ur hydro-ico--inline" viewBox="0 0 24 24" aria-hidden="true"><path class="hydro-ico__dim" d="M6 18 18 6"/><path d="M9 6h9v9"/></svg></a>
+        <a href="/steam#steam-recent">近期游玩 &amp; 热力图 <svg class="hydro-ico hydro-ico--arrow-r hydro-ico--inline" viewBox="0 0 24 24" aria-hidden="true"><path class="hydro-ico__dim" d="M4 12h16"/><path d="m14 6 6 6-6 6"/></svg></a>
       </div>
     </div>
 
@@ -427,7 +427,7 @@
       </footer>
     </blockquote>
     <div class="hydro-sidebar-hitokoto__actions">
-      <a href="/hitokoto">更多轻言 <span aria-hidden="true">↗</span></a>
+      <a href="/hitokoto">更多轻言 <svg class="hydro-ico hydro-ico--arrow-ur hydro-ico--inline" viewBox="0 0 24 24" aria-hidden="true"><path class="hydro-ico__dim" d="M6 18 18 6"/><path d="M9 6h9v9"/></svg></a>
       <div class="hydro-sidebar-hitokoto__btns">
         <button
           type="button"
@@ -436,19 +436,14 @@
           aria-label="复制这句轻言"
           title="复制轻言"
         >
-          <svg class="hydro-hk-copy-icon" viewBox="0 0 24 24" aria-hidden="true">
-            <rect x="9" y="9" width="11" height="11" rx="2"></rect>
-            <path d="M5 15H4a2 2 0 0 1-2-2V4a2 2 0 0 1 2-2h9a2 2 0 0 1 2 2v1"></path>
-          </svg>
-          <svg class="hydro-hk-check-icon" viewBox="0 0 24 24" aria-hidden="true">
-            <path d="M20 6 9 17l-5-5"></path>
-          </svg>
+          <svg class="hydro-ico hydro-hk-copy-icon" viewBox="0 0 24 24" aria-hidden="true"><path d="M12 22h3c2.83 0 4.24 0 5.12-.88C21 20.24 21 18.83 21 16v-5c0-2.83 0-4.24-.88-5.12C19.24 5 17.83 5 15 5h-3c-2.83 0-4.24 0-5.12.88C6 6.76 6 8.17 6 11v5c0 2.83 0 4.24.88 5.12C7.76 22 9.17 22 12 22Z"/><path class="hydro-ico__dim" d="M6 19a3 3 0 0 1-3-3v-6c0-3.77 0-5.66 1.17-6.83C5.34 2 7.23 2 11 2h4a3 3 0 0 1 3 3"/></svg>
+          <svg class="hydro-ico hydro-hk-check-icon" viewBox="0 0 24 24" aria-hidden="true"><path d="M7 12.9 10.14 16.5 18 7.5"/></svg>
           <span data-copy-label>复制</span>
         </button>
         <button type="button" data-hydro-hitokoto-next>
           <span>换一句</span>
           <span data-hydro-hitokoto-countdown hidden></span>
-          <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M20 12a8 8 0 1 1-2.34-5.66M20 4v8h-8"></path></svg>
+          <svg class="hydro-ico hydro-ico--refresh" viewBox="0 0 24 24" aria-hidden="true"><g transform="translate(24 0) scale(-1 1)"><path d="M3.68 13v-1.67C3.68 6.73 7.44 3 12.08 3c3.04 0 5.7 1.6 7.17 4M2 11.33 3.68 13l1.68-1.67"/><path class="hydro-ico__dim" d="M20.31 11v1.67c0 4.6-3.77 8.33-8.43 8.33-3.05 0-5.72-1.6-7.2-4M22 12.67 20.31 11l-1.68 1.67"/></g></svg>
         </button>
       </div>
     </div>
@@ -492,7 +487,7 @@
         th:if="${latestMoment.spec.content != null and not #strings.isEmpty(latestMoment.spec.content.html)}"
         th:utext="${latestMoment.spec.content.html}"
       ></div>
-      <span class="hydro-sidebar-card__more">查看瞬间 <b aria-hidden="true">→</b></span>
+      <span class="hydro-sidebar-card__more">查看瞬间 <svg class="hydro-ico hydro-ico--arrow-r hydro-ico--inline" viewBox="0 0 24 24" aria-hidden="true"><path class="hydro-ico__dim" d="M4 12h16"/><path d="m14 6 6 6-6 6"/></svg></span>
     </a>
   </section>
 
@@ -501,7 +496,7 @@
     th:if="${recentPosts != null and not #lists.isEmpty(recentPosts)}"
   >
     <div class="hydro-sidebar-card__heading">
-      <span aria-hidden="true">↗</span>
+      <span aria-hidden="true"><svg class="hydro-ico hydro-ico--arrow-ur" viewBox="0 0 24 24" aria-hidden="true"><path class="hydro-ico__dim" d="M6 18 18 6"/><path d="M9 6h9v9"/></svg></span>
       <h2 th:text="${sidebarConfig?.recent_title ?: '最近发布'}">最近发布</h2>
     </div>
     <ol>

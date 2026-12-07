@@ -2,10 +2,7 @@
   <div class="user-info" th:object="${user}">
     <img th:if="*{spec.avatar}" th:src="*{spec.avatar}" class="user-avatar" alt="" />
     <span th:unless="*{spec.avatar}" class="user-avatar user-avatar--fallback" aria-hidden="true">
-      <svg viewBox="0 0 24 24">
-        <circle cx="12" cy="8" r="3.5"></circle>
-        <path d="M5 20c.8-4 3.1-6 7-6s6.2 2 7 6"></path>
-      </svg>
+      <svg class="hydro-ico" viewBox="0 0 24 24" aria-hidden="true"><circle cx="12" cy="6" r="4"/><ellipse class="hydro-ico__dim" cx="12" cy="17" rx="7" ry="4"/></svg>
     </span>
     <div class="user-details">
       <span th:text="#{form.currentUser.label}"></span>
@@ -15,9 +12,7 @@
   <div class="form-item">
     <button type="submit" aria-describedby="hydro-logout-note">
       <span th:text="#{auth.logout.submit}">退出登录</span>
-      <svg class="hydro-auth-button__icon" viewBox="0 0 24 24" aria-hidden="true">
-        <path d="M10 5H6a2 2 0 0 0-2 2v10a2 2 0 0 0 2 2h4M14 8l4 4-4 4M9 12h9"></path>
-      </svg>
+      <svg class="hydro-ico hydro-auth-button__icon" viewBox="0 0 24 24" aria-hidden="true"><path class="hydro-ico__dim" d="M9 7c.01-2.18.11-3.35.88-4.12C10.76 2 12.17 2 15 2h1c2.83 0 4.24 0 5.12.88C22 3.76 22 5.17 22 8v8c0 2.83 0 4.24-.88 5.12C20.24 22 18.83 22 16 22h-1c-2.83 0-4.24 0-5.12-.88-.77-.77-.87-1.94-.88-4.12"/><path d="M15 12H2m3.5 3L2 12l3.5-3"/></svg>
     </button>
   </div>
 

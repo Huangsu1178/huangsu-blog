@@ -369,7 +369,7 @@
         th:if="${not #strings.isEmpty(posterConfig?.primary_label) and not #strings.isEmpty(posterConfig?.primary_url)}"
         th:href="${posterConfig.primary_url}"
       >
-        <span aria-hidden="true">→</span>
+        <span aria-hidden="true"><svg class="hydro-ico hydro-ico--arrow-r" viewBox="0 0 24 24" aria-hidden="true"><path class="hydro-ico__dim" d="M4 12h16"/><path d="m14 6 6 6-6 6"/></svg></span>
         <strong th:text="${posterConfig.primary_label}">开始阅读</strong>
       </a>
       <a
@@ -377,7 +377,7 @@
         th:if="${not #strings.isEmpty(posterConfig?.secondary_label) and not #strings.isEmpty(posterConfig?.secondary_url)}"
         th:href="${posterConfig.secondary_url}"
       >
-        <span aria-hidden="true">+</span>
+        <span aria-hidden="true"><svg class="hydro-ico hydro-ico--plus" viewBox="0 0 24 24" aria-hidden="true"><path d="M4 12h16"/><path class="hydro-ico__dim" d="M12 4v16"/></svg></span>
         <strong th:text="${posterConfig.secondary_label}">项目集</strong>
       </a>
     </div>

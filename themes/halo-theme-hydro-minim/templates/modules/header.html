@@ -139,10 +139,7 @@
         data-hydro-search-entry
         th:attr="aria-label=${searchLabel},title=${searchLabel}"
       >
-        <svg viewBox="0 0 24 24" aria-hidden="true">
-          <circle cx="11" cy="11" r="7"></circle>
-          <path d="m20 20-3.5-3.5"></path>
-        </svg>
+        <svg class="hydro-ico" viewBox="0 0 24 24" aria-hidden="true"><circle cx="11.5" cy="11.5" r="8.75"/><path class="hydro-ico__dim" d="m18.2 18.2 3.3 3.3"/></svg>
       </button>
       <a
         th:if="${showSearch and hasSearchWidget and searchEntryMode == 'page'}"
@@ -151,10 +148,7 @@
         data-hydro-search-entry
         th:attr="aria-label=${searchLabel},title=${searchLabel}"
       >
-        <svg viewBox="0 0 24 24" aria-hidden="true">
-          <circle cx="11" cy="11" r="7"></circle>
-          <path d="m20 20-3.5-3.5"></path>
-        </svg>
+        <svg class="hydro-ico" viewBox="0 0 24 24" aria-hidden="true"><circle cx="11.5" cy="11.5" r="8.75"/><path class="hydro-ico__dim" d="m18.2 18.2 3.3 3.3"/></svg>
       </a>
       <button
         th:if="${allowColorSwitch}"
@@ -163,15 +157,8 @@
         data-hydro-theme-toggle
         aria-label="切换深浅色"
       >
-        <svg class="hydro-theme-sun" viewBox="0 0 24 24" aria-hidden="true">
-          <circle cx="12" cy="12" r="4"></circle>
-          <path
-            d="M12 2v2M12 20v2M4.93 4.93l1.41 1.41M17.66 17.66l1.41 1.41M2 12h2M20 12h2M4.93 19.07l1.41-1.41M17.66 6.34l1.41-1.41"
-          ></path>
-        </svg>
-        <svg class="hydro-theme-moon" viewBox="0 0 24 24" aria-hidden="true">
-          <path d="M20.99 12.37A8 8 0 1 1 11.63 3.01 6.5 6.5 0 0 0 20.99 12.37z"></path>
-        </svg>
+        <svg class="hydro-ico hydro-theme-sun" viewBox="0 0 24 24" aria-hidden="true"><circle cx="12" cy="12" r="5"/><path d="M12 2v2M12 20v2M4 12H2M22 12h-2"/><path class="hydro-ico__dim" d="m19.78 4.22-2.22 2.03M4.22 4.22l2.22 2.03M6.45 17.56l-2.22 2.22M19.78 19.78l-2.22-2.22"/></svg>
+        <svg class="hydro-ico hydro-theme-moon" viewBox="0 0 24 24" aria-hidden="true"><path class="hydro-ico__dim" d="M12 22a10 10 0 0 0 10-10c0-.46-.69-.54-.93-.14A6.5 6.5 0 0 1 15.5 15 6.5 6.5 0 0 1 9 8.5c0-2.36 1.26-4.43 3.14-5.57.4-.24.32-.93-.14-.93a10 10 0 1 0 0 20Z"/><path d="M8.68 21.44A10 10 0 0 1 12 2c.46 0 .54.69.14.93A6.5 6.5 0 0 0 10.14 12.18"/></svg>
       </button>
 
       <!-- User Section -->
@@ -192,29 +179,12 @@
           aria-label="登录账号"
           title="登录荒溯小站"
         >
-          <svg
-            class="hydro-user-avatar hydro-user-avatar--default"
-            viewBox="0 0 24 24"
-            fill="none"
-            xmlns="http://www.w3.org/2000/svg"
-          >
-            <circle cx="12" cy="8" r="3.5" fill="currentColor" fill-opacity="0.6" />
-            <path
-              d="M19.3276 19C18.0664 16.6438 15.2287 15 12 15C8.77134 15 5.93361 16.6438 4.67242 19"
-              stroke="currentColor"
-              stroke-opacity="0.6"
-              stroke-width="2"
-              stroke-linecap="round"
-            />
-          </svg>
+          <svg class="hydro-ico hydro-user-avatar hydro-user-avatar--default" viewBox="0 0 24 24" aria-hidden="true"><circle cx="12" cy="6" r="4"/><ellipse class="hydro-ico__dim" cx="12" cy="17" rx="7" ry="4"/></svg>
         </a>
         <div class="hydro-dropdown__menu hydro-user-menu hydro-guest-menu" sec:authorize="!isAuthenticated()">
           <div class="hydro-guest-menu__head">
             <span class="hydro-guest-menu__badge" aria-hidden="true">
-              <svg viewBox="0 0 24 24">
-                <circle cx="12" cy="8" r="3.8"></circle>
-                <path d="M5 20c1.2-3.4 3.6-5.2 7-5.2s5.8 1.8 7 5.2"></path>
-              </svg>
+              <svg class="hydro-ico" viewBox="0 0 24 24" aria-hidden="true"><circle cx="12" cy="6" r="4"/><ellipse class="hydro-ico__dim" cx="12" cy="17" rx="7" ry="4"/></svg>
             </span>
             <div class="hydro-guest-menu__meta">
               <strong>访客模式</strong>
@@ -223,7 +193,7 @@
           </div>
           <a href="/login" class="hydro-guest-menu__cta">
             <span>立即登录</span>
-            <span aria-hidden="true">→</span>
+            <svg class="hydro-ico hydro-ico--arrow-r hydro-ico--inline" viewBox="0 0 24 24" aria-hidden="true"><path class="hydro-ico__dim" d="M4 12h16"/><path d="m14 6 6 6-6 6"/></svg>
           </a>
           <div class="hydro-guest-menu__links">
             <a href="/signup" class="hydro-guest-menu__sublink" data-hydro-guest-signup hidden>创建账号</a>
@@ -233,55 +203,20 @@
         <ul class="hydro-dropdown__menu hydro-user-menu" sec:authorize="isAuthenticated()">
           <li>
             <a th:href="@{/console}">
-              <svg
-                xmlns="http://www.w3.org/2000/svg"
-                viewBox="0 0 24 24"
-                fill="none"
-                stroke="currentColor"
-                stroke-width="2"
-                stroke-linecap="round"
-                stroke-linejoin="round"
-              >
-                <rect x="2" y="3" width="20" height="14" rx="2" ry="2"></rect>
-                <line x1="8" y1="21" x2="16" y2="21"></line>
-                <line x1="12" y1="17" x2="12" y2="21"></line>
-              </svg>
+              <svg class="hydro-ico" viewBox="0 0 24 24" aria-hidden="true"><path d="M8 17h8c2.83 0 4.24 0 5.12-.88C22 15.24 22 13.83 22 11v-1c0-3.77 0-5.66-1.17-6.83C19.66 2 17.77 2 14 2h-4C6.23 2 4.34 2 3.17 3.17 2 4.34 2 6.23 2 10v1c0 2.83 0 4.24.88 5.12C3.76 17 5.17 17 8 17Z"/><path class="hydro-ico__dim" d="M16 22H8m4 0v-5M22 13H2"/></svg>
               进入控制台
             </a>
           </li>
           <li>
             <a th:href="@{/uc/profile}">
-              <svg
-                xmlns="http://www.w3.org/2000/svg"
-                viewBox="0 0 24 24"
-                fill="none"
-                stroke="currentColor"
-                stroke-width="2"
-                stroke-linecap="round"
-                stroke-linejoin="round"
-              >
-                <path d="M20 21v-2a4 4 0 0 0-4-4H8a4 4 0 0 0-4 4v2"></path>
-                <circle cx="12" cy="7" r="4"></circle>
-              </svg>
+              <svg class="hydro-ico" viewBox="0 0 24 24" aria-hidden="true"><circle cx="12" cy="6" r="4"/><ellipse class="hydro-ico__dim" cx="12" cy="17" rx="7" ry="4"/></svg>
               个人中心
             </a>
           </li>
           <li class="hydro-user-menu__divider"></li>
           <li>
             <a href="/logout" class="hydro-user-menu__logout">
-              <svg
-                xmlns="http://www.w3.org/2000/svg"
-                viewBox="0 0 24 24"
-                fill="none"
-                stroke="currentColor"
-                stroke-width="2"
-                stroke-linecap="round"
-                stroke-linejoin="round"
-              >
-                <path d="M9 21H5a2 2 0 0 1-2-2V5a2 2 0 0 1 2-2h4"></path>
-                <polyline points="16 17 21 12 16 7"></polyline>
-                <line x1="21" y1="12" x2="9" y2="12"></line>
-              </svg>
+              <svg class="hydro-ico" viewBox="0 0 24 24" aria-hidden="true"><path class="hydro-ico__dim" d="M9 7c.01-2.18.11-3.35.88-4.12C10.76 2 12.17 2 15 2h1c2.83 0 4.24 0 5.12.88C22 3.76 22 5.17 22 8v8c0 2.83 0 4.24-.88 5.12C20.24 22 18.83 22 16 22h-1c-2.83 0-4.24 0-5.12-.88-.77-.77-.87-1.94-.88-4.12"/><path d="M15 12H2m3.5 3L2 12l3.5-3"/></svg>
               退出登录
             </a>
           </li>
@@ -294,12 +229,8 @@
         data-hydro-mobile-toggle
         th:attr="aria-label=${mobileMenuLabel},title=${mobileMenuLabel}"
       >
-        <svg class="hydro-menu-open" viewBox="0 0 24 24" aria-hidden="true">
-          <path d="M4 7h16M4 12h16M4 17h16"></path>
-        </svg>
-        <svg class="hydro-menu-close" viewBox="0 0 24 24" aria-hidden="true">
-          <path d="M6 6l12 12M18 6 6 18"></path>
-        </svg>
+        <svg class="hydro-ico hydro-menu-open" viewBox="0 0 24 24" aria-hidden="true"><path d="M20 7H4"/><path class="hydro-ico__dim" d="M20 12H4"/><path d="M20 17H4"/></svg>
+        <svg class="hydro-ico hydro-menu-close" viewBox="0 0 24 24" aria-hidden="true"><path class="hydro-ico__dim" d="M19 5 5 19"/><path d="M19 19 5 5"/></svg>
       </button>
     </div>
   </div>
@@ -370,9 +301,7 @@
                   aria-expanded="false"
                   th:attr="aria-label=|展开 ${item.status.displayName}|"
                 >
-                  <svg viewBox="0 0 24 24" aria-hidden="true">
-                    <path d="m6 9 6 6 6-6"></path>
-                  </svg>
+                  <svg class="hydro-ico" viewBox="0 0 24 24" aria-hidden="true"><path class="hydro-ico__dim" d="m19 9-7 6-7-6"/><path d="M8.5 12 12 15l7-6"/></svg>
                 </button>
               </div>
             </th:block>
@@ -410,9 +339,7 @@
                       aria-expanded="false"
                       th:attr="aria-label=|展开 ${child.status.displayName}|"
                     >
-                      <svg viewBox="0 0 24 24" aria-hidden="true">
-                        <path d="m6 9 6 6 6-6"></path>
-                      </svg>
+                      <svg class="hydro-ico" viewBox="0 0 24 24" aria-hidden="true"><path class="hydro-ico__dim" d="m19 9-7 6-7-6"/><path d="M8.5 12 12 15l7-6"/></svg>
                     </button>
                   </div>
                 </th:block>
@@ -502,19 +429,13 @@
       <div class="hydro-mobile-menu__actions">
         <a sec:authorize="!isAuthenticated()" href="/login" class="hydro-mobile-menu__action">
           <span class="hydro-mobile-menu__action-icon" aria-hidden="true">
-            <svg viewBox="0 0 24 24">
-              <path d="M20 21v-2a4 4 0 0 0-4-4H8a4 4 0 0 0-4 4v2"></path>
-              <circle cx="12" cy="7" r="4"></circle>
-            </svg>
+            <svg class="hydro-ico" viewBox="0 0 24 24" aria-hidden="true"><circle cx="12" cy="6" r="4"/><ellipse class="hydro-ico__dim" cx="12" cy="17" rx="7" ry="4"/></svg>
           </span>
           <span class="hydro-mobile-menu__action-label">登录</span>
         </a>
         <a sec:authorize="isAuthenticated()" th:href="@{/console}" class="hydro-mobile-menu__action">
           <span class="hydro-mobile-menu__action-icon" aria-hidden="true">
-            <svg viewBox="0 0 24 24">
-              <rect x="2" y="3" width="20" height="14" rx="2" ry="2"></rect>
-              <path d="M8 21h8M12 17v4"></path>
-            </svg>
+            <svg class="hydro-ico" viewBox="0 0 24 24" aria-hidden="true"><path d="M8 17h8c2.83 0 4.24 0 5.12-.88C22 15.24 22 13.83 22 11v-1c0-3.77 0-5.66-1.17-6.83C19.66 2 17.77 2 14 2h-4C6.23 2 4.34 2 3.17 3.17 2 4.34 2 6.23 2 10v1c0 2.83 0 4.24.88 5.12C3.76 17 5.17 17 8 17Z"/><path class="hydro-ico__dim" d="M16 22H8m4 0v-5M22 13H2"/></svg>
           </span>
           <span class="hydro-mobile-menu__action-label">控制台</span>
         </a>
@@ -533,10 +454,7 @@
               alt=""
               loading="lazy"
             />
-            <svg th:if="${#strings.isEmpty(currentUser?.avatar)}" viewBox="0 0 24 24">
-              <path d="M20 21v-2a4 4 0 0 0-4-4H8a4 4 0 0 0-4 4v2"></path>
-              <circle cx="12" cy="7" r="4"></circle>
-            </svg>
+            <svg class="hydro-ico" viewBox="0 0 24 24" th:if="${#strings.isEmpty(currentUser?.avatar)}" aria-hidden="true"><circle cx="12" cy="6" r="4"/><ellipse class="hydro-ico__dim" cx="12" cy="17" rx="7" ry="4"/></svg>
           </span>
           <span class="hydro-mobile-menu__action-label">个人中心</span>
         </a>
@@ -548,15 +466,8 @@
           aria-label="切换深浅色"
         >
           <span class="hydro-mobile-menu__action-icon" aria-hidden="true">
-            <svg class="hydro-theme-sun" viewBox="0 0 24 24">
-              <circle cx="12" cy="12" r="4"></circle>
-              <path
-                d="M12 2v2M12 20v2M4.93 4.93l1.41 1.41M17.66 17.66l1.41 1.41M2 12h2M20 12h2M4.93 19.07l1.41-1.41M17.66 6.34l1.41-1.41"
-              ></path>
-            </svg>
-            <svg class="hydro-theme-moon" viewBox="0 0 24 24">
-              <path d="M20.99 12.37A8 8 0 1 1 11.63 3.01 6.5 6.5 0 0 0 20.99 12.37z"></path>
-            </svg>
+            <svg class="hydro-ico hydro-theme-sun" viewBox="0 0 24 24" aria-hidden="true"><circle cx="12" cy="12" r="5"/><path d="M12 2v2M12 20v2M4 12H2M22 12h-2"/><path class="hydro-ico__dim" d="m19.78 4.22-2.22 2.03M4.22 4.22l2.22 2.03M6.45 17.56l-2.22 2.22M19.78 19.78l-2.22-2.22"/></svg>
+            <svg class="hydro-ico hydro-theme-moon" viewBox="0 0 24 24" aria-hidden="true"><path class="hydro-ico__dim" d="M12 22a10 10 0 0 0 10-10c0-.46-.69-.54-.93-.14A6.5 6.5 0 0 1 15.5 15 6.5 6.5 0 0 1 9 8.5c0-2.36 1.26-4.43 3.14-5.57.4-.24.32-.93-.14-.93a10 10 0 1 0 0 20Z"/><path d="M8.68 21.44A10 10 0 0 1 12 2c.46 0 .54.69.14.93A6.5 6.5 0 0 0 10.14 12.18"/></svg>
           </span>
           <span class="hydro-mobile-menu__action-label" data-hydro-theme-toggle-label>深色模式</span>
         </button>
@@ -566,10 +477,7 @@
           class="hydro-mobile-menu__action hydro-mobile-menu__action--danger"
         >
           <span class="hydro-mobile-menu__action-icon" aria-hidden="true">
-            <svg viewBox="0 0 24 24">
-              <path d="M9 21H5a2 2 0 0 1-2-2V5a2 2 0 0 1 2-2h4"></path>
-              <path d="M16 17l5-5-5-5M21 12H9"></path>
-            </svg>
+            <svg class="hydro-ico" viewBox="0 0 24 24" aria-hidden="true"><path class="hydro-ico__dim" d="M9 7c.01-2.18.11-3.35.88-4.12C10.76 2 12.17 2 15 2h1c2.83 0 4.24 0 5.12.88C22 3.76 22 5.17 22 8v8c0 2.83 0 4.24-.88 5.12C20.24 22 18.83 22 16 22h-1c-2.83 0-4.24 0-5.12-.88-.77-.77-.87-1.94-.88-4.12"/><path d="M15 12H2m3.5 3L2 12l3.5-3"/></svg>
           </span>
           <span class="hydro-mobile-menu__action-label">退出</span>
         </a>

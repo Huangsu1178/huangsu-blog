@@ -1404,3 +1404,312 @@ body.hydro-page .hydro-author-index-row:hover .hydro-author-index-row__arrow {
     animation: none;
   }
 }
+
+/* ==========================================================================
+   13. Solar Icons Line-Duotone 全站统一图标系统与微动效 (v37)
+   ========================================================================== */
+:root {
+  --hydro-ico-stroke: 1.58;
+  --hydro-ico-dim-opacity: 0.44;
+  --hydro-ico-dim-hover: 0.78;
+}
+
+html.dark,
+html[data-hydro-theme="dark"] {
+  --hydro-ico-dim-opacity: 0.5;
+  --hydro-ico-dim-hover: 0.84;
+}
+
+:where(body.hydro-page svg.hydro-ico) {
+  fill: none;
+  stroke: currentColor;
+}
+
+body.hydro-page svg.hydro-ico {
+  stroke-width: var(--hydro-ico-stroke);
+  stroke-linecap: round;
+  stroke-linejoin: round;
+  flex-shrink: 0;
+  overflow: visible;
+  transition:
+    transform 0.3s cubic-bezier(0.22, 1, 0.36, 1),
+    opacity 0.24s ease,
+    color 0.24s ease;
+}
+
+body.hydro-page svg.hydro-ico .hydro-ico__dim {
+  opacity: var(--hydro-ico-dim-opacity);
+  transition: opacity 0.26s ease;
+}
+
+/* 交互悬停时轻度提亮双阶副线，保持清透层次 */
+body.hydro-page :is(a, button):is(:hover, :focus-visible) svg.hydro-ico .hydro-ico__dim,
+body.hydro-page
+  :is(
+    .hydro-card,
+    .hydro-author-quick-card,
+    .hydro-author-index-row,
+    .hydro-archive__item,
+    .hydro-category-row,
+    .hydro-friend-row,
+    .hydro-link-card,
+    .hydro-search-result,
+    .hydro-steam-card,
+    .hydro-post-neighbor
+  ):is(:hover, :focus-visible)
+  svg.hydro-ico
+  .hydro-ico__dim {
+  opacity: var(--hydro-ico-dim-hover);
+}
+
+/* 行内语义小箭头（统一替代字体 Unicode 箭头） */
+body.hydro-page svg.hydro-ico--inline {
+  display: inline-block;
+  width: 0.96em;
+  height: 0.96em;
+  vertical-align: -0.15em;
+}
+
+/* 刷新图标悬停微旋（沿顺时针双弧自然转动，加载旋转时让位于 keyframes） */
+body.hydro-page
+  :is([data-hydro-hitokoto-next], [data-hk-next], [data-hk-gallery-refresh], [data-s2-refresh]):not(:disabled):not(.is-spinning):hover
+  svg.hydro-ico--refresh {
+  transform: rotate(55deg);
+}
+
+/* 侧栏「此刻轻言」复制 / 换一句 胶囊比例微调 */
+body.hydro-page .hydro-sidebar-hitokoto__actions svg.hydro-ico {
+  width: 0.94rem;
+  height: 0.94rem;
+  stroke-width: 1.62;
+}
+
+body.hydro-page .hydro-sidebar-hitokoto__copy svg.hydro-ico {
+  width: 0.9rem;
+  height: 0.9rem;
+}
+
+body.hydro-page .hydro-sidebar-hitokoto__actions > a,
+body.hydro-page .hydro-sb-steam__actions a,
+body.hydro-page .hydro-hk-source-link,
+body.hydro-page .hydro-hk-card__op,
+body.hydro-page .hydro-steam-pager .hydro-steam-pill {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  gap: 0.26rem;
+}
+
+body.hydro-page .hydro-sidebar-hitokoto__actions > a:hover svg.hydro-ico--arrow-ur,
+body.hydro-page .hydro-sb-steam__actions a:hover svg.hydro-ico--arrow-ur,
+body.hydro-page .hydro-post-author__profile:hover svg.hydro-ico--arrow-ur,
+body.hydro-page .hydro-hk-source-link:hover svg.hydro-ico--arrow-ur,
+body.hydro-page .hydro-hk-card__op:hover svg.hydro-ico--arrow-ur {
+  transform: translate(2px, -2px);
+}
+
+body.hydro-page .hydro-sb-steam__actions a:hover svg.hydro-ico--arrow-r,
+body.hydro-page .hydro-sidebar-moment:hover .hydro-sidebar-card__more svg.hydro-ico--arrow-r,
+body.hydro-page .hydro-home-poster__action:hover svg.hydro-ico--arrow-r,
+body.hydro-page .hydro-sidebar-profile__action:hover svg.hydro-ico--arrow-r,
+body.hydro-page .hydro-guest-menu__cta:hover svg.hydro-ico--arrow-r,
+body.hydro-page .hydro-auth-modal__btn:hover svg.hydro-ico--arrow-r,
+body.hydro-page .hydro-steam-action:hover svg.hydro-ico--arrow-r,
+body.hydro-page .hydro-steam-pill:hover svg.hydro-ico--arrow-r,
+body.hydro-page .hydro-pill-link:hover svg.hydro-ico--arrow-r {
+  transform: translateX(2.5px);
+}
+
+body.hydro-page .hydro-pill-link:hover svg.hydro-ico--arrow-l,
+body.hydro-page .hydro-steam-pill:hover svg.hydro-ico--arrow-l,
+body.hydro-page .hydro-moment-detail-back a:hover svg.hydro-ico--arrow-l,
+body.hydro-page .returntosite-content a:hover svg.hydro-ico--arrow-l {
+  transform: translateX(-2.5px);
+}
+
+body.hydro-page .hydro-steam-action:hover svg.hydro-ico--arrow-d,
+body.hydro-page .hydro-author-pass__scroll:hover svg.hydro-ico--arrow-d {
+  transform: translateY(2.5px);
+}
+
+body.hydro-page .hydro-home-poster__action:hover svg.hydro-ico--plus {
+  transform: rotate(90deg);
+}
+
+/* 首页海报 / 侧栏简介 / Steam 胶囊前置图标对齐 */
+body.hydro-page .hydro-home-poster__action > span,
+body.hydro-page .hydro-sidebar-profile__action > span,
+body.hydro-page .hydro-sidebar-card__heading > span,
+body.hydro-page .hydro-steam-action > span,
+body.hydro-page .hydro-post-neighbor__arrow,
+body.hydro-page .hydro-post-author__profile,
+body.hydro-page .hydro-moment-detail-navitem__mark,
+body.hydro-page .hydro-author-quick-card__arrow,
+body.hydro-page .hydro-author-index-row__arrow {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+}
+
+body.hydro-page .hydro-home-poster__action svg.hydro-ico,
+body.hydro-page .hydro-sidebar-profile__action svg.hydro-ico,
+body.hydro-page .hydro-steam-action svg.hydro-ico {
+  width: 0.98rem;
+  height: 0.98rem;
+}
+
+body.hydro-page .hydro-sidebar-card__heading svg.hydro-ico {
+  width: 0.96rem;
+  height: 0.96rem;
+}
+
+body.hydro-page .hydro-sidebar-card__more {
+  display: inline-flex;
+  align-items: center;
+  gap: 0.28rem;
+}
+
+body.hydro-page .hydro-post-neighbor__arrow svg.hydro-ico {
+  width: 1.02rem;
+  height: 1.02rem;
+}
+
+body.hydro-page .hydro-post-author__profile svg.hydro-ico {
+  width: 0.98rem;
+  height: 0.98rem;
+}
+
+body.hydro-page .hydro-moment-detail-navitem__mark svg.hydro-ico {
+  width: 0.94rem;
+  height: 0.94rem;
+}
+
+body.hydro-page .hydro-author-quick-card__arrow svg.hydro-ico,
+body.hydro-page .hydro-author-index-row__arrow svg.hydro-ico {
+  width: 0.96rem;
+  height: 0.96rem;
+}
+
+/* 点赞激活态：心形双半边无缝实心填充 */
+body.hydro-page :is(.hydro-hk-btn--like.is-liked, .hydro-moment__upvote.is-upvoted) svg.hydro-ico {
+  fill: currentColor;
+}
+
+body.hydro-page :is(.hydro-hk-btn--like.is-liked, .hydro-moment__upvote.is-upvoted) svg.hydro-ico .hydro-ico__dim {
+  opacity: 1;
+}
+
+/* 统一覆写旧样式里 1.8px~2.2px 的偏粗描边，保持 Solar 轻盈一致 */
+body.hydro-page .hydro-icon-button svg.hydro-ico {
+  width: 1.08rem;
+  height: 1.08rem;
+  stroke-width: var(--hydro-ico-stroke);
+}
+
+body.hydro-page .hydro-mobile-menu__toggle svg.hydro-ico,
+body.hydro-page .hydro-mobile-menu__action-icon svg.hydro-ico,
+body.hydro-page .hydro-mobile-menu__profile-avatar svg.hydro-ico,
+body.hydro-page .hydro-user-menu li a svg.hydro-ico {
+  width: 1.06rem;
+  height: 1.06rem;
+  stroke-width: var(--hydro-ico-stroke);
+}
+
+body.hydro-page .hydro-hero-list svg.hydro-ico,
+body.hydro-page .hydro-pill-link svg.hydro-ico,
+body.hydro-page .hydro-card__arrow svg.hydro-ico,
+body.hydro-page .hydro-category-slice svg.hydro-ico,
+body.hydro-page .hydro-archive__item-arrow svg.hydro-ico,
+body.hydro-page .hydro-category-row__arrow svg.hydro-ico,
+body.hydro-page .hydro-friend-row__arrow svg.hydro-ico,
+body.hydro-page .hydro-search-result__arrow svg.hydro-ico,
+body.hydro-page .hydro-link-card__arrow.hydro-ico,
+body.hydro-page .hydro-error__action svg.hydro-ico,
+body.hydro-page .hydro-moment__action svg.hydro-ico,
+body.hydro-page .hydro-moment__audio svg.hydro-ico,
+body.hydro-page .hydro-moment-detail-back svg.hydro-ico {
+  stroke-width: var(--hydro-ico-stroke);
+}
+
+body.hydro-page .hydro-copy-btn svg.hydro-ico,
+body.hydro-page .hydro-links-random svg.hydro-ico,
+body.hydro-page .hydro-links-submit-btn svg.hydro-ico,
+body.hydro-page .hydro-links-submit-unavailable svg.hydro-ico,
+body.hydro-page .hydro-link-submit-modal__title svg.hydro-ico,
+body.hydro-page .hydro-link-submit-modal__close svg.hydro-ico,
+body.hydro-page .hydro-links-apply__header svg.hydro-ico {
+  stroke-width: var(--hydro-ico-stroke);
+}
+
+body.hydro-page .hydro-copy-btn svg.hydro-ico {
+  width: 0.96rem;
+  height: 0.96rem;
+}
+
+body.hydro-page .hydro-lightbox__close svg.hydro-ico,
+body.hydro-page .hydro-lightbox__prev svg.hydro-ico,
+body.hydro-page .hydro-lightbox__next svg.hydro-ico,
+body.hydro-page .hydro-post-reward-dialog__close svg.hydro-ico,
+body.hydro-page .hydro-moment-poster__tool svg.hydro-ico,
+body.hydro-page .hydro-post-mobile-drawer__head svg.hydro-ico,
+body.hydro-page .hydro-post-mobile-bar__action svg.hydro-ico,
+body.hydro-page .hydro-post-mobile-top svg.hydro-ico,
+body.hydro-page .hydro-fab-trigger svg.hydro-ico,
+body.hydro-page .hydro-back-to-top svg.hydro-ico {
+  stroke-width: var(--hydro-ico-stroke);
+}
+
+body.hydro-page .hydro-safebox-orbit svg.hydro-ico {
+  stroke-width: 1.45;
+}
+
+body.hydro-page .hydro-safebox-form__icon svg.hydro-ico,
+body.hydro-page .hydro-safebox-submit svg.hydro-ico,
+body.hydro-page .hydro-author-quick-card__icon svg.hydro-ico {
+  stroke-width: var(--hydro-ico-stroke);
+}
+
+body.hydro-page .hydro-post-toc__toggle svg.hydro-ico {
+  width: 0.88rem;
+  height: 0.88rem;
+  stroke-width: 1.75;
+}
+
+/* 认证页面与弹窗 Solar 图标尺寸与描边统一 */
+body.hydro-auth-page .hydro-auth-field-icon svg.hydro-ico,
+body.hydro-auth-page .toggle-password-button svg.hydro-ico,
+body.hydro-auth-page .language-switcher svg.hydro-ico,
+body.hydro-auth-page .returntosite-content svg.hydro-ico,
+body.hydro-auth-page .hydro-auth-button__icon.hydro-ico,
+body.hydro-auth-page .user-avatar--fallback svg.hydro-ico,
+.hydro-guest-menu__badge svg.hydro-ico,
+.hydro-auth-modal__icon svg.hydro-ico,
+.hydro-auth-modal__close svg.hydro-ico {
+  stroke-width: var(--hydro-ico-stroke);
+}
+
+body.hydro-auth-page .toggle-password-button svg.hydro-ico {
+  width: 1.1rem;
+  height: 1.1rem;
+}
+
+body.hydro-auth-page .language-switcher svg.hydro-ico,
+body.hydro-auth-page .returntosite-content svg.hydro-ico {
+  width: 1.06rem;
+  height: 1.06rem;
+}
+
+body.hydro-auth-page .hydro-auth-button__icon.hydro-ico {
+  width: 1.05rem;
+  height: 1.05rem;
+}
+
+/* 减少动态偏好时关闭图标位移动效 */
+@media (prefers-reduced-motion: reduce) {
+  body.hydro-page svg.hydro-ico {
+    transition: opacity 0.2s ease, color 0.2s ease;
+  }
+  body.hydro-page :is(a, button):hover svg.hydro-ico {
+    transform: none !important;
+  }
+}

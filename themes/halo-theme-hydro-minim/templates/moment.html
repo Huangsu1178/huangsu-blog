@@ -142,7 +142,7 @@
     <div class="hydro-container">
       <nav class="hydro-moment-detail-back" aria-label="瞬间导航">
         <a th:href="@{/moments}">
-          <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M19 12H5M12 19l-7-7 7-7"></path></svg>
+          <svg class="hydro-ico hydro-ico--arrow-l" viewBox="0 0 24 24" aria-hidden="true"><path class="hydro-ico__dim" d="M20 12H4"/><path d="m10 6-6 6 6 6"/></svg>
           <span th:text="${theme.config.plugins?.moments?.detail_back_label ?: '返回瞬间'}">返回瞬间</span>
         </a>
       </nav>
@@ -206,11 +206,7 @@
                     th:if="${media.type.name == 'AUDIO'}"
                   >
                     <span aria-hidden="true">
-                      <svg viewBox="0 0 24 24">
-                        <path d="M9 18V5l10-2v13"></path>
-                        <circle cx="6" cy="18" r="3"></circle>
-                        <circle cx="16" cy="16" r="3"></circle>
-                      </svg>
+                      <svg class="hydro-ico" viewBox="0 0 24 24" aria-hidden="true"><path class="hydro-ico__dim" d="M13 18V2"/><circle cx="9" cy="18" r="4"/><path d="M19 8a6 6 0 0 1-6-6"/></svg>
                     </span>
                     <figcaption>Audio</figcaption>
                     <audio th:src="${media.url}" controls></audio>
@@ -304,11 +300,7 @@
                   th:attr="data-moment-upvote=${moment.metadata.name},aria-label=|点赞 ${moment.metadata.name}|"
                 >
                   <span class="hydro-moment-detail-action-label">
-                    <svg viewBox="0 0 24 24" aria-hidden="true">
-                      <path
-                        d="M20.8 4.6a5.5 5.5 0 0 0-7.8 0L12 5.6l-1-1a5.5 5.5 0 0 0-7.8 7.8l1 1L12 21l7.8-7.6 1-1a5.5 5.5 0 0 0 0-7.8Z"
-                      ></path>
-                    </svg>
+                    <svg class="hydro-ico" viewBox="0 0 24 24" aria-hidden="true"><path d="M12 5.5C7.5.83 2 4.27 2 9.14 2 14 6.02 16.59 8.96 18.91 10 19.73 11 20.5 12 20.5"/><path class="hydro-ico__dim" d="M12 5.5C16.5.83 22 4.27 22 9.14 22 14 17.98 16.59 15.04 18.91 14 19.73 13 20.5 12 20.5"/></svg>
                     <b>喜欢</b>
                   </span>
                   <span th:attr="data-upvote-moment-name=${moment.metadata.name}" th:text="${moment.stats.upvote ?: 0}"
@@ -321,9 +313,7 @@
                   href="#comment"
                 >
                   <span class="hydro-moment-detail-action-label">
-                    <svg viewBox="0 0 24 24" aria-hidden="true">
-                      <path d="M21 15a4 4 0 0 1-4 4H8l-5 3V7a4 4 0 0 1 4-4h10a4 4 0 0 1 4 4Z"></path>
-                    </svg>
+                    <svg class="hydro-ico" viewBox="0 0 24 24" aria-hidden="true"><path d="M22 12a10 10 0 0 1-14.45 8.96 2 2 0 0 0-1.15-.13l-2.23.59a1.5 1.5 0 0 1-1.59-1.59l.6-2.23a2 2 0 0 0-.14-1.15A10 10 0 1 1 22 12Z"/><path class="hydro-ico__dim" d="M8 12h.01M12 12h.01M16 12h.01"/></svg>
                     <b>评论</b>
                   </span>
                   <span th:text="${moment.stats.approvedComment ?: 0}">0</span>
@@ -338,9 +328,7 @@
                   aria-expanded="false"
                 >
                   <span class="hydro-moment-detail-action-label">
-                    <svg viewBox="0 0 24 24" aria-hidden="true">
-                      <path d="M7 17 17 7M9 7h8v8"></path>
-                    </svg>
+                    <svg class="hydro-ico hydro-ico--arrow-ur" viewBox="0 0 24 24" aria-hidden="true"><path class="hydro-ico__dim" d="M6 18 18 6"/><path d="M9 6h9v9"/></svg>
                     <b th:text="${theme.config.plugins?.moments?.share_poster_label ?: '分享海报'}">分享海报</b>
                   </span>
                   <span>生成</span>
@@ -363,7 +351,7 @@
                     th:href="|/moments/${targetMoment.metadata.name}|"
                     th:attr="aria-label=|查看上一条瞬间：${#dates.format(targetMoment.spec.releaseTime, 'yyyy.MM.dd HH:mm')}|"
                   >
-                    <span class="hydro-moment-detail-navitem__mark" aria-hidden="true">↑</span>
+                    <span class="hydro-moment-detail-navitem__mark" aria-hidden="true"><svg class="hydro-ico hydro-ico--arrow-u" viewBox="0 0 24 24" aria-hidden="true"><path class="hydro-ico__dim" d="M12 20V4"/><path d="m18 10-6-6-6 6"/></svg></span>
                     <small>查看上一条</small>
                     <b th:text="${#dates.format(targetMoment.spec.releaseTime, 'MM.dd HH:mm')}">05.04 18:42</b>
                   </a>
@@ -374,7 +362,7 @@
                     th:href="|/moments/${targetMoment.metadata.name}|"
                     th:attr="aria-label=|查看下一条瞬间：${#dates.format(targetMoment.spec.releaseTime, 'yyyy.MM.dd HH:mm')}|"
                   >
-                    <span class="hydro-moment-detail-navitem__mark" aria-hidden="true">↓</span>
+                    <span class="hydro-moment-detail-navitem__mark" aria-hidden="true"><svg class="hydro-ico hydro-ico--arrow-d" viewBox="0 0 24 24" aria-hidden="true"><path class="hydro-ico__dim" d="M12 4v16"/><path d="m18 14-6 6-6-6"/></svg></span>
                     <small>查看下一条</small>
                     <b th:text="${#dates.format(targetMoment.spec.releaseTime, 'MM.dd HH:mm')}">05.01 09:30</b>
                   </a>
@@ -383,7 +371,7 @@
                   class="hydro-moment-detail-navitem hydro-moment-detail-navitem--previous is-disabled"
                   th:if="${momentCursorCount == 0 or momentCursor.get(0).metadata.name == moment.metadata.name}"
                 >
-                  <span class="hydro-moment-detail-navitem__mark" aria-hidden="true">↑</span>
+                  <span class="hydro-moment-detail-navitem__mark" aria-hidden="true"><svg class="hydro-ico hydro-ico--arrow-u" viewBox="0 0 24 24" aria-hidden="true"><path class="hydro-ico__dim" d="M12 20V4"/><path d="m18 10-6-6-6 6"/></svg></span>
                   <small>查看上一条</small>
                   <b>已经是最新</b>
                 </span>
@@ -391,7 +379,7 @@
                   class="hydro-moment-detail-navitem hydro-moment-detail-navitem--next is-disabled"
                   th:if="${momentCursorCount == 0 or momentCursor.get(momentCursorCount - 1).metadata.name == moment.metadata.name}"
                 >
-                  <span class="hydro-moment-detail-navitem__mark" aria-hidden="true">↓</span>
+                  <span class="hydro-moment-detail-navitem__mark" aria-hidden="true"><svg class="hydro-ico hydro-ico--arrow-d" viewBox="0 0 24 24" aria-hidden="true"><path class="hydro-ico__dim" d="M12 4v16"/><path d="m18 14-6 6-6-6"/></svg></span>
                   <small>查看下一条</small>
                   <b>已经到底</b>
                 </span>
@@ -582,9 +570,7 @@
                 data-hydro-poster-download
                 th:attr="data-filename=|hydro-moment-${moment.metadata.name}.png|,aria-label=${theme.config.content?.share?.download_label ?: '下载海报'},title=${theme.config.content?.share?.download_label ?: '下载海报'}"
               >
-                <svg viewBox="0 0 24 24" aria-hidden="true">
-                  <path d="M12 3v12m0 0 5-5m-5 5-5-5M5 21h14"></path>
-                </svg>
+                <svg class="hydro-ico" viewBox="0 0 24 24" aria-hidden="true"><path class="hydro-ico__dim" d="M3 15c0 2.83 0 4.24.88 5.12C4.76 21 6.17 21 9 21h6c2.83 0 4.24 0 5.12-.88C21 19.24 21 17.83 21 15"/><path d="M12 3v13m-4-4.38L12 16l4-4.38"/></svg>
               </button>
               <button
                 class="hydro-moment-poster__tool"
@@ -594,7 +580,7 @@
                 aria-label="关闭分享海报"
                 title="关闭分享海报"
               >
-                <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M18 6 6 18M6 6l12 12"></path></svg>
+                <svg class="hydro-ico" viewBox="0 0 24 24" aria-hidden="true"><path class="hydro-ico__dim" d="M19 5 5 19"/><path d="M19 19 5 5"/></svg>
               </button>
             </div>
           </div>
@@ -605,17 +591,17 @@
 
   <div class="hydro-lightbox hydro-lightbox--moment" data-lightbox aria-hidden="true">
     <button class="hydro-lightbox__close" data-lightbox-close aria-label="关闭">
-      <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M18 6 6 18M6 6l12 12"></path></svg>
+      <svg class="hydro-ico" viewBox="0 0 24 24" aria-hidden="true"><path class="hydro-ico__dim" d="M19 5 5 19"/><path d="M19 19 5 5"/></svg>
     </button>
     <button class="hydro-lightbox__prev" data-lightbox-prev aria-label="上一张">
-      <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M15 18 9 12l6-6"></path></svg>
+      <svg class="hydro-ico" viewBox="0 0 24 24" aria-hidden="true"><path class="hydro-ico__dim" d="M15 5 9 12l6 7"/><path d="M12 8.5 9 12l6 7"/></svg>
     </button>
     <figure class="hydro-lightbox__figure">
       <img class="hydro-lightbox__img" data-lightbox-img src="" alt="" />
       <figcaption class="hydro-lightbox__caption" data-lightbox-caption></figcaption>
     </figure>
     <button class="hydro-lightbox__next" data-lightbox-next aria-label="下一张">
-      <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M9 18l6-6-6-6"></path></svg>
+      <svg class="hydro-ico" viewBox="0 0 24 24" aria-hidden="true"><path class="hydro-ico__dim" d="m9 5 6 7-6 7"/><path d="M12 8.5 15 12l-6 7"/></svg>
     </button>
     <div class="hydro-lightbox__counter" data-lightbox-counter></div>
   </div>

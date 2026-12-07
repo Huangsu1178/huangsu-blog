@@ -22,9 +22,7 @@
       <em th:text="${category.spec.description ?: '继续探索这个分类下的内容'}">视觉艺术与界面设计的探索</em>
       <span class="hydro-category-slice__cta">
         <span>探索</span>
-        <svg viewBox="0 0 24 24" aria-hidden="true">
-          <path d="M5 12h14M13 5l7 7-7 7"></path>
-        </svg>
+        <svg class="hydro-ico hydro-ico--arrow-r" viewBox="0 0 24 24" aria-hidden="true"><path class="hydro-ico__dim" d="M4 12h16"/><path d="m14 6 6 6-6 6"/></svg>
       </span>
       <b th:text="${category.postCount ?: 0}" aria-label="文章数">24</b>
     </a>
@@ -34,9 +32,7 @@
       <em>浏览所有分类目录</em>
       <span class="hydro-category-slice__cta">
         <span>探索</span>
-        <svg viewBox="0 0 24 24" aria-hidden="true">
-          <path d="M5 12h14M13 5l7 7-7 7"></path>
-        </svg>
+        <svg class="hydro-ico hydro-ico--arrow-r" viewBox="0 0 24 24" aria-hidden="true"><path class="hydro-ico__dim" d="M4 12h16"/><path d="m14 6 6 6-6 6"/></svg>
       </span>
       <b th:text="${#lists.size(categories)}" aria-label="分类数">12</b>
     </a>

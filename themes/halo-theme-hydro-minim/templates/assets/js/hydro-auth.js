@@ -64,15 +64,11 @@
     wrap.innerHTML = `
       <div class="hydro-auth-modal__panel" data-lenis-prevent>
         <button type="button" class="hydro-auth-modal__close" data-auth-prompt-close aria-label="关闭弹窗">
-          <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M6 6l12 12M18 6 6 18"></path></svg>
+          <svg class="hydro-ico" viewBox="0 0 24 24" aria-hidden="true"><path class="hydro-ico__dim" d="M19 5 5 19"/><path d="M19 19 5 5"/></svg>
         </button>
         <div class="hydro-auth-modal__head">
           <span class="hydro-auth-modal__icon" aria-hidden="true">
-            <svg viewBox="0 0 24 24">
-              <rect x="4" y="11" width="16" height="9" rx="2.5"></rect>
-              <path d="M8 11V7.5a4 4 0 0 1 8 0V11"></path>
-              <circle cx="12" cy="15.5" r="1.2"></circle>
-            </svg>
+            <svg class="hydro-ico" viewBox="0 0 24 24" aria-hidden="true"><path d="M8 22h8c2.83 0 4.24 0 5.12-.88C22 20.24 22 18.83 22 16s0-4.24-.88-5.12C20.24 10 18.83 10 16 10H8c-2.83 0-4.24 0-5.12.88C2 11.76 2 13.17 2 16s0 4.24.88 5.12C3.76 22 5.17 22 8 22Z"/><circle class="hydro-ico__dim" cx="12" cy="16" r="2"/><path class="hydro-ico__dim" d="M6 10V8a6 6 0 1 1 12 0v2"/></svg>
           </span>
           <div>
             <span class="hydro-auth-modal__eyebrow" data-auth-prompt-eyebrow>ACCOUNT REQUIRED</span>
@@ -90,7 +86,7 @@
         <div class="hydro-auth-modal__actions">
           <a href="/login" class="hydro-auth-modal__btn hydro-auth-modal__btn--primary" data-auth-prompt-login>
             <span>立即登录</span>
-            <span aria-hidden="true">→</span>
+            <svg class="hydro-ico hydro-ico--arrow-r hydro-ico--inline" viewBox="0 0 24 24" aria-hidden="true"><path class="hydro-ico__dim" d="M4 12h16"/><path d="m14 6 6 6-6 6"/></svg>
           </a>
           <div class="hydro-auth-modal__row">
             <a href="/signup" class="hydro-auth-modal__btn hydro-auth-modal__btn--secondary" data-auth-prompt-signup hidden>

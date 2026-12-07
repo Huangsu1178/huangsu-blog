@@ -37,7 +37,7 @@ flowchart LR
   CF --> Halo["Halo 2.27 容器"]
   Halo --> PG[("PostgreSQL 16")]
   subgraph Custom["本仓库定制套件"]
-    Theme["halo-theme-hydro-minim\n前台主题 v1.0.1-huangsu.36"]
+    Theme["halo-theme-hydro-minim\n前台主题 v1.0.1-huangsu.37"]
     GameHub["halo-plugin-gamehub\n跨平台游戏聚合 v1.1.0"]
     HydroUI["halo-plugin-hydro-ui\n后台/个人中心视觉 v1.0.0"]
   end
@@ -51,7 +51,7 @@ flowchart LR
 
 | 模块 | 路径 | 当前版本 | 协议 | 核心能力 |
 | :--- | :--- | :--- | :--- | :--- |
-| **氢·简 定制主题** | `themes/halo-theme-hydro-minim/` | `1.0.1-huangsu.36` | GPL-3.0 | 首页 3D 阻尼卡牌与无边界贴纸墙、临界阻尼顶栏、数字通行证认证体系、作者主页、Steam/GameHub 档案页、轻言页与全站微交互 |
+| **氢·简 定制主题** | `themes/halo-theme-hydro-minim/` | `1.0.1-huangsu.37` | GPL-3.0 | 首页 3D 阻尼卡牌与无边界贴纸墙、临界阻尼顶栏、Solar 双阶细线图标系统、数字通行证认证体系、作者主页、Steam/GameHub 档案页、轻言页与全站微交互 |
 | **GameHub 插件** | `plugins/halo-plugin-gamehub/` | `1.1.0` | MIT | 聚合暗区突围端游、LOL 国服、雀魂及自定义游戏游玩时长与战绩，内置桌面静默同步客户端与油猴脚本 |
 | **Hydro UI 插件** | `plugins/halo-plugin-hydro-ui/` | `1.0.0` | MIT | 基于 Halo 2.27 官方 ESM 插件规范，同时为 `/console` 与 `/uc` 注入同款浅色清透主题与品牌侧栏，保护编辑器专注区 |
 | **部署编排模板** | `deploy/` | — | MIT | 脱敏版 `docker-compose.yml` 与 `.env.example`，开箱启动 Halo 2.27 + PostgreSQL 16 |
